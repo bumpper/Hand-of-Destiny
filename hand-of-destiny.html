@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" id="themeColor" content="#07271d">
+<title>Hand of Destiny — Birth Card, Yearly Card &amp; 52-Day Readings</title>
+<meta name="description" content="Hand of Destiny is a free offline 52-card calendar. Enter a birth date to reveal the Birth Card, yearly Long Range card, current 52-day period, daily card, karma cards and the Life Spread.">
+<meta name="keywords" content="hand of destiny, destiny cards, cardology, birth card, book of destiny, 52-card calendar, yearly card, 52-day card, daily card, karma cards, life spread, card reading, card calendar">
+<meta name="author" content="Radius.Center">
+<meta name="robots" content="index,follow">
+<meta name="application-name" content="Hand of Destiny">
+<link rel="canonical" href="https://radius.center/hand-of-destiny/hand-of-destiny.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Radius.Center">
+<meta property="og:title" content="Hand of Destiny — the 52-card calendar of your year">
+<meta property="og:description" content="Reveal your Birth Card, yearly card, current 52-day period and today's card — free, offline, in your browser.">
+<meta property="og:url" content="https://radius.center/hand-of-destiny/hand-of-destiny.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hand of Destiny — Birth Card &amp; 52-Day Calendar">
+<meta name="twitter:description" content="A free offline destiny-card reader: Birth Card, yearly card, 52-day period, daily card, karma cards and Life Spread.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b3b2c'/%3E%3Crect x='15' y='8' width='34' height='48' rx='5' fill='%23fff8e7' stroke='%23d4af37' stroke-width='2.5'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23b02a37'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Hand of Destiny","alternateName":"52-Card Destiny Calendar","url":"https://radius.center/hand-of-destiny/hand-of-destiny.html","description":"A free offline destiny-card calendar that turns a birth date into a Birth Card, yearly Long Range card, current 52-day period, daily card, karma cards and a Life Spread collection board.","applicationCategory":"LifestyleApplication","operatingSystem":"Any modern web browser","browserRequirements":"Requires JavaScript","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Radius.Center","url":"https://radius.center/"},"featureList":["Birth Card and karma cards","Yearly Long Range card","52-day planetary periods","Daily card and planetary day","Friends list with stored Birth Cards","Life Spread deck-completion board","Dark and light themes"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a Birth Card?","acceptedAnswer":{"@type":"Answer","text":"The Birth Card is the playing card that corresponds to your birthday in the 52-card calendar. Its number is 55 minus twice the month minus the day, so January 1 is the King of Spades, December 30 is the Ace of Hearts, and December 31 is the Joker."}},{"@type":"Question","name":"How is the yearly card chosen?","acceptedAnswer":{"@type":"Answer","text":"The yearly card, or Long Range card, comes from a repeating 90-year planetary table keyed to your Birth Card and your age. The same card returns at the same age every 90 years, which is why the table can be stored compactly and used offline."}},{"@type":"Question","name":"Is Hand of Destiny free and offline?","acceptedAnswer":{"@type":"Answer","text":"Yes. The whole reader is one HTML file that runs in your browser. Your name, birth date and friends are kept in local storage on your device; there is no account and no upload."}}]}]}
+</script>
+<script>
+(function(){
+  var t='dark';
+  try{var s=localStorage.getItem('hod.theme');if(s==='light'||s==='dark')t=s;}catch(e){}
+  document.documentElement.setAttribute('data-theme',t);
+})();
+</script>
+<style>
+:root{
+  color-scheme:dark;
+  --gold:#d9b44a; --gold-soft:#efd27e; --gold-deep:#a8871f;
+  --felt:#0b3b2c; --felt-deep:#07271d; --felt-soft:#11513c;
+  --ink:#f3e9d2; --ink-soft:#dfd3b4; --muted:#a9b8a9; --faint:#859782;
+  --line:rgba(217,180,74,.26); --line-strong:rgba(217,180,74,.5);
+  --panel:linear-gradient(165deg,#0f4a36,#0a3527);
+  --tabbar:#083024;
+  --sheet:linear-gradient(172deg,#104a36,#0a2e23);
+  --field:#0a2f23; --field-line:rgba(217,180,74,.32);
+  --red:#c8102e;
+  --panel-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 28px rgba(0,0,0,.38);
+  --sheet-shadow:0 24px 60px rgba(0,0,0,.55);
+  --overlay:rgba(2,14,10,.66);
+  --row-hover:rgba(217,180,74,.08);
+  --row-line:rgba(217,180,74,.14);
+  --head-bg:rgba(0,0,0,.22);
+  --outline:rgba(239,210,126,.85);
+  --error:#ff9d8a;
+  --knob1:#fbf0c9; --knob2:#d3ae3f;
+}
+html[data-theme="light"]{
+  color-scheme:light;
+  --gold:#9a7a1e; --gold-soft:#7c6013; --gold-deep:#6d5510;
+  --felt:#efe6d2; --felt-deep:#e5d9bf;
+  --ink:#263b30; --ink-soft:#3a5144; --muted:#5f7365; --faint:#7f9184;
+  --line:rgba(154,122,30,.3); --line-strong:rgba(154,122,30,.55);
+  --panel:linear-gradient(165deg,#fffdf6,#f6efdd);
+  --tabbar:#f1ead7;
+  --sheet:linear-gradient(172deg,#fffdf7,#f7f0de);
+  --field:#fffdf8; --field-line:rgba(154,122,30,.4);
+  --panel-shadow:0 12px 28px rgba(73,55,12,.14);
+  --sheet-shadow:0 24px 60px rgba(73,55,12,.28);
+  --overlay:rgba(236,227,206,.62);
+  --row-hover:rgba(154,122,30,.07);
+  --row-line:rgba(154,122,30,.16);
+  --head-bg:rgba(154,122,30,.06);
+  --outline:rgba(124,96,19,.8);
+  --error:#b23b2e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);min-height:100vh;
+  background:
+    radial-gradient(1100px 520px at 50% -8%,rgba(217,180,74,.12),transparent 60%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.014) 0 2px,transparent 2px 6px),
+    repeating-linear-gradient(-45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 6px),
+    linear-gradient(180deg,var(--felt),var(--felt-deep) 78%);
+  background-attachment:fixed;-webkit-font-smoothing:antialiased}
+html[data-theme="light"] body{background:
+    radial-gradient(900px 420px at 50% -10%,rgba(154,122,30,.12),transparent 60%),
+    linear-gradient(180deg,#f8f3e6,var(--felt-deep) 88%)}
+button{font-family:inherit}
+[hidden]{display:none !important}
+:focus-visible{outline:2px solid var(--outline);outline-offset:2px}
+::selection{background:rgba(217,180,74,.35)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- top bar + tabs ---------- */
+.topbar{height:58px;display:flex;align-items:center;gap:12px;padding:0 14px;position:relative;z-index:5;
+  background:linear-gradient(180deg,rgba(4,28,20,.94),rgba(7,39,29,.94));border-bottom:1px solid var(--line)}
+html[data-theme="light"] .topbar{background:linear-gradient(180deg,#fffdf6,#f3ecda)}
+.hamburger{width:42px;height:36px;border:1px solid var(--line-strong);border-radius:9px;flex:0 0 auto;
+  background:linear-gradient(180deg,rgba(217,180,74,.16),rgba(217,180,74,.04));
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;padding:0;
+  transition:border-color .15s,background .15s}
+.hamburger span{display:block;width:19px;height:2px;background:var(--gold-soft);border-radius:1px}
+.hamburger:hover{border-color:var(--gold);background:rgba(217,180,74,.22)}
+.brand{flex:1;min-width:0;margin:0;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  text-shadow:0 1px 0 rgba(0,0,0,.45)}
+html[data-theme="light"] .brand{text-shadow:none}
+
+.toggle-switch{position:relative;width:46px;height:26px;border-radius:26px;border:1px solid var(--line-strong);
+  background:linear-gradient(180deg,rgba(0,0,0,.44),rgba(0,0,0,.26));cursor:pointer;flex:0 0 auto;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.4);transition:border-color .2s}
+.toggle-switch:hover{border-color:var(--gold)}
+.toggle-switch::before{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;
+  background:linear-gradient(180deg,var(--knob1),var(--knob2));box-shadow:0 2px 6px rgba(0,0,0,.5);
+  transition:transform .35s cubic-bezier(.4,0,.2,1);z-index:1}
+.toggle-switch.active::before{transform:translateX(20px)}
+.toggle-switch .mode-icon{position:absolute;top:50%;z-index:0;width:12px;height:12px;transform:translateY(-50%);pointer-events:none}
+.toggle-switch .sun{right:5px;color:#ffd75e}
+.toggle-switch .moon{left:5px;color:#f3e7c9}
+
+.tabs{display:flex;max-width:760px;margin:0 auto;background:var(--tabbar);border-bottom:1px solid var(--line)}
+.tab{flex:1;border:0;background:transparent;padding:14px 4px;font-size:14px;font-weight:700;letter-spacing:.04em;
+  color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:background .15s,color .15s}
+.tab:hover{color:var(--ink)}
+.tab.active{background:linear-gradient(180deg,rgba(217,180,74,.1),transparent);color:var(--gold-soft);border-bottom-color:var(--gold)}
+
+/* ---------- layout ---------- */
+.view{display:none;max-width:760px;margin:0 auto;padding:18px 16px 70px}
+.view.active{display:block}
+.person-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 14px;min-height:34px}
+.person-name{font-family:Georgia,"Times New Roman",serif;font-size:22px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-actions{display:flex;gap:8px;flex-shrink:0}
+.pill{background:linear-gradient(180deg,#efd27e,#c9a227);color:#142a1c;border:1px solid rgba(120,92,20,.55);border-radius:9px;
+  padding:9px 15px;font-size:13px;font-weight:700;letter-spacing:.02em;cursor:pointer;white-space:nowrap;
+  box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.55);transition:filter .15s,transform .1s}
+.pill:hover{filter:brightness(1.06)}
+.pill:active{transform:translateY(1px)}
+.ghost{background:transparent;border:1px solid var(--line-strong);color:var(--ink-soft);border-radius:9px;
+  padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+.ghost:hover{border-color:var(--gold);color:var(--gold-soft);background:rgba(217,180,74,.08)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 16px}
+.section-title{font-family:Georgia,"Times New Roman",serif;font-size:21px;font-weight:700;color:var(--ink)}
+.cards-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px 18px 28px;
+  box-shadow:var(--panel-shadow);position:relative}
+.cards-panel::before{content:"";position:absolute;inset:6px;border:1px solid rgba(217,180,74,.18);border-radius:10px;pointer-events:none}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 26px;max-width:560px;margin:0 auto;position:relative}
+.cell{display:flex;flex-direction:column;align-items:center;gap:8px}
+.cell-label{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);font-weight:700}
+.cell-card{width:min(168px,100%);cursor:pointer;transition:transform .15s}
+.cell-card:hover{transform:translateY(-3px)}
+.cell-name{font-size:12.5px;color:var(--muted);min-height:15px;text-align:center}
+.joker-note{margin-top:18px;font-size:13px;line-height:1.5;color:var(--muted);text-align:center;padding:0 8px}
+
+/* ---------- card art ---------- */
+.card{width:100%;aspect-ratio:5/7;background:#fff;border:1px solid rgba(120,92,20,.5);border-radius:8px;
+  box-shadow:0 8px 18px rgba(0,0,0,.42);overflow:hidden;position:relative}
+.card svg{width:100%;height:100%;display:block}
+.card.back{border-color:#6d141f;background:
+  radial-gradient(circle at 50% 50%,rgba(239,210,126,.6) 0 1.6px,transparent 2.1px) 0 0/13px 13px,
+  repeating-linear-gradient(45deg,rgba(0,0,0,.15) 0 5px,transparent 5px 11px),
+  repeating-linear-gradient(-45deg,rgba(0,0,0,.15) 0 5px,transparent 5px 11px),
+  linear-gradient(160deg,#b02a37,#7d1522);
+  box-shadow:inset 0 0 0 3px rgba(239,210,126,.92),inset 0 0 0 4px #8f1f2e,0 8px 18px rgba(0,0,0,.42)}
+.card.back::after{content:"";position:absolute;inset:13%;border:1px solid rgba(239,210,126,.65);border-radius:5px}
+.thumb{width:38px;flex-shrink:0}
+
+/* ---------- friends ---------- */
+.list-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--panel-shadow)}
+.search-row{display:flex;align-items:center;gap:10px;padding:14px;font-size:14px;color:var(--ink-soft)}
+.search-row label{white-space:nowrap;font-weight:600}
+.search-row input{flex:1;min-width:0;height:36px;border:1px solid var(--field-line);border-radius:8px;padding:0 11px;
+  font-size:14px;background:var(--field);color:var(--ink);outline:none}
+.search-row input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,74,.18)}
+.clear-btn{width:36px;height:36px;border:1px solid var(--field-line);border-radius:8px;background:var(--field);
+  color:var(--muted);font-size:15px;cursor:pointer;line-height:1;flex-shrink:0}
+.clear-btn:hover{color:var(--gold-soft);border-color:var(--gold)}
+.friend-table{width:100%;background:transparent;border-top:1px solid var(--row-line)}
+.f-head{display:flex;background:var(--head-bg);border-bottom:1px solid var(--row-line);font-size:12px;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.f-head div{padding:10px 14px}
+.f-head .c-card{width:88px;border-right:1px solid var(--row-line)}
+.f-head .c-name{flex:1}
+.f-row{display:flex;align-items:center;border-bottom:1px solid var(--row-line);background:transparent;cursor:pointer;transition:background .12s}
+.f-row:hover{background:var(--row-hover)}
+.f-cell{padding:10px 14px}
+.f-cell.c-card{width:88px;border-right:1px solid var(--row-line);display:flex;align-items:center;justify-content:center}
+.f-cell.c-name{flex:1;min-width:0}
+.f-name{font-size:16px;font-weight:700;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f-title{font-size:14px;color:var(--gold-soft);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.f-menu{flex-shrink:0;width:40px;height:44px;border:0;background:transparent;color:var(--muted);font-size:20px;cursor:pointer;border-radius:8px;margin-right:4px}
+.f-menu:hover{background:var(--row-hover);color:var(--gold-soft)}
+.empty{padding:38px 18px;text-align:center;color:var(--muted);font-size:14px}
+
+/* ---------- life spread ---------- */
+.life-wrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 10px 22px;position:relative;box-shadow:var(--panel-shadow);--gap:7px}
+.life-top{display:flex;justify-content:flex-end;padding:0 6px 10px;font-size:12px;letter-spacing:.06em;color:var(--muted)}
+.crown{display:flex;justify-content:center;gap:var(--gap);margin-bottom:var(--gap)}
+.crown .mini{width:calc((100% - 6*var(--gap))/7);flex:none}
+.grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--gap)}
+.mini{aspect-ratio:5/7;cursor:pointer;transition:transform .12s}
+.mini:hover{transform:translateY(-2px)}
+.mini .card{border-radius:4px;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.mini.revealed{animation:pop .25s ease}
+@keyframes pop{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media (max-width:520px){.life-wrap{--gap:5px;padding:12px 7px 18px}}
+
+/* ---------- profile setup ---------- */
+.setup{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 24px 30px;max-width:460px;margin:10px auto;box-shadow:var(--panel-shadow)}
+.setup h2{margin:0 0 6px;font-family:Georgia,"Times New Roman",serif;font-size:24px;font-weight:700;color:var(--gold-soft)}
+.setup p.sub{margin:0 0 18px;font-size:14px;color:var(--muted);line-height:1.55}
+.field{display:block;margin-bottom:14px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.field input{display:block;width:100%;margin-top:6px;height:40px;border:1px solid var(--field-line);border-radius:8px;
+  padding:0 11px;font-size:15px;font-weight:400;color:var(--ink);background:var(--field);outline:none;text-transform:none;letter-spacing:normal}
+.field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,74,.18)}
+.setup .small{font-size:12px;color:var(--faint);margin-top:12px;line-height:1.5}
+.form-error{color:var(--error);font-size:13px;margin:0 0 10px;min-height:0}
+
+/* ---------- modal ---------- */
+.overlay{position:fixed;inset:0;background:var(--overlay);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:36px 16px;overflow:auto}
+.sheet{background:var(--sheet);width:min(660px,100%);border:1px solid var(--line-strong);border-radius:16px;
+  box-shadow:var(--sheet-shadow);padding:28px 30px 20px;position:relative;animation:rise .16s ease;color:var(--ink)}
+@keyframes rise{from{transform:translateY(8px);opacity:.4}to{transform:none;opacity:1}}
+.m-title{text-align:center;font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:27px;color:var(--gold-soft);margin:0 0 4px;line-height:1.2}
+.m-sub{text-align:center;font-size:15px;color:var(--muted);margin:0 0 16px}
+.x{position:absolute;right:8px;top:6px;border:0;background:transparent;font-size:22px;line-height:1;color:var(--muted);cursor:pointer;padding:6px;border-radius:8px}
+.x:hover{color:var(--gold-soft)}
+.m-body{font-size:14px;line-height:1.6;color:var(--ink-soft);text-align:justify}
+.m-body p{margin:0 0 12px}
+.m-body p.hint{color:var(--muted);font-style:italic;font-size:13.5px}
+.m-body p.foot{color:var(--faint);font-size:11.5px;margin-top:14px;text-align:left}
+.m-card{float:right;width:118px;margin:2px 2px 10px 18px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.planet{display:flex;gap:9px;align-items:flex-start;margin-top:12px;font-style:italic;color:var(--ink-soft);text-align:left;
+  font-size:13.5px;line-height:1.55;border-left:2px solid var(--line-strong);padding-left:12px}
+.planet .ico{font-size:17px;font-style:normal;line-height:1.3;flex-shrink:0;color:var(--gold-soft)}
+.karma{margin-top:4px;padding-top:12px;border-top:1px solid var(--row-line);text-align:left;clear:both}
+.karma h4{font-size:15px;margin:0 0 4px;color:var(--ink)}
+.karma .kint{font-size:12.5px;color:var(--muted);margin:0 0 10px;line-height:1.5}
+.karma-group{margin-bottom:12px}
+.karma-label{font-size:11.5px;font-weight:700;letter-spacing:.05em;color:var(--gold-soft);margin-bottom:6px}
+.karma-row{display:flex;flex-wrap:wrap;gap:12px}
+.karma-item{width:92px;font-size:11px;color:var(--muted);text-align:center}
+.kface{width:54px;margin:0 auto 5px;cursor:pointer;transition:transform .12s}
+.kface:hover{transform:translateY(-2px)}
+.karma-item b{display:block;font-size:11.5px;color:var(--ink);font-weight:600}
+.karma-item span{display:block;font-size:10.5px;color:var(--faint);line-height:1.3}
+.m-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;clear:both}
+.m-actions .left{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start}
+.m-actions.center{justify-content:center}
+.btn{background:linear-gradient(180deg,#efd27e,#c9a227);color:#142a1c;border:1px solid rgba(120,92,20,.55);border-radius:9px;
+  padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn:hover{filter:brightness(1.06)}
+.btn:disabled{opacity:.4;cursor:default;filter:none}
+.btn.danger{background:linear-gradient(180deg,#c0392b,#8f1f2e);color:#fff;border-color:#6d141f}
+.btn.danger:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border:1px solid var(--line-strong);color:var(--ink-soft);box-shadow:none}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold-soft);background:rgba(217,180,74,.08);filter:none}
+.info-sheet{text-align:center}
+.info-ico{width:74px;height:74px;border:2px solid var(--line-strong);border-radius:50%;margin:10px auto 14px;display:flex;
+  align-items:center;justify-content:center;font-size:38px;font-family:Georgia,serif;color:var(--gold-soft);
+  background:rgba(217,180,74,.08)}
+.info-sheet .m-body{text-align:center}
+.form-sheet{max-width:420px}
+.form-sheet .m-title{font-size:22px;margin-bottom:16px}
+.form-sheet .field{text-align:left}
+.sheet .actions-row{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+
+/* ---------- drawer ---------- */
+.drawer-mask{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .2s;z-index:90}
+.drawer{position:fixed;top:0;bottom:0;left:0;width:262px;max-width:84vw;color:#ded2b4;
+  background:linear-gradient(180deg,#062019,#04170f);border-right:1px solid rgba(217,180,74,.22);
+  transform:translateX(-102%);transition:transform .22s ease;z-index:91;padding:24px 0 60px;display:flex;flex-direction:column;
+  box-shadow:18px 0 50px rgba(0,0,0,.45)}
+body.drawer-open .drawer{transform:none}
+body.drawer-open .drawer-mask{opacity:1;pointer-events:auto}
+.dw-head{padding:0 24px 28px;font-family:Georgia,serif;font-size:17px;color:#c9a73f;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.dw-item{display:flex;gap:12px;align-items:center;width:100%;padding:14px 24px;background:none;border:0;color:#ded2b4;
+  font-size:14px;text-align:left;cursor:pointer;transition:background .12s,color .12s}
+.dw-item:hover,.dw-item:focus{background:rgba(217,180,74,.12);color:#f1e6c4;outline:none}
+.dw-item svg{width:16px;height:16px;flex-shrink:0;opacity:.8;color:#c9a73f}
+.dw-foot{margin-top:auto;padding:20px 24px 0;font-size:11.5px;color:#7d846e;line-height:1.6;font-style:italic}
+
+/* ---------- misc ---------- */
+@media (max-width:480px){
+  .view{padding:14px 12px 60px}
+  .brand{font-size:14px;letter-spacing:.1em}
+  .m-title{font-size:22px}
+  .sheet{padding:22px 18px 18px}
+  .m-card{width:96px;margin-left:14px}
+  .person-name{font-size:19px}
+  .f-title{font-size:13px}
+  .tab{font-size:13px}
+  .cards-panel{padding:18px 12px 22px}
+  .card-grid{gap:20px 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+
+<body>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer" aria-label="Menu">
+  <div class="dw-head">Hand of Destiny</div>
+  <button class="dw-item" data-act="about">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+    About Hand of Destiny
+  </button>
+  <div class="dw-foot">The 52-card calendar of your year.</div>
+</aside>
+
+<header class="topbar">
+  <button class="hamburger" data-act="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <h1 class="brand">Hand of Destiny</h1>
+  <div id="themeToggle" class="toggle-switch" role="switch" aria-checked="true" aria-label="Dark mode" title="Dark / light theme" tabindex="0">
+    <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.1 3.1l1 1M11.9 11.9l1 1M12.9 3.1l-1 1M4.1 11.9l-1 1"/></g></svg>
+    <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.4 9.7A5.7 5.7 0 0 1 6.3 2.6a5.8 5.8 0 1 0 7.1 7.1z" fill="currentColor"/></svg>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-act="tab" data-tab="cards" role="tab">Cards</button>
+  <button class="tab" data-act="tab" data-tab="friends" role="tab">Friends</button>
+  <button class="tab" data-act="tab" data-tab="life" role="tab">Life Spread</button>
+</nav>
+
+<main>
+  <section class="view active" id="view-cards"></section>
+  <section class="view" id="view-friends"></section>
+  <section class="view" id="view-life"></section>
+</main>
+
+<div id="modalRoot"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= data ================= */
+var T="KKV5@Z9DVSBWUQb@5[EUaNRL@_ZaGdc2ZcTWM7\\995ZMK`ILD]TK:PadS\\Z<dG2[B2K]8^DZWY78bUEAURVN_cCbQK9W;6T>bQ^;Mc2T@4DM5:dP[c[W6XG3EY]FBE@6U^9BKN7La5XKTb<7NcGFXUO]RJTXQMIAL[GQY;7<_K\\OE?WYZN@E=^JMaT<a9C;=GGY9WbO_dB<\\:`7Wc;Y:2HaR2WASVGTac4P:AK]TTYcAUVB_W9=FXI<UMJcXS^W<762AHa4W\\_]dX2?K9aPABQG;54@B8OILZ[Y8=?H<MCd]2YTPKEbIa_X]`BLa5M@XId_>CDHNLFAS^=<D]]C_A:V<T[NA8^9HK>345678:KV5@ZQDPSBWU9b@a[EUaNRLd_ZaGdc>\\cTWM7\\QZ5ZMK`IL<]TK:Padd\\Z<dG>[G>K]8^DZ2Y78bUEA[RVNWcCb2KQW;6T2K9^;Mc>T]4DM5:dP8c[W6XG3^Y]FBE@6D^QBKN7LZ5XKTb<7YcGFXO]<7JTX9MIA8[G9Y;7<bK\\OE?WYUN@E=^JMET<aQC;=AGYQWbO_R\\<B:`7WV@BVMbI4NWASVGTaW4P:AK]TcYcAUVB_CQ=FXI<UbJcXS^W<K6>AHa4W9_]dX>?KWaPAB9G;;4@B8OIL6[Y8=?H<TCd]>YTP>EbIa_X]QBLa5M@X^d_2CDHN;FAS^=<DM]C_A:V<c[NA8^QH22345678==W6ALbEWT<AV?X96]8VM1[EARPMO`=9LJXOSIaEbbUSWY]9EC=W@cFET[:@8_J9<K]8^DZEAaN^XLC9V3JX7GHE?FB7=1K9XTC=?4\\E9Z6?]I39]RK]`<5E8HV`JcT9Vb3JYPAEM\\OYCDR91[TC_aME[5W_KGb9EaRKL:SERA8L34[9PFb31N@EMMX1T<a9OZ[TIB^E`S=IRPF9=HaRc67E9@]cbUZ9J\\FbDV?EX^JD[:H9O5Z[GO`ES7CGaN\\9IAHa4WYEa?K4FB59EM\\F<8_Eb`3<Z6A9US5ZPXLESYTPHVM9W@AHU=1EY_RU\\OS9]^M\\:]IE9Lb:5W@9C7S5NJcE=1[NA8^9W?@ABCDE@IaBMX79c`^M6KGEFcF6S=?9EY7SV34E[DZV@]`9:_?@OT<E@GHO^JY98L`^WRPE_4\\W7C_9J1Y78bUE9<58?KL9KI_?X[:E]PAX`3198cL`=aNE^UM=YTI9DD1Y]FBEZ:S]_Rc9EGI_J36EaN@JLbD9N4cLCHVE^B^C1[G9X<D1K\\OEL67KIa49CPGI35WE9V?3cF<93U4cTA8EJO`TDZP9X:<DRMXE7WYRGHU9GNPGbS=EH8_b4\\:9EBU4[@]EFXL[<5N9B6:<a^JE7=1aPAB9=VNPF7CE1]IFUM69KOBUZ?KE9JcZ:SV9TW6:H`3ECCDHN@O9=8VN\\YTE?KG\\B^W94XOB5_RE\\3456789>>IaBMX7I1SBWUQbaOA^H9GWB4EH<5DKMCU<[dR>XRc^VXNQ7BUV1]TK1Yc1\\Z<dSNUFd[>4B>1Y78bUWJX7GHE6UDS5MRLGQ1Q^;Mc2b98;VR>cOabVB\\dZAR4^M?[I^JYPAEWMH8QA15XK9B?1cGFXGR[P?@YFW_?c9VT644[9J;XFE1N@E=^JH5WE`8_V<cF<QL;`5[JQ^G@CDNFA\\]X^K;J\\>:<DC^6OS[c<UaZ\\61Yc<JR6HSAC[Q`P?TFHd_R?O8^FRM>6:<a^>CYd?>=1R<Z6A9[;caWA7@TK^4J7`=:FVLdY>JcZXEGT<C?YNAK<BVW?QdC2Lb:5BP6O8`FbUYLC6\\SFV45678Q:12IaBMX7]1SBWU9bTOA^HQGWK4EH<5DKYCU<[dR2cRc^VXN91BUV1]TK\\Yc1\\Z<dZNUFd[24<21Y78bUdJX7GHE6NDS5^RLGU19^;Mc>FQ8;VR2cdabVB\\dZ[R4^M?[I>JYPAEWM46E^V?NF>B?1cGFX1R[P?@YFY_c?QVT674[QJ;XF81N@E=^Jb5WE`8_VUcF<9L;`J[J9^G@CXNFA\\]X^7;J\\2:<DG^6OS[c<HaZ\\61YcEJR6HSAC69`P?TFHD_R?O8^FSM26:<a^5CYd?2=1^<Z6AQ[;RaWA7@TKL4J7`=:FGLdY2JcZ1EGT<C?YQAK<BVW?^dC>Lb:5;P6O8`FbMYLC6\\SFc456789:NNY8C]<GY\\cC31SB8bdT>cF6CEH<5DKT]8G5^?YK<dD2bUSWGA7`_3BU\\TbD7O=Bc\\W7C_QSC2aN^XLC3[W^YM9U1`8^VQHYS\\EV5WZGBDM5:dP2bPFJ?L@9d^M?[I<GTTF[O65d>@MBd:2\\c2[TC_aMFcLCHVE76Z=WJPbHE[9J;XF>HQ_;?P2F<NU?^Od65P\\JXK:aDcTA8EYXK_98[WLGT^K[FHBL8P:AK]TBGRFKQ?<75\\:Qc;LB^[@]E1Jc?WYE3_R?YFB59b;3K:c9JH]Dd@B8OILJD;cO2S5Z2J7`=:F5bN6O7[TFUcP7V=8DS93AK<BVWRPK`_JBAX27S5NJ7DTdK21[`5678Q:;_NY8C]<G3\\cC31SBBbdT2cF6UEH<5DKTT8G5^?YKbdD>bUSWDA7`_3BU7TbD7O=BO\\W7C_9S=>aN^XLCB[=^YMQU\\`8JV9HYW\\EV5WZG7DM5:dP>CPFJ?L@Q_^M?[I<GQTF[O65dS@MBd:>\\2>[TC_UMacLCHVE7NZ=WJPbH^[QJ;XF2X9_;?P>FLNU?^Od6CP\\JXK:a[cTA8EYX=_Q8[WLG^^K[FHBLYP:AK]TBMRFK9?<79\\:9c;LBU[@]E1Jc`WYE3_R?8FB5Qb;3J:cQJH]DV@B8OILJQ;cO>S5ZHJ7`=:F5YN6O7[TF\\cP7V=8DEQ3AK<BVVRPK`_JB5X>7S5NJWDTdK>1[Z56789:;@@Z9DOcHZJ7LYF[D9;ZY2]8VDDKTI@68O^?YKNP6cZMK`ILHH9<X4A7`JUM4TbD7712K]8^DLHPd42aNY8?KLQ@;FMRLGcA\\[WZG<a]7D:dP2Z6?;EOA8H4PZL\\8C3R4YdH>:S]_2XKTb<7S]P:HKYI78W_KGb9]V>B^C1[GDNICR=QSKTLD`9ORTWE`8_V\\IH=8@dM>@M6D3[JQ6C=3NFA\\8P6NY?8d^J=7d@>W?>NPGbS=YZ[GO`EKKVI_DM:ONNQD;162P9b;3M>66^S3CYd?ZMWD14@BMZPXLER1KbQLN_[\\`C4N6O7[IM@X4cP7LU6493AKHW@9Z;[79NJcEaDZ<_RE<bU3X678Q:;<4@ZQDOcHAJ7LYF[D7;ZY>]8V`DKTI@68U^?YKNP6MZMK`ILH4Q<X4A7`TUM4TbD7b1>K]8^DDHPd4>aN78?KL9@;1^RLGcA\\2WZG<a]7K:dP>Z6?]EOA8H4P8L\\8C3R4^dH2:S]_DXKTb<7SHP:HKYI7PW_KGbQ]d2B^C1[G4NICR=9S2TLD`QORaWE`8_V\\NH=8@dM28M6D3[J9?C=3NFA\\KP6NY?8dLJ=7d@2WQ2NPGbS=@Z[GO`EK;VI_DM:O^N9D;16>RQb;3M26L^S3CYd?GMWD14@BcZPXLER1Ab9LN_[\\\\C4N6O7[WM@X4cP7ZU64Q3AKGW@QZ;[7<NJcEaDZa_RE<bU3]6789:;<AALbEP[:LKGEZ4\\cbS=?Q5;ZE8:Q[^bNPL=3CU<[[;:C>_?@:[IDR8S?KX]CIAHSG:OIJR3NEQZ`FV=JZ\\OFD4[W4T>I_?X[\\NHdF>PAc?]I398;SXG3abVB=7:aZP_=?5dH>:S]QE^V?NFH53B?1cGF;dN25W_KZ`ID4Z=W8H5NICR=:7KIa4Q_Q2MX1T<a[AR1GY9W^D3[JQ^Gb7EJ?K@BNNY?8dO2LOS[c<L9=1YcAUVB3HSAC]?dCLY=d827U2AHa4WY<:<a^JEI[@RK[O5^;A9[;TS>:Q4;cO2SCXWc1Cd]>O7[TF8M_:H`3EGT?493AK<B@1FAS^=<[O8`FbH=I\\SFQcVID78Q:;<=RALbEP[:8KGEZ4\\cSS=?95;Z?8:9[^bNXL=3CU<[];:C2_?@C[IDR8S?IX]CIAHSA:OIJR3NH9Z`FV=JS\\OFD4[=:T2I_?X[ONHdF2PAI?]I3Q8;JXG3abVBR7:aZP_=35dH2:S]NE^V?NFHQ3B?1cGFZdN>5W_K``ID4Z=WFH5NICR=V7KIa49_=>MX1T<aJAR1GYQW\\D3[J9^GO7EJ?1@BFNY?8dO>DOS[c<LQ41YcAUVB[HSAC]?d=LY=d8>7T>AHa4WY>:<a^JEII@RK[O5^_AQ[;TS2?94;cO>SXXWc1Cd][O7[TF8MN:H`3EGTH4Q3AK<Bd1FAS^=<FO8`FbH=>\\SF9cVIP789:;<=QQ\\;F`2=\\LYF[DdI;`C:<B_XFSV34EH<`\\948G5^2[B8=J15=`_3BUV1LO=BQF?aYC_QS;51F8bUEA:S[GHE6\\OFD=1K9W;6d_S9:JU@Ib14DM5:`;SD2RK]C:aZP_=K:LIDa8V=<S`acP4@B963B?1c_O`BZ\\:1X<2aRKL:S@VdB2A8VKIa4Q_;3LH4NU?^4CSN6AR1EWdV2S=IHEJ?K@BV<4^K[FHB\\d@>WYRG93aZ\\61Y4VW@aDP18CGaN\\9RG>XL[<5N58P[HTQY^Z4:c9JH[CEcKG]^B@TK_d`>8`=:F5bQ=[TF8M?^JV=8DIKd1bT1d_>C5>8VN\\YT`S5NJcEa_]PG:`WJ38Q:;<=2B9\\;F`>=ULYF[DdIV`C:<B_X1SV34EH<O\\Q48G5^=[B8=J15B`_3BUV1QO=B9F?aFC_9S;51?8bUEA:SaGHE6\\OFC=1KQW;6__SQ:JU@Qb14DM5:S;SD>RK];:aZP_=K5LIDa8V=1S`acP4@8Q63B?1cbO`BZ\\:1U<>aRKL:E@VdB>A8AKIa49_;:LH4NU?^SCSN6AR1GWdV>S=IHEJ?1@BVE4^K[FHB6d@2WYRG\\3aZ\\61YOVW@aDP1FCGaN\\QR=2XL[<5N18P[HT9YKZ4:cQJH9CEcKG]^W@TK_d`2;`=:F5b96[TF8M?^_V=8DIKdSbT1d_2C928VN\\YT:S5NJcEaJ]PG:`WJU89:;<=>CC]<GRd3]=_Ha5J7<VM1[EUaG:Q[^bNWRG5^?YKNd=J15ZMK3S?59<X4=_J9V;NK_^DZEBHVHbUEA:S<a?KLQ@;A5^VQHYZOJDK[R6NH7;VR>cL`VH4PFJ?LMC3R4^M?1V=4TF[O[QA15XKTES=5P:HKUa>4cLCHaOMd5>B^:L34[9J;QCU[\\ZXW[_V\\ABcK^@dM>V?3bEYXLO5MN[WLG<U5WdO2@]cbG14P:AK]5M@O4RFK^_b4\\:Qc?27CGaN\\Y^FGUI9]KP[HTQYUN_ETLb`W=OILJd=2J=?H<ND91GI<^6XW5M?^R3LdZDIKdJ2_M2^M\\:]IKVN\\YTE4S`FbH=@Y?^9H;a?>5Q:;<=2?9C]<GRd3<=_Ha5J7XVM1[EUa4:9[^bNW_G5^?YKNJ=J15ZMK9S?5Q<X4V_JQV;NK;^DZEBHVNbUEA:S<K?KL9@;A^JV9HYZODDK[R6NHZ;VR2cL`EH4PFJ?LBC3R4^M?HV=4TF[OV9A15XKTbS=5P:HKUa24cLCHEOMd52B^AL34[QJ;:CU[\\ZXWS_V\\ABcK<@dM2V?3?EYXLO5MK[WLG<U5LdO>@]cbQ14P:AK]@M@O4RFK;_b4\\:9cA>7CGaN\\J^FGUIQ]VP[HT9YUQ_ETLb`WHOILJd=>Y=?H<NDQZGI<^6XWOM?^R3LdDDIKdJ>_K>^M\\:]I[VN\\YTE4R`FbH=@Y6^QH;a?2N9:;<=>?DDOcHS^?ON;P]>`^cGWD\\@7`HB;UJ>Y7S48G5^?Y^6;:C>_??<X4A7`_NV;NK>L`;P=<@?YLPO;B3>1Y]U]PS`=1>W;6T>I_`:JU@YLI^8;VR>cLGNC:^_1cWX;Ob>D1DBKN7LID\\=;W[>GI@63B?1cG7];8a>4c`VT6`ID4BJ;XF><D;ORVYcG<UC;=Z>PGJWbO_D4P>K;]H>U4Y8[WLG<U73;J\\>:<4Xa814P:8T;C5>NPG=FXI<UN5R;KA>BU^]Z=cP:B?b;3M>6:YJH]DUN66[;TS>VN;C\\JG:BV:a;R@>OBCK5C4N6O>F;b^>W6_3AK<BVW?Z;[7>8V<TM3P6O8XH;a?>XO4RSTUVWXA\\;F`>=W7b@R:O8=`5;ZY>]8_[^bNWX]VA;H_>JX;a7[B8=JNM;\\L>C=KF?a6X]C>S;51>K]LZ`FV=JK`@;AI>3JPHYZO]C3=^;Mc>TC<\\_HWJKTM7;SD>RK?5L\\8C3RY?;@G>b3LA15XKTbO`;^4>[T;MIA=3R[BY;7<>aR3ScM]Tba>_;?P>Fb1@DSJR[FYL;`U>Z[U^G@CbaZ]K;Y:>HaP74^K[FHSI;_N>\\F`?<73aZ\\_c;LB>5Z1`P?TFH5WD;16>AH;YU`RZ\\A6G;IV>M\\T_:YbH5M>4;cO>S5ILN_[\\AS_<;DW>@A:1BLa5M@JP;G8>^MUI61FAS^@U;4X>7SYcVIZM@7L:;<=>?@TT_1KV5@_O8=_Ha51<B_XKJPKQ[^bNWXVFBb1cTW5C>_?@OT@Padb>GHO@8_J9V;8OIJR3NU=S<R[G?W_Zda><58HEJN@PbaaJU@YLIb5dP2Z6?]<^_1c[W6BaZP_=KW_S]_RcQ?X2\\OYCDRKHKYI796J1JTXQMIPSEX@]AUQP7@VdB2[B5TLD`9^Y7LH4NUba5H=8@dN`7WdV2SW2HaRc67X<DRMXE_FAK]TBZMBH9T;C5>bQc;LB251O6LY=d8cBSTCbV\\T<a^JEICWc9JH]DUCYbH5MWD>BV^b3aW_F5bQLN_?SVQ<;DW@H`3EGT<O]IE[cFLT5W@9Z;[PV<9TM3Pa`WJ=4DTd;<=2?@AbT_1KV5@>O8=_Ha5G<B_XKJPH9[^bNWX@FBb1cTW8C2_?@OT_Padb2GHJ@8_JQV;9OIJR3NUVS<R[G?W;Zda2<58OEMN@PbaIJU@YLIbJdP>Z6?]R^_1c[W63aZP_=KWNS]_Rc9?U>\\OYCDRSHKYI7Q6<1JTX9MIRSEX@]AU[P7@VdB>GB5TLD`Q?Y7LH4NUWa5H=8@dZ`7WdV>Sd>HaRc67a<DRMXE_>AK]TBZM<HQT;C5259c;LB>58O6LY=d8EBSTCbV\\M<a^JEICNcQJH]DU@YbH5MWDPBV^b3aWbF5b9LN_aSV9<;DWJH`3EGT<U]IE[cFL@5W@QZ;[YV<QTM3PL`WJ=4DTI;<=>?@AFF`2=W6A`P]>`^M62ZY2]8VM=UJ>Y7SVWH_2JXOS6:C>_?@OA\\L2C=W@PNK>L`^W]512K]8^>B3>1Y78`AI23JX7^6T>I_?XMMc2TC=?6VR>cL`=ZSD2RK]`YOb>D1Y]2@G2b3JY]W[>GI_J8^42[TC_V8a>4cLCM7<2aRKLUXF><D1KJ?P2Fb31>=Z>PGI3Y`U2Z[TI7]H>U4cTSY:2HaRcVJ\\>:<DRH_N2\\FbD_C5>NPGb2LB25Z[GJKA>BU4[X162AHa4O3M>6:<aSIV2M\\F<:TS>VNPFCcO2S5ZP>R@>OBUZ_DW2@AHU?b^>W6:H@G82^M\\:O[7>8VN\\\\4X27S5NLa?>XOB52<=2?@ABCF`>=W6A=P]2`^M6WZY>]8VM@UJ2Y7SVNH_>JXOSK:C2_?@O>\\L>C=W@LNK2L`^W`51>K]8^^B321Y78WAI>3JX756T2I_?X1Mc>TC=?2VR2cL`=KSD>RK]`]Ob2D1Y]8@G>b3JY^W[2GI_JB^4>[TC_38a24cLC>7<>aRKL1XF2<D1KY?P>Fb317=Z2PGI38`U>Z[TIA]H2U4cTIY:>HaRc2J\\2:<DR3_N>\\FbDJC52NPGbXLB>5Z[G7KA2BU4[616>AHa4T3M26:<a>IV>M\\F<ITS2VNPF_cO>S5ZP?R@2OBUZXDW>@AHUMb^2W6:HcG8>^M\\:2[728VN\\T4X>7S5NCa?2XOB5=<=>?@ABGGRd3>IaRAV?X9N;dB_XKJP435DKTI@6>[dR>DZVIE\\PAG3RaX4A7`_3AdG2[:@8V@?YLT6:?R[G?W]6X58?KLQ@92FB7=1KNa]7_S9:;YXCOQ\\_B5EOA8H4_GSANdU2XUZC`1^9K7S`acP4JWVAd\\>NP^S6dN2542aRKL:S5D1K\\OE?DH]8CU[\\Ka9C;=Z>TQL;`U2ZI\\:`7WdV@U5C=3NF6DRMXE_=[L9Xa814d73aZ\\61RUNM3JR6>bZ3Q`P?D5NQD;16Za^JEICDV8_ETLb`EZ6A9[;T\\ND9C\\JGP^6XWc1CA;DW2@AHGC?Y]NZA3BVW?aRZRDU?O]XGX9TM3P6O4bU3YLC6A=2?@ABC7GRd32Ia`AV?XQN;_B_XKJP435DKTI@6d[dR2DZVGE\\PAG3R2X4A7`_3[dG>[:@8:M?YLT6:@R[G?W]6858?KL9@M>FB7=1K?a]7_SQ:YYXCO9\\_L5EOA8H4TGSANdU>6UZC`1^Q:7S`acP4RRZaWVAd[^S6dN>5G>aRKL:S?D1K\\OE?WH]8CU[\\]aQC;=Z269L;`U>Z5B:`7WdV8U5C=3NF?DRMXE_=KLQXa814L73aZ\\61QUNM3JR6@bZ39`P?25N9D;16Fa^JEICDB8_ETLb`7Z6AQ[;T=NDQC\\JG1^6XWc1CK;DW>@AHaC?Y]NZA]BVW?aRZ7DU?O]XG_QTM3P6OSbU3YLC69=>?@ABCWW6ALbEP6_Ha5J7LA?Q5;ZY2L9B;UJ>Yb3CU<[dREJ15ZMK`PW@cFENZ_BQF?a6XH<@?YLT6aJKcM\\@T51RVN_cCJ1K9W;6T7?4\\EV5WLaNESB^U?YTIQ7;SQKWQ5L\\854TF[O65;;W[>GI_Z5P:HKYIY3R[P?@Y2WJPbHF89QScM]TbB^JM:B5T;Z>PGI35U8@dM>V?JIRPF9K;>3NFA\\]XY1WASVGT37d@>WYRCEL]I8M@UFXI<UNM<d827CGa[cP:BSTCd@78P[HTR1aPABQGJ2`3<Z6A1?H<ND9C5:F5bQLNZ1EbIa_XM8DIKdJ2KJY5U649`<DU?O]XW@Y?[RId@4DTdK21c2?@ABCDFW6ALbEPE_Ha5J7LN?95;ZY>ZQB;UJ2YB3CU<[dRQJ15ZMK`FW@cFENZ?B9F?a6Xa<M?YLT66JKcM\\@TX^YMQU]P<1KQW;6TM?4\\EV5W?aNESB^UYYTI97;SLKW95L\\8T4TF[O656;W[2GI_J5P:HKYIK3R[P?@YcWJPbHF8I9ScM]Tb\\^JM:B5T@Z2PGI35T8@dM2V?^IRPFQK;Y3NFA\\]XM1WASVGT97d@2WYRUEL]I8M@]FXI<UNMPd8>7CGa1cP:BSTCK@78P[HT91aPAB9GW>`3<Z6A;?H<NDQC6:F5b9LNT1EbIa_X?8DIKdJ>4JY5U64Q\\<DU?O]XE@Y?[RIdV4DTdK>15>?@ABCDIIaBMX7Qa`^M6KGEBcF6S=?QMY7SV34EXDZV@]`Q7_?@OT<EQGHO^JYQ`L`^WRPE^4\\W7C_QM1Y78bUE6<58?KLQKI_?X[:EGPAX`31QEcL`=aNEcUM=YTIQFD1Y]FBE6:S]_RcQSGI_JZ6E=N@JLbDQ?4cLCHVEQB^C1[GQY<D1K\\OE767KIa4QSPGI35WEVV?3cF<Q3U4cTA8E4O`TDZPQE:<DRMXEDWYRGHUQZNPGbS=EV8_b4\\:Q@BU4[@]E]XL[<5NQ`6:<a^JEQ=1aPABQ_VNPF7CE?]IFUM6Q@OBUZ?KEOJcZ:SVQTW6:H`3E<CDHN@OQE8VN\\YTEGKG\\B^WQHXOB5_REO345678Q^=W6ALbEJT<AV?XQY]8VM1[EQRPMO`=QLJXOSIaE`bUSWY]Q^C=W@cFEW[:@8_JQRK]8^DZEPaN^XLCQE3JX7GHE4FB7=1KQ\\TC=?4\\EWZ6?]I3Q7RK]`<5ECHV`JcTQ_b3JYPAEQ\\OYCDRQ1[TC_UMEY5W_KGbQ7aRKL:SE8A8L34[QbFb31N@EUMX1T<aQEZ[TIB^E<S=IRPFQ5HaRc67E8@]cbUZQ?\\FbDV?EK^JD[:HQL5Z[GO`EQ7CGaN\\QIAHa4WYE_?K4FB5Q?M\\F<8_EX`3<Z6AQ[S5ZPXLE:YTPHVMQE@AHU=1EP_RU\\OSQA^M\\:]IEXLb:5W@Q`7S5NJcE31[NA8^Q1?@ABCDEJJU4NY8CUX9N;P]>4Q5;ZY2]N1_ZaGdcYYKNP6L=8@OT<E\\PC59<X4A7Xa6X]CIA9YLT6:OINW]6QZ`F;KLQ@;AIPX[:EJN@]4\\EV5WZ>]I398;VQL@9NC:^5[I<GSAN;;@G2b3JZNFHUL]3Y1cGFXUO2@YFDU<^]c9VT6`I1WY6H5NI_P2Fb31NZ^Od62MXa3cF<QL;G1B<\\:`7dK@BVMbIc8dO2@]cYEC`3^6OK<73aZ\\6Nd^>8_b4PTFH5VI_6O8^FGUILK4FB59b=>=1aPAB@XUa\\RQ_OH<ND9C\\TKED34J7<^R3LdY>EY]NZA[Q\\aRZXS`7PO]XGc3d5[RIdL>K9>XOB5_R<@ABCDEFXJU4NY8C4XQN;P]2A95;ZY>]71_ZaGdcaYKNP6L=6@OT<E\\PX5Q<X4A7]a6X]CIACYLT6:OIIW]69Z`FAKL9@;AIYX[:EMN@L4\\EV5WZT]I3Q8;V6L@QNC:^:[I<GSANO;@G>b3JINFHUL]ZW1cGFXO]]@YFDU<^6QVT6`IDQWY6H5NIZP>Fb31N`^Od6>MXF3cF<9L;K1\\<B:`7L1@BVMbIQ8dO>@]c@EC`3^6O;<73aZ\\6Ad^28_b4ITFH5VI_XO8^FGUI[K4FB5Qb:2=1aPABEXUa\\R9_MH<NDQC\\NKED34J7@^R3LdY24Y]NZA[9\\aRZXS`7EO]XGc3dV[RIdL2K52XOB5_RW@ABCDEFZZ9DOcHS9R:O8=_HD7`C:<B_O68:Q[^bc]`QA;H_HOT<E\\PAScFENZ6[R8_J9V;N:?YLT6:OOT_DI5HP8;AI23JX=Pba4`8^_YLIbOB8HA7b14DM79NC:^_1`67:aZP_CG2b3JYP:MBd:2\\O<JLbDQ`;BYFDU<^S_]AUN\\3_6VdB2A8L8E=^JM:B:DSJR[F:QdM>V?3c[CbaZN_?^BVMbI4_b]cbUZ93]>WYRGHU`O4RFKQ?QaDP19=FA]E1JcXS;MKJ`d7>H78P[HTQ_RK[O5^SOB8OILJdTTK_d`>]<>OBUZ?KEAHU=1Eb\\X4cP7V=POQP;G82A9Z;[7>8cY?[RIdLF7]PG:`WEABCDEFGNZQDOcHSZR:O8=_H67`C:<B_[68:9[^b8]`9A;H__OT<E\\PAJcFENZ6[98_JQV;NV`AQP=<M;T_DI5HPN;AI>3JX`Pba4`8JAYLIbOB89A7b14DMPQNC:^_1=67:aZP_<G>b3JYPMMBd:>\\OTJLbD9`;_YFDU<^SD]AUN\\3_MVdB>A8L5E=^JM:BHDSJR[F:PdM2V?3c;CbaZN_?ABVMbI4_I]cbUZQ322WYRGHU3O4RFK9?JaDP1Q=FX]E1JcXSPMKJ`d72b78P[HT9aRK[O5^S4B8OILJd`TK_d`2]82OBUZ?KJAHU=1EbYX4cP7V=LO9P;G8>IQZ;[728bY?[RIdLO7]PG:`WBABCDEFGLLbEP[:TbV?X9N;PE^H9GWD\\PC?1_ZaG[;H_2JXO:G3Rc^VXT7`_3BUVVHS3Yc1\\?`9P=<@?X:S<R[G?9I23JX7GN\\Ud<2FB;X`31Q^;P7b14DM5^8H4PFJ?HNdU2HV`9EWMX\\<UG15XKTb<Wd\\>N@JLD=3R[P?@\\UN\\3_?cC8L34[9J?>67KIa41BcKb]Q@_R1GY9WbZ8EYXLO5a\\]X^dS>GSVGTaCQ;K]TBZM5HUVB_`Xd_C]?d^>82>BU4[@]JHa4WYE3XOcLGSNWOBQG;IV2G9[;TS>V37@TK_d`RS8GI<^6cHU=1EbI^[Q1BLa5VK<BVW?aXS^=<DU?7:V<9TM3`8^9H;a?_BCDEFGH3LbEP[:TBV?XQN;PU^HQGWD\\VC?1_ZaGH;H_>JXOSG3Rc^VX37`_3BUVYHS3Yc1\\cQP=<M?Y1:S<R[G?\\I>3JX7G9\\Ud<>FBPX`319^;=7b14DM5<8H4PFJ?MNdU>HV`?EWMX\\<UY15XKTb<:d\\2N@JLS=3R[P?@<UN\\3_c?R8L34[QJ[267KIa4GBcKb]9@?R1GYQWbI8EYXLO52\\]X^dS23SVGTaC9JK]TBZM5XUVB_`Xd7C]?d^28G2BU4[@]\\Ha4WYE3UOcLGSNWdB9G;IV><Q[;TS2V27@TK_d`FS8GI<^6BHU=1EbIX[91BLa5`K<BVW?a3S^=<DU?1:V<QTM3Q8^QH;a?^BCDEFGHMMX7Q\\;FXWUQb@R:7_XKJP4bQ;UJ>Y7S\\b1cTWM7;8=J15ZMFUV1]TK:WQF?a6X]UHVacGbXQ3>1Y78bb:Zda><5@7=1K9W;R8DK[R6N:^U[F<YX_\\dZ>UM=XE@67:aZKKN7LIDaJd:2\\OYCP?1cGFXU4Z\\:1JTXb^C1[GQY;2A8L34[U5TLD`9OJcKb]Q@D>^E]7CSNY<\\:`7Wd7VMbI4_9SL`I5P6NbZM5J=7d1_`XdW2^c25Z[GO`TU4[@]E1WSTCbV\\@M59b;3M>7QG;IV2M88OILJd==V^b3aWAJUZ?KED31G9K5C4N5La5M@X4ZVW?aRZXMHMaQI61U^WQU;4XV5_RE<bU1CDEFGHI]MX79\\;FTWU9b@R:K_XKJP4b:;UJ2Y7SQb1cTWM7F8=J15ZM?UV1]TK:a9F?a6X]6HVacGbXX321Y78b]:Zda2<5H7=1KQW;V8DK[R6Na^U[F<YXc\\dZ2UM=GE@67:aZbKN7LIDaXd:>\\OYC3?1cGFXO>Z\\:1JTX1^C1[G9YY>A8L34[75TLD`QO8cKb]9@Db^E]7CSN::`7WdV>ZVMbI4_QdL`I5P6NaZM5J=7d>_`XdW>^<>5Z[GO`5U4[@]E17STCbV\\@=5Qb;3M219G;IV>MK8OILJd=9V^b3aWAWUZ?KED3;GQK5C4N8La5M@X4DVW?aRZXKHMa9I61[^W9U;4XR5_RE<bU6CDEFGHI]]<GRd3><31SBWUQG:<B_XKJR?1_ZaGddU<[dR>D3>_?@OT<>=W@cFEN3IAHS3Yc1_QS;512S9O;B3>1BbTB:ZdaW3DS5MRLU=?4\\EV5QOQ\\_HWJ::^_1c[W<3R4^M?[B`1^9BKN_DR9=;W[X_aME8S=KHVE7O`BJ1[GQY;7?R=QScM]1U[\\ZXWS_;=Z>PGIZSN6AR1GabaZN_?1G=3NFA\\]dQ74^K[FU`3^6OS[<5>NPGbS[]?d^>8_dGaN\\9R;RbV\\@MKJ>D=@78P[DYd?>=1a>EcKG]^?_\\JG:BV^?d]2YTPH@4N6O7[TO?Y]NZA[TDHN@OQP<2Lb:5W@=_A:V<9TW6\\SFQcV@DEFGHIJc]<GRd32F31SBWU9E:<B_XKJN?1_ZaGdIU<[dR2DA2_?@OT<H=W@cFENSIAHS3Yc3_9S;51>YQO;B321cbTB:Zda_3DS5^RLQ=?4\\EV5SO9\\_HWJ;:^_1c[W53R4^M?[1`1^QBKN2DRQ=;W[9_UME8S=OHVE7O`B;1[G9Y;7BR=9ScM]3U[\\ZXWS>;=Z2PGI1SN6AR1GbbaZN_?1T=3NFA\\]B974^K[F:`3^6OS[Z52NPGbSd]?d^28_aGaN\\QR;3bV\\@MKJDD=@78P[SYd?2=1a5EcKG]^?^\\JG:BV^Rd]>YTPHL4N6O7[T=?Y]NZA[?DHN@O9P4>Lb:5W@\\_A:V<QTE6\\SF9cVVDEFGHIJOOcHS^?JcdI2T<AVH\\@7`C:<SKTI@68:^ZV@]`QA?2bUSWY]JR8S?59<d7O=BQF?IZEBHVac2I5HPd42T4[W^YM9<S5MRLGcAK[R6NHdVM5:dP2Z\\2RK]`<5@1Y]FBE@7a8V=4TF`R9=;W[>CQ`;^42[:U<^S6dN<4Z=WJPbK1K\\OE?WT`9ORVYcISJR[F:Y@4P\\JXK:63[JQ^G@8ZPQ1;Y::RMXE_=1ZV?EC`3^V[:H9T;C@P19=FXI]M:O6LY=`;162AHaQ=@78P[HAUN6@RK[214@B8OIb9C\\JG:BU34J7`=:SW2@AHU=WIKdJ2_RYHN@OQP;]U?O]XGcRZ1]C_A:8TdK21[NSEFGHIJK?OcHS^?J5dI>T<AV9\\@7`C:<<KTI@68:7ZV@]`9AO>bUSWY]=R8S?5Q<B7O=B9F?QZEBHVacFI5HPd4>?4[=^YMQZS5^RLGcEK[R6NHdBM5:dP>ZH>RK]`<5V1Y]FBE@aa8V=4TFcRQ=;W[2M9`;^4>[5U<^S6dNH4Z=WJPbP1K\\OE?Wd`QORVYc4SJR[F:Y24P\\JXK:43[J9^G@[ZP9K;Y:=RMXE_=1^V?EC`3^Y[:HQT;CMP1Q=FXI9M:O6LY=S;16>AHa5=@78P[H^UN6@RK[R14@B8OILQC\\JG:BG34J7`=:cW>@AHU=KIKdJ>_R[HN@O9P;RU?O]XGc6Z1]C_A:NTdK>1[NHEFGHIJKPP[:T_1K[Z4\\cC31:UaNRLI3TH<5DKTI_:FBb1cT1\\PAG3RcKNZ6[IDRZ5UM4TbD4BHVacGb\\A:S<R[Gc6\\OFD4[CJN@Pba43V5WZG<a1SB^U[F<UOA8H4PFa@67:aZPNWMX\\<UZR^V?NFHUL8S=5P:HI7O`BZ\\:3X@]AUN\\H?WY6H5N<=^JM:B55`8_V\\ABD]7CSN6AKYXLO5M6TJ?K@BVMI_=1WASV:C`3^6OSFL]I8M@OBKYT7VW@b1JcXS^W13_R?O8^cICD=@78TTLb`WX7\\cKG]^?XPR1[Y8=?AD34J7`=GbIa_X]`3GT<C?Y]R[cFL=JYc4RPK`_JNaDZ1]C_Z<bU3YLC6FGHIJKL[P[:T_1KIZ4\\cC31DUaNRLI3RH<5DKTI5:FBb1cTU\\PAG3RcMNZ6[IDR45UM4TbDTBHVacGbbA:S<R[GD6\\OFD4[BMN@Pba4HV5WZG<aVSB^U[F<aOA8H4PFc@67:aZPGWMX\\<UZb^V?NFHUA8S=5P:H:7O`BZ\\:SX@]AUN\\<?WY6H5NR=^JM:B5[`8_V\\ABG]7CSN6A6YXLO5M6\\J?1@BVMO_=1WASVFC`3^6OSDL]I8M@O4KYT7VW@[1JcXS^WM3_R?O8^NICD=@78@TLb`WX7PcKG]^?XbR1[Y8=?aD34J7`=4bIa_X]`VGT<C?Y]5[cFL=JYW4RPK`_JZaDZ1]C_G<bU3YLC<FGHIJKL``2=W6AL2[DdI2T<=6S=?Q5;WAC?1_Za6Bb1cTWMA4dD2bUSLENZ6[ID[?a6X]CIDd[>4\\W7dV=JKcM\\ID4[W^YM2B7=1K9WT>PAX`31<<YXCOQ\\6J?L@9NCSBE@67:a=[O65dH>?HUL]38QQXUO]RZ<5DU<^S6d;8OMd5>BA><D1K\\OCb31N@E=?:Y7LH4N1<QL;`U2_9K;]H>UZA\\]X^dSaHBL`I5PBbDV?EC`bKQ?<73a1XI<UNM3cH5VI_DMTGUI9]Z=WB59b;3MM<8_ETLb47CEcKG]dUM6Q4;cD5bQLN_[28M?^R3Lb;b^>W6:UL=JY5U6SAS^=<DUEbH=@Y?[NQcVIZM@ZGHIJKLM6`>=W6AL[[DdI>T<I6S=?95;DAC?1_Za?Bb1cTWMa4dD>bUS6ENZ6[IDX?a6X]CI]d[24\\W7CV=JKcM\\ID4[=^YMdB7=1KQW[2PAX`31><YXCO9\\4J?L@QNC\\BE@67:aW[O65dH27HUL]Z89VXO]<RZa=DU<^S6dJ8OMd52BK2<D1K\\Ocb31N@E=I:Y7LH4N\\<9L;`U>DQK;]H2U4A\\]X^dS[HBL`I5P=bDV?EC`^K9?<73aYXI<UNM3MH5VI_DMBGUIQ]Z=7B5Qb;3M=<8_ETLb17CEcKG]KUM694;c95b9LN_[W8M?^R3L>;b^2W6:PL=JY5U6AAS^=<DUXbH=@Y?[`9cVIZM@3GHIJKLMRRd3>IaBdEZ4\\cC33WD\\@7`C>dc2RPMOI5^?YKNPa3Rc^VXNBHO^JYQME2[:@8_JZbXMA`9P4?W]6QZ`\\HE6\\OFDccA\\Ud<2C<a]7_S93@A7b14DW3abVB\\dDSANdU2H\\2b3JYPA@I_JZ6E^7FXUO]RZ`b9];8a>CQY;7<2ad:P7@VdBc<H]8CU[2I35WE`8RY9WbO_DP@CbaZN_M<U5C=3NOTaCQ74^5HUQI;_N^bS=EL]I?O`EKYT7YaN\\9R;KKUI9]Z=cNSNWV1_]P;IV2M\\F3]^?XUa\\R:BV^b3acI<^6XWc^9K5C4N6VT<C?Y]NX82^M\\:]Nc3dC2LbH\\B^WQU;O:`WJ=4D^HIJKLMNJRd32IaBYEZ4\\cC3QWD\\@7`CMdc>RPMO25^?YKNP[3Rc^VXN:HO^JY9M@>[:@8_J8bX@`AQP_?W]69Z`JHE6\\OFDbcA\\Ud<>X<a]7_SQ@@A7b14D`3abVB\\dASANdU>H9>b3JYPAPI_J36E^?FXO]<RZWbQ];8a2]9Y;7<>a6:P7@VdBQ<H]8CU[ZI35WE`8`YQWbO_DH@CbaZN_E<U5C=3N6TaC974^\\HU9I;_NObS=EL]IFO`EKYT7DaN\\QR;KcUIQ]Z=cASNWV1_]\\;IV>M\\FU]^?XUa\\d:BV^b3a<I<^6XWc2QK5C4N6<T<C?Y]Na8>^M\\:]]c3dC>Lb7\\B^W9U;_:`WJ=4DSHIJKLMNSS^?JU4N^a5J7LYF?9GWD\\@7J<5DKTI@U_2JXOSI4F4dD2bUNO^JYQM;aS3Yc1\\Z5VacGbXMJPd42aN^7E6\\OFD4LYZO]C3DYdF>PAX`FWJKTG@A94PFJ?L@GV`JcT9XW>:S]_RcDUL]38QA\\KYI7963@VE7O`BZ7F8OMd5><5NICR=Q5]8CU[\\ZD4NU?^OdK=8@dM>VT>U4cTA8IaRc67EJ@BL`I5P6_UQI;_N229T;C5>NJSAC]?d^X5VI_DM:Oa4WYE3_STQYU`RZI]DUN6@RF5MWD14@4<ND9C\\JdVM9a;R@DU=1EbIa2`3EGT<CbN@OQP;GUMaQI61FO=@Y?[RI^;a?>XOBJIJKLMNOYS^?JU4NQa5J7LYFMQGWD\\@7;<5DKTI@S_>JXOSI3F4dD>bUYO^JY9M;cS3Yc1\\Z1VacGbX@\\Pd4>aN^ZE6\\OFD4VYZO]C3DadF2PAX`cWJKTG@AG4PFJ?L@bV`JcTQXX2:S]_Rc@UL]Z89APKYI7Q63dVE7O`BZ4F8OMd5225NICR=9a]8CU[\\ZN4NU?^Od^=8@dM2VE2U4cTA86aRc67EJ\\BL`I5P6OU9I;_N>FQT;C52NDSAC]?d^45VI_DM:Ya4WYE3_ZT9YU`RZO]DUN6@R]5MWD14@C<NDQC\\J3VMQa;R@DU=1EbIad`3EGT<CFN@O9P;G>Ma9I61FP=@Y?[RIA;a?2XOBXIJKLMNOaaBMX7Q\\B2T<AV?XM3OA^H9GX@68:Q[^7aE:FBb1QLHF4dD2\\DR8S?592AHS3Yc1TJR3NUFd<5HPd42aA23JX7GHV_?X[:EJ?bOB8DK[X398;VR>3Q7;SD2RO<GSANdUADa8V=4T^_JZ6E^VH7963B?19A=3R[P?GD4Z=WJP@CR=QScM6a4Q_;?P835WE`8_:B^E]7CSQRPF9K;][4_98[WL^5P6NY?8a;_N2\\FbE8M@O4RF:<UNM3JRF_DM:O6LB9]Z=cP:bCD=@78P1V2M\\F<8LLJd=2`3HFUM6Q4;F<^6XWc14a_X]`\\PdKdJ2_RUDE[cFL=J261FAS^=DdL>KG\\BRZM@7]PG8JKLMNOPSaBMX79\\?>T<AV?X53OA^HQG9@68:9[^AaE:FBb1HLHF4dD>SDR8S?5Q3AHS3Yc1YJR3NUFdc5HPd4>a1>3JX7GHJ_?X[:EMRbOB8DK[33Q8;VR2N97;SD>RU<GSANdUFDa8V=4Td_J36E^V\\7Q63B?1@A=3R[P?TD4Z=WJP_CR=9ScMDa49_;?PM35WE`8_5B^E]7CS2RPFQK;]34_Q8[WLJ5P6NY?8X;_N>\\Fb78M@O4RFG<UNM3JRH_DM:O6L_Q]Z=cP:?CD=@78PXV>M\\F<8[LJd=>`3:FUM694;E<^6XWc1Ma_X]`\\PbKdJ>_RUOE[cFL=JB61FAS^=8dL2KG\\BDZM@7]PGKJKLMNOPUU4NY8C]47LYF[DdNP4bdT>cY>Y7SV348XOSIaE:C15ZMK`I]YQM;\\L279V;NK>LLR3NUFd[YKcM\\@T_FX7GHE6\\[N@Pba4`DU@YLIbOdKTG@A7bP?L@9NC:4cT9X;ObbYPAEWMXdZ6E^V?NTLbDQ`;^>TXQMIA=cPbHF8OM>;XF><D1YM:B5TLD7R[F:Y7LSXK:a5H=VQ^G@Cba3?K@BVMb4\\>:<DRMX=7d@>WYOD[:H9T;SR6HSAC]IcXS^W<ba`d7>XL[EEICD=@7:H]DUN6@1d=2`3<Z5G:BV^b3Z7`=:F5bMcZ:SVQ<K2_RU\\OS`Y5U6493IBHMaQI6YcEaDZ1]Q=4DTdK2MKLMNOP9;U4NY8C]\\7LYF[DdLP4bdT2c22Y7SV349XOSIaE:V15ZMK`I;Y9M;\\L>NQV;NK2LKR3NUFd[>KcM\\@T_LX7GHE6\\RV9HYZO]3U@YLIbONKTG@A7bU?L@QNC:FcTQX;ObdYPAEWMX[36E^V?NKLbD9`;^cTX9MIA=IPbHF8OM\\;XF2<D1@M:B5TLDTR[F:Y7L_XK:a5H=X9^G@Cba7?1@BVMbG\\2:<DRMH=7d@2WYED[:HQT;6R6HSAC]\\cXS^W<bV`d72XL[QEICD=@7HH]DUN6@Yd=>`3<ZZG:BV^b3O7`=:F5b]cZ:SV9<U>_RU\\OS@Y5U64Q3YBHMa9I6LcEaDZ1]I=4DTdK>bKLMNOPQVV5@Z9DO5GEZ4\\cC@JP4bdT>ZTI@68:Q9NP6L=3CD`ILHF4dO:Padb>GG>L`^WRPE]8^DZEBZcM\\@T_D4LQ@;AI2\\9W;6T>Ic[R6NHdFCTG@A7b1J]`<5EOAPWQ5L\\8C4N7LIDa8bTb<7S`adYI7963BTGb9];8a>L:SEX@]T\\OE?WY6IIa4Q_;?@b]Q@DSJ6:a5H=8@8;]H>U4c:@BVMbI4Q[FHBL`IN]TBZM5JPQ?<73aZ6YT7VW@aLA>BU4[@=J`d7>XL34FB59b;C[O5^S3C`G]^?XUaI_d`>]IFLED34J7`H5C4N6O7FdJ2_RU\\4<BVW?aRd`_JBHMa:G\\B^WQUP21[NA8^aLMNOP9RdV5@ZQDObGEZ4\\cC>JP4bdT2GTI@68:9>NP6L=3CL`ILHF4d`:Padb2G^2L`^WRPW]8^DZEBRcM\\@T_DPL9@;AI>]QW;6T2I8[R6NHdF^TG@A7b1D]`<5EOAZW95L\\8CEN7LIDa8BTb<7S`acYI7Q63BIGbQ];8a\\L:SEX@]@\\OE?WY6TIa49_;?_b]9@DSJD:a5H=8@L;]H2U4cQ;Y:>HaR@[FHBL`I;]TBZM5JA9?<73aZIYT7VW@a2A2BU4[@9J`d72XLW4FB5Qb;;[O5^S3C6G]^?XUaT_d`2]IF>ED34J7`I5C4N6O7[dJ>_RU\\R<BVW?aR6`_JBHMaNG\\B^W9UH>1[NA8^dLMNOPQRbbEP[:T_EYF[DdI2PI3OA^H9[\\FAC?1_:=3CU<[dTHF4dD2b_2C=W@cFY`^WRPE5FT6:OIJR[C9O;B3>DQ@;AI23dGcA\\Ud<IIbOB8DK2`=aNESBI@9NC:^_3\\8C3R4^OIDa8V=4A]38QA15^bDQ`;^4HCHVE7O`9:SEX@]A\\34[9J;XFD`9ORVYAH4NU?^OC;`U2Z[T?O5M6D3[1G<U5C=3_`I5P6NY=9Xa814P3]I8M@O4CB25Z[GOUY=d827C<[<5NQD;[GSNWV1_db`WX7Z4HJd=2`3<FER1[Y8=4N_[\\AS8ddY>JcZ:Da5M@X4c2=JY5U64bb:5W@9Z2>KG\\B^WCC6\\SFQc=MNOP9RSWbEP[:T_@YF[DdI>cI3OA^HQF\\FAC?1_`=3CU<[d^HF4dD>bW>C=W@cFR`^WRPE5PT6:OIJRECQO;B3259@;AI>3TGcA\\Ud<6IbOB8DK:`=aNESBO@QNC:^_I\\8C3R4^JIDa8V=4R]Z89A15CbD9`;^49CHVE7O`O:SEX@]A;34[QJ;XBD`QORVY3H4NU?^O>;`U>Z[TQO5M6D3[@G<U5C=3;`I5P6NYAQXa814PI]I8M@O42B>5Z[GO3Y=d8>7CG[<5N9D;cGSNWV1_Ab`WX7Z4\\Jd=>`3<UER1[Y8=dN_[\\AS8<dY2JcZ:Ia5M@X4cb=JY5U64Ob:5W@QZB2KG\\B^W8C6\\SF9cDMNOPQRSXX7Q\\;F`76KGEZ4\\Q1[EUaNR\\O`=9B;U;7\\948G5FK`ILHF4`;\\L2C=W64TbD7O=KA`9P=<@G\\@T_DI5E9U]PS`=ZRLGcA\\U4c2TC=?4\\5:dP2Z61=YTIQ7;[?[I<GSAEX\\<UZC`UBd:2\\OYaE8S=5P:NIA=3R[PRd5>B^C1O]TbaU`^`:B5TLD`=X1T<a9C9>V?3cF<B6D3[JQ^;bI4_98[UXE_=1WA75J=7d@>\\@O4RFKQ93JR6HSA4:O6LY=d8KJ`d7>XG>6:<a^J5\\F<8_ETKWD14@B8`6Q4;cO2I9a;R@>OL?^R3LdYH@X4cP7VF\\:]IE[c4aQI61FA;3P6O8`F\\@7]PG:`LNOP9RST2X79\\;F`C6KGEZ4\\=1[EUaNRWO`=QB;U47\\Q48G5TK`ILHF4b;\\L>C=WD4TbD7O=7?YLT6:OO\\@T_DI5=QU]PS`_?N@Pba4`Yc>TC=?4L5:dP>Z6T=YTI97;6?[I<GSA:X\\<UZC`OBd:>\\OY5E8S=5P:HIA=3R[PPd52B^C1d]TbaU`^4:B5TLD`2X1T<aQCa2V?3cF<96D3[J9^UbI4_Q8[]XE_=1WAP5J=7d@2S@O4RFK9`3JR6HSA_:O6LY=dNKJ`d72X@26:<a^JP\\F<8_ETbWD14@B8a694;cO>4Qa;R@2O`?^R3LdYc@X4cP7V2\\:]IE[cTa9I61FAC3P6O8`F=@7]PG:`?NOPQRSTYY8C]<GR8;P]>`^MCRLI3OA^]WX]L\\FA<P6L=3CUGQa7[B8=RZ6[IDR8;K>L`^WRPUFd[>4\\]^XLC9O;>_cCbTB:`@Pba4`8^HdF>PAXMESB^U[FRC:^_1c[LdU2HV`JI7LIDa8V3FHUL]38O@JLbDQ`A25W_KGb^\\3_?c9VWICR=QScX@E=^JM:]U?^Od62L6AR1GY9\\_?1B<\\:FFA\\]X^dAY?8dO2@P2\\FbDV?6PGbS=ELLM3JR6HS=\\9R;KA>3QD;162ACWV1_]dXU6@RK[O5QPF7CEcKaD9C\\JG:7_[\\AS8G[6O7[TF8BZA[Q1BL8@OQP;G8=\\YTE4RPZJcEaDZ16A8^9H;a[OP9RSTUIY8C]<GRD;P]2`^MRRLI3OA^8WX]L\\FAKP6L=3CU>9a7[B8=LZ6[IDR8`K2L`^WR^UFd[24\\W^XLCQO;RWcCbTB:U@Pba4`8FHdF2PAXdESB^U[F[C:^_1c[>dU>HV`J47LIDa8V\\FHUL]Z8^@JLbD9`X>5W_KGbL\\3_c?QVCICR=9Sc9@E=^JM:OU?^Od6>;6AR1GYQW_?1\\<B:cFA\\]X^dCY?8dO>@b>\\FbDV?TPGbS=ELBM3JR6HS:\\QR;KA2@9D;16>APWV1_]dXb6@RK[O5aPF7CEcK4DQC\\JG:`_[\\AS8G86O7[TF8HZA[91BLd@O9P;G8F\\YTE4RP>JcEaDZ1PA8^QH;aAOPQRSTUccHS^?JUH8=_Ha5JSA^H9GWD^`=9B;UJ?SIaE:FBJT<E\\PAGU^JYQM;\\8=BQF?a6=IJR3NUF_;B3>1Y7HFD4[W^Ya]C3DS5M5B8DK[R6JQ\\_HWJKAA8H4PFJ^b>D1Y]FH65dH>:S9YCDR9=;G]RZ<WVAW`BZ\\:1JDMd5>B^C`E?WY6H5=RVYcG<H9d62MX1TB_D4P\\JX;5M6D3[JU`TDZPQ1J2@]cbUZSS[c<L9XI4RFKQ?<a`EKYT7VE6LY=d82:8^FGUI9FcLGSNWVB5^S3CYdTILJd=2`<2S5ZPXLEBUZ?KED\\7[TF8M?PS9F;b^>AQP;G82^G]XGc3dC^8`FbH=@JB5_RE<bYP9RSTUVQcHS^?JUM8=_Ha5J;A^HQGWD\\`=QB;UJ=SIaE:FBBT<E\\PAGQ^JY9M;\\F=B9F?a6?IJR3NUFa;B321Y76FD4[=^YI]C3DS5^JB8DK[R6R9\\_HWJK3A8H4PFJNb2D1Y]FU65dH2:SFYCDRQ=;;]<RZaWVB`BZ\\:1J3Md52B^C>E?WY6H51RVYcG<HYd6>MX1T7_D4P\\JXF5M6D3[JD`TDZP9K4>@]cbUZ[S[c<LQX=4RFK9?<^`EKYT7VY6LY=d8>]8^FGUIQCcLGSNWV35^S3CYdDILJd=>`S>S5ZPXL5BUZ?KED^7[TF8M?BSQF;b^289P;G8>^D]XGc3dCK8`FbH=@[B5_RE<bRPQRSTUV[[:T_1KV:]>`^M6KT4bdT>cF_MO`=9B;16L=3CU<KAG3Rc^VVadb>GHO]E5UM4Tb>=<@?YLT`d42aN^X^S`=1RVNMba4`8^V6AX`31Q^K2Z6?]I34FJ?L@9Nb_=KWQ5LdAEWMX\\<T4@MBd:2>:HKYI79c?@YFDU<FbHF8OMdM7@VdB2AO2Fb31N@`GI35WE`=\\JXK:a59F9K;]H>BQ1;Y:2H;6NY?8dO6:AK]TBZLGbS=EL]=19=FXI<3?TFH5VIC:BSTCbVU[HTQYU`<ABQG;IVAF7CEcKGGXLER1[Y3HVM9a;RRBG9K5C4c7V=8DIK^;G82^M\\VK`_JBHMa6O8`FbHdG:`WJ=4b9RSTUVW>[:T_1KVG]2`^M6KH4bdT2cFOMO`=QB;E6L=3CU<5AG3Rc^VUadb2GHOME5UM4Tb4=<M?YLTTd4>aN^XbS`_1RVN=ba4`8JV<AX`319^M>Z6?]I3?FJ?L@QNY_=KW95LLAEWMX\\<T4@MBd:>d:HKYI7Q4?@YFDU<2bHF8OMda7@VdB>AN>Fb31N@^GI35WE`X\\JXK:a5SFQK;]H2`9K;Y:>H_6NY?8dO1:AK]TBZRGbS=EL]V1Q=FXI<N?TFH5VIb:BSTCbVa[HT9YU`4AB9G;IV`F7CEcKG8XLER1[YJHVMQa;RVBGQK5C4A7V=8DIKX;G8>^M\\`K`_JBHM36O8`FbH1G:`WJ=4QQRSTUVW\\\\;F`2=W;b@R:O8=F5;ZY2]8`[^bNWX]2A;H_2JX=a7[B8=JWM;\\L2C=bF?a6X]C@S;512K]RZ`FV=JK:@;AI23JOHYZO]C38^;Mc2TC=\\_HWJKT57;SD2RK;5L\\8C3RZ?;@G2b3YA15XKTb2`;^42[T]MIA=3R[8Y;7<2aR[ScM]Tba^_;?P2Fbb@DSJR[FNL;`U2Z[W^G@CbaZX1;Y:2Ha]74^K[FHAI;_N2\\F;?<73aZ\\Hc;LB25Z_`P?TFH52D;162AHJYU`RZ\\AXG;IV2M\\a_:YbH5M74;cO2S5[LN_[\\ASB<;DW2@A81BLa5M@=P;G82^MJI61FAS^MU;4X27S;cVIZM@7\\:;<=2?@LDOcHS^?2N;P]2`^CGWD\\@7`=B;UJ2Y7F48G5^?Y?6;:C2_?a<X4A7`_6V;NK2L`XP=<M?YL]O;B321YCU]PS`_1SW;6T2I_;:JU@YLI58;VR2cL1NC:^_1c2X;Ob2D1KBKN7LID]=;W[2GIZ63B?1cG`];8a24cFVT6`ID4VJ;XF2<D=ORVYcG<JC;=Z2PGKWbO_D4P@K;]H2U4;8[WLG<UA3;J\\2:<IXa814P:2T;C52NP3=FXI<UNJR;KA2BUH]Z=cP:BYb;3M26:ZJH]DUN6O[;TS2VN]C\\JG:BVCa;R@2OB3K5C4N6O^F;b^2W6;3AK<BVWMZ;[728VcTM3P6O82H;a?2XOTRSTUVWXdd3>IaBM3:O8=_Ha>LI3OA^HIPMO`=9Ba>DZV@]`Bc^VXNQaM8S?59<X:PE5UM4TO3NUFd[>8[G?W]6Q=VN_cCbT_LGcA\\UdH6NHdF>Pa>cL`=aNLK]`<5EOI4^M?[I<3cQ?;@G2O9=;W[>GAZ<WVAd\\^[P?@YFDHKL:SEX@P=QScM]TMVYcG<H]O[F:Y7LH`1GY9WbO=PF9K;]H9c67EJ?KBMXE_=1W>GHUQI;_DFKQ?<73Z6HSAC]?V;KA>BU4@?O8^FGU]Z\\AOcLG`K[O5^S3cQ_:YbH5^1[Y8=?HV@>OBUZ?X3LdY>JcNU\\OS9F;QZXS`7bTaPK`_JBH8IdL>KG\\SE<bU3YL?STUVWXY5d32IaBM9:O8=_Ha<LI3OA^HXPMO`=QBP2DZV@]`Ec^VXN9a58S?5Q<XUPE5UM4TM3NUFd[24[G?W]69TVNWcCbT3LGcA\\UdN6NHdF2PU2cL`=aNFK]`<5EOd4^M?[I<[c9?;@G>>Q=;W[2G[ZaWVAd\\G[P?@YFD?KL:SEX@W=9ScM]T]VYcG<H]6[F:Y7LHQ1GYQWbOVPFQK;]HNc67EJ?1WMXE_=1WcGHU9I;_CFK9?<73b6HSAC]?T;KA2BU4L?O8^FGUGZ\\AOcLGcK[O5^S3A9_:YbH5\\1[Y8=?HU@2OBUZ?d3LdY2Jc6U\\OSQF;NZXS`7bTHPK`_JBHdIdL2KG\\FE<bU3YL>STUVWXY^^?JU4NY?BWUQb@RJ=?Q5;ZYUV34EH<54IaE:FBbNWY]96;:Y?59<X4AB3Yc1\\Z<W;512K]8U<R[G?W]Q`=1RVN_b5MRLGcA@9:JU@YLRB^U[F<Y=D2RK]`<?ANdU2HVQ]_RcQ?;5`acP4@M;=5P:HKYZ6dN25W_YEX@]AUNVcM]TbaU3dA>67KI4JR[F:Y7EN6AR1GYH=IRPF9K<>O`TDZP5VGTaCQ7I[c<L9Xaa=EL]I8MEAC]?d^>:^W<bZ3QFTCbV\\@MBNWV1_]db3CYd?>=W>VNPF7CY5ZPXLER]8GI<^6X9VQ<;DW269F;b^>W;`7bT1d_:^=<DU?O?5NJcEaD5FQcVIZM9TUVWXYZ<^?JU4NYXBWU9b@R4=?95;ZYAV34EH<53IaE:FBbYWY]Q6;:c?5Q<X4A13Yc1\\Z<\\;51>K]8Z<R[G?W]<`_1RVNW;5^RLGcA5Q:JU@YL1B^U[F<Y2D>RK]`<KANdU>HV]]_Rc9?;8`acP4@M<=5P:HKYR6dN>5W_[EX@]AUNGcM]TbaU?dA267KIWJR[F:Y7]N6AR1GY`=IRPFQK_2O`TDZP1VGTaC97R[c<LQXaV=EL]I8MNAC]?d^2W^W<bZ395TCbV\\@M^NWV1_]dR3CYd?2=L2VNPF7CG5ZPXLERc8GI<^6XAV9<;DW>9QF;b^2W:`7bT1d_J^=<DU?OU5NJcEaD@F9cVIZMYTUVWXYZ__1KV5@Z1<AV?X9NK>cF6S=?VI@68:Q[5WM7\\948@<E\\PAG3ZK:Padb><bD7O=BQA6:OIJR3V_DI5HPd?B:Zda><X>I_?X[:9C=?4\\EVNG@A7b14>IQ7;SD2c9X;Ob>DFF[O65dH6b<7S`acSC_aME8S=XQMIA=3?6`ID4Z=IbaU`^_Z@LD`9ORV6<a9C;=Z8IB^E]7C:A8EYXLOQDZPQ1;Y[aCQ74^KWBZM5J=7M;C5>NPG77VW@aDP\\FH5VI_D9CbV\\@MK4QYU`RZ\\8Lb`WX7Z<S>VNPF7EK_d`>]I\\PHVM9a;PF8M?^R3A<C?Y]NZG1d_>CDH3E4RPK`_KM3P6O8`:dK21[NAPUVWXYZ[a_1KV5@Zd<AV?XQNb2cF6S=?>I@68:9[bWM7\\Q48D<E\\PAG37K:Padb2ObD7O=B9=6:OIJR3B_DI5HPdQB:Zda2<62I_?X[::C=?4\\EVOG@A7b14II97;SD>JQX;Ob2DRF[O65dH3b<7S`ac_C_UME8SDX9MIA=3M6`ID4Z=5baU`^_ZHLD`QORVP<aQC;=ZdIB^E]7CBA8EYXLO:DZP9K;YZaC974^KdBZM5J=7a;C52NPG>7VW@aDP<FH5VI_D>CbV\\@MKI9YU`RZ\\_Lb`WX7Z?S2VNPF7XK_d`2]I[PHVMQa;:F8M?^R3C<C?Y]NZ=1d_2CDH?E4RPK`_4M3P6O8`\\dK>1[NAEUVWXYZ[44NY8C]<NQb@R:O8YaNRLI3O8J>Y7SV3C<[dR>DZ]SWY]96;<V1]TK:PQM4TbD7ObFd[>4\\W@EA:S<R[R]PS`=1R:d<2FB7=O@YLIbOB8[F<YXCOaM=YTIQ7N2HV`JcTRZC`1^9BLL]38QA1IO]RZ<WV3<^S6dN2ON\\3_?c9J`^_ZG:P>[\\ZXWSdY?^Od62M72Z[TIB^S4cTA8EYV5C=3NFA3Z93;J\\><QI;_N2\\[VB_`XdWdNM3JR6HR4[@]E1J>I9]Z=cPD`RZ\\AOcZN6@RK[OSa\\RQ_:YWM6Q4;cOYZ?KED34]=1EbIa_9\\OS9F;b66493AK<;?O]XGc3V;4X27S513YLC6\\S]VWXYZ[\\T4NY8C]<K9b@R:O8:aNRLI3OPJ2Y7SV3M<[dR2DZ4SWY]Q6;TV1]TK:PbM4TbD7ODFd[24\\W7EA:S<R[O]PS`_1RFd<>FB7=d@YLIbOB[[F<YXCO>M=YTI974>HV`JcT\\ZC`1^QBWL]Z89A1EME8S=5PA<^S6dN>:N\\3_c?QS`^_ZG:P<[\\ZXWSdR?^Od6>M[>Z[TIB^]4cTA8EYP5C=3NFASZQ3;J\\2`9I;_N>\\_VB_`XdW1NM3JR6HR4[@]E1JdIQ]Z=cP<`RZ\\AOc2N6@RK[OFa\\R9_:YBM694;cO7Z?KED34==1EbIa_@\\OSQF;bY64Q3AK<L?O]XGc3I;4X>7S5b3YLC6\\SOVWXYZ[\\55@Z9DOc@?X9N;P]ZM1[EUaN934EH<5DD@]`QA;HOXNQa7[Bc1]TK:Pa?;NK>L`^XacGbXMA9=JKcM\\@NN_cCbTB;QHYZO]CP5WZG<a]]R>cL`=aMB\\dZ>UM1`JcT9X;[=4TF[O6E?NFHUL]UAd\\>N@JaE7O`BZ\\NT6`ID4Z3dB2A8L34YcG<H]8E\\ABcKb]H?3cF<QL<2S=IRPF5MbI4_98DGTaCQ74@?EC`3^6]B_`XdW2`W@aDP19QI_DM:O6A\\@MKJ`d;1_]dX2?H2M\\F<8_XNPF7CEcN^b3aWA7QM9a;R@>aQ<;DW2@7=8DIKdJ[W?aRZXSBN\\YTE4R1<9TM3P6]IZM@7]PTWXYZ[\\]K5@ZQDOc:?XQN;P]PM1[EUaNa34EH<5D;@]`9A;HNXN9a7[BK1]TK:Pa>;NK2L`^LacGbX@``=JKcM\\@^NWcCbTBa9HYZO]Cc5WZG<a]GR2cL`=abB\\dZ2UMX`JcTQX;@=4TF[O6`?NFHUL]=Ad\\2N@JJE7O`BZ\\KT6`ID4ZcdB>A8L3IYcG<H]8\\\\ABcKb]@?3cF<9LN>S=IRPFWMbI4_Q8cGTaC974C?EC`3^6bB_`XdW>TW@aDP1QBI_DM:O6Q\\@MKJ`dH1_]dX>?Y>M\\F<8_ZNPF7CEcO^b3aWA7]MQa;R@2C9<;DW>@5=8DIKdJWW?aRZXSZN\\YTE4RG<QTM3P6<IZM@7]PaWXYZ[\\]66ALbEP[AUQb@R:OLD\\@7`C:bX]L\\FACEM7\\948GPY]96;:C[@cFENZ6URPE5UM4Q7C_QS;5b]6QZ`FV@^YM9U]PR;6T>I_?:ZG<a]7_OJKTG@A7D6XG3abV\\Q5L\\8C3@MX\\<UZC7[>GI_JZ`VAd\\>N@C_KGb9];:JPbHF8OXY6H5NIC]SdA>67KLE`8_V\\A\\bO_D4P\\FdV2S=IRALG<U5C=CASVGTaCMYRGHUQI72^JD[:H\\@aDP19=9<bZ3Q`P4YE3_R?O8V1_]dX2GX7Z4:c9YD14@B8O]A7@TK_d9c1Cd]2Y62@AHU=1;6:H`3EG:?aRZXS`C@9Z;[7>@QU;4X27cJ=4DTdKFXYZ[\\]^E6ALbEP[NU9b@R:OZD\\@7`C:6X]L\\FACRM7\\Q48GPY]Q6;:CE@cFENZ65RPE5UM4U7C_9S;5M]69Z`FV4cCbTB:Z7;6T2I_?CZG<a]7__JKTG@A7Q6XG3abVS95L\\8C3;MX\\<UZC5[2GI_J3]VAd\\2N@6_KGbQ];QJPbHF8OZY6H5NIC`SdA267KFE`8_V\\AVbO_D4P\\cdV>S=IRCLG<U5C=bASVGTaCTYRGHU9IB>^JD[:H:@aDP1Q=Z<bZ39`P;YE3_R?O6V1_]dX>TX7Z4:cQ>D14@B8OIA7@TK_d_c1Cd]>Y?>@AHU=1Z6:H`3EGG?aRZXS`<@QZ;[72a9U;4X>7]J=4DTdK7XYZ[\\]^77Q\\;F`2Q9N;P]>`\\KJP4bdT;]L\\FAC?FOSIaE:F`NQa7[B824A7`_3B9]CIAHS3NMA`9P=<;LC9O;B3P7GHE6\\O][:EJN@P>`31Q^;M`COQ\\_HWKG3abVB\\J;Ob>D1YP\\<UZC`14KTb<7S`bUO]RZ<WdQMIA=3RT@]AUN\\3]F><D1K\\LWSdA>67\\1T<a9C;FK:a5H=8ALO5M6D3C^dS>O`T?E_=1WASOa814P:ASdW2^JD[II<UNM3JaS^W<bZ3EL[<5NQD:2?K4FB5F7Z4:c9JNUa\\RQ_:QLER1[Y8aWc1Cd]27]`\\PBG9[4cP7V=8BS`7bT1d8Gc3dC2L427S5NJcAOB5_RE<7YZ[\\]^_`79\\;F`>_QN;P]2`3KJP4bdTB]L\\FAC?]OSIaE:FCN9a7[B8I4A7`_3BA]CIAHS3H@`AQP=<SLCQO;B337GHE6\\O@[:EMN@P``319^;MACO9\\_HW9G3abVB\\P;Ob2D1Y=\\<UZC`1<KTb<7S`LO]<RZaWC9MIA=3R9@]AUN\\3OF2<D1K\\;WSdA267B1T<aQC;3K:a5H=87LO5M6D3G^dS2O`THE_=1WASEa814P:A6dW>^JD[\\I<UNM3JOS^W<bZ3[L[<5N9D:>?K4FB5E7Z4:cQJMUa\\R9_:NLER1[Y8@Wc1Cd]>P]`\\PBGQ`4cP7V=83S`7bT1d1Gc3dC>LQ>7S5NJc^OB5_RE<;YZ[\\]^_88C]<GRdCF[DdI2T]2]8VM1[<7SV34EHGKNP6L=3R]96;:C>dQM;\\L2CFc1\\Z<dG[LT6:OIJD78bUEA:dM9U]PS`IZO]C3DS2LIbOB8DTXCOQ\\_H2TIQ7;SD]]FBE@678PAEWMX\\VCDR9=;WMI7963B?1FDU<^S6[;7<2aRK76H5NICRScG<H]8CV7LH4NU?39WbO_D44XLO5M6DE:2HaRc6H?8dO2@]KRGHUQI;NcAUVB_`PT7VW@aD6=d827CGLE3_R?O8=U`RZ\\AO3d?>=1aP]bH5MWD198=?H<ND6TPHVM9a;>JcZ:SV:]NZA[Q1C5U6493A>TE4RPK`Q?[RIdL>MLC6\\SFQ;Z[\\]^_`\\8C]<GRdLF[DdI>T2>]8VM1[C7SV34EHcKNP6L=31]Q6;:C2\\9M;\\L>CZc1\\Z<dG<LT6:OIJd78bUEA:GMQU]PS`LZO]C3DSTLIbOB8D6XCO9\\_H:TI97;SDO]FBE@67IPAEWMX\\JCDRQ=;W7I7Q63B?8FDU<^S6b;7<>aRKU6H5NICREcG<H]8CA7LH4NU?:QWbO_D4MXLO5M6D9:>HaRc6U?8dO>@]]RGHU9I;PcAUVB_`ST7VW@aD`=d8>7CGZE3_R?O8OU`RZ\\AO]d?2=1aPCbH5MWD138=?H<NDDTPHVMQaS2JcZ:SVL]NZA[91I5U64Q3AbTE4RPK`O?[RIdL2BLC6\\SF98Z[\\]^_`99DOcHS^D4\\cC31SOY2]8VM1caGdc2RPHV@]`QA;SMK`ILHF^6[IDR8S4<dG2[:@\\EBHVacGc`FV=JKcCda><58?3O]C3DS51G<a]7_SS6?]I398Y>UM=YTI2P_=KWQ5]C`1^9BK86E^V?NFV<WVAd\\>M\\:1JTXQ1=WJPbHFaG:P7@VdGXWSdA>6d>PGI35Wc[TIB^E]2N_?1B<\\RPQ1;Y:2P93;J\\>:VM5J=7d@@\\61YcAU][GO`EKY`3Q`P?TFQ=cP:BSTA\\AOcLGS;4:c9JH]M6A9[;TSKPXLER1[`?KED34JI:SVQ<;DLA[Q1BLaHXS`7bT1F;[7>8VN61]C_A:V[M@7]PG:I[\\]^_`aDQDOcHS^R4\\cC31S8Y>]8VM1SaGdc>RP<V@]`9A;dMK`ILHFG6[IDR8S2<dG>[:@[EBHVacG:`FV=JKc@da2<58?EO]C3DS5BG<a]7_SH6?]I3Q8V2UM=YTIaP_=KW95cC`1^QBKG89A15XK`aWVAd\\2F\\:1JTX9V=WJPbHF=G:P7@VdJXWSdA26K2PGI35Wc[TIB^E]dN_?1\\<BaP9K;Y:>>Q3;J\\2:<M5J=7d@5\\61YcAU8[GO`EKY?39`P?TFO=cP:BST]\\AOcLGSC4:cQJH]36AQ[;TSDPXLER1[S?KED34J5:SV9<;DGA[91BLa<XS`7bT1a;[728VN]1]C_A:V7M@7]PG:_[\\]^_`a::T_1KV5TDdI2T<A_EUaNRLI1^bNWX]LKdR>DZV@VB8=J15Z5IDR8S?5D:@8_J9Vd>4\\W7C_IG?W]6QZ2W^YM9U]T:EJN@Pb<R6NHdF>AF<YXCOQEW6XG3abUI<GSANdaO65dH>:N>GI_JZ6RTC_aME8LP?@YFDUIGQY;7<2^9J;XF><b\\ZXWSdANF:Y7LH4WTIB^E]7XJQ^G@Cb]WLG<U5CLFHBL`I5dc<L9Xa8R:H9T;C5>GO`EKYTD@]E1JcXZ<5NQD;1VHTQYU`R@O5^S3CYB;TS>VNP8Y8=?H<N=\\AS8GI<JTF8M?^R1Q1BLa5M5cFL=JY5Z7>8VN\\YIRIdL>KGDNA8^9H;R\\]^_`ab8:T_1KV5SDdI>T<A?EUaNRLI5^bNWX]L:dR2DZV@@B8=J15Z8IDR8S?5_:@8_JQVJ24\\W7C_9G?W]69ZV=^YMQU]>:EMN@Pb4R6NHdF2\\F<YXCO9WW6XG3ab7I<GSANdCO65dH2:_2GI_J36GTC_UME8?P?@YFDUWG9Y;7<>]QJ;XF2<6\\ZXWSdAQF:Y7LH4ZTIB^E]7=J9^G@Cb^WLG<U5CYFHBL`I5Mc<LQXa89:HQT;C5UGO`EKYT]@]E1JcX:<5N9D;1EHT9YU`RMO5^S3CYN;TS2VNP@Y8=?H<NP\\AS8GI<bTF8M?^RR91BLa5M6cFL=JY5N728VN\\YHRIdL2KGdNA8^QH;F\\]^_`ab;;F`2=W6FcC31SBW`@7`C:<B2FAC?1_Z=948G5^?WPAG3Rc^6L2C=W@ccZ<dG2[:CW7C_QS;3@T_DI5H1OFD4[W^SUd<2FB7BEV5WZG<W_HWJKTG@dZ>UM=Y78C3R4^M`<UZC`1^COYCDR9=:>N@JLbD<:1JTXQMB3_?c9VTFOE?WY6HAZXWSdA>CABcKb]Q?JXK:a5H1:`7WdV2_]X^dS>OZ>:<DRMX9FbDV?EC461YcAUV8:Qc;LB2G9R;KA>B5@MKJ`d7^AOcLGSN?F<8_ETLPRQ_:YbHAJG:BV^bGAS8GI<^3PBG9K5CROS9F;b^c:]IE[cF^YTE4RPKLB^WQU;42SFQcVIZC]^_`abc=;F`>=W6WcC31SBW@@7`C:<BcFAC?1_ZZQ48G5^?<PAG3Rc^dL>C=W@cGZ<dG>[:2W7C_9S;[@T_DI5H:OFD4[=^WUd<>FB77EV5WZG<C_HWJKTG_dZ2UM=YQ8C3R4^MS<UZC`1^;OYCDRQ=@2N@JLbDT:1JTX9M_3_c?QVTDOE?WY6HMZXWSdA25ABcKb]9HJXK:a5HO<B:`7WdF]X^dS2OD2:<DRMX4FbDV?EC[61YcAUV=:9c;LB>^QR;KA2BU@MKJ`d7dAOcLGSN<F<8_ETL2R9_:YbHFJG:BV^bBAS8GI<^7PBGQK5CEOSQF;b^V:]IE[cF5YTE4RPKWB^W9U;4ZSF9cVIZG]^_`abc<<GRd3>IG>`^M6KGR8VM1[EUdL\\FAC?13`QA;H_2>96;:C>_ITK:Padb>CIAHS3Y`8^DZEBH^6QZ`FV=MPS`=1RV6C3DS5MRK7_S9:JUGI398;VR8`<5EOA8VFBE@67:M_RcQ?;@138QA15X[RZ<WVAdE;8a>4cLUAUN\\3_?LTbaU`^_\\8CU[\\ZXFQ@DSJR[A7CSN6ARCH>U4cTA?X^dS>O`1cbUZ93;`TBZM5J=QI8M@O4RA?d^>8_b;E1JcXS^HZ=cP:BS_dX2?K4F2DUN6@RK9^?XUa\\R6IFUM6Q4;2YTPHVM:`\\PBG9KCNZA[Q1B>IE[cFL=_XGc3dC2TC_A:V<9KPG:`WJ=:^_`abcdP<GRd32Ia2`^M6KGd8VM1[EUbL\\FAC?1C`9A;H_>IQ6;:C2_ATK:PadbHCIAHS3YS8^DZEBH369Z`FV=YPS`_1RV8C3DS5^R^7_SQ:JUDI3Q8;VRZ`<5EOA8EFBE@67:B_Rc9?;@HZ89A15X6<RZaWVAQ;8a24cLZAUN\\3_c`TbaU`^_F8CU[\\ZXV9@DSJR[=7CSN6ARPH2U4cTASX^dS2O``cbUZQ3;_TBZM5J=1I8M@O4RR?d^28_bVE1JcXS^CZ=cP:BS3dX>?K4FDDUN6@RKS^?XUa\\R5IFUM694^>YTPHVMR`\\PBGQK7NZA[91B_IE[cFL=SXGc3dC>9C_A:V<Q:PG:`WJ=J^_`abcd??JU4NY8JM6KGEZ4UH9GWD\\@4bNWX]L\\N?YKNP6LYVXNQa7[8JYQM;\\LMWRPE5UM6DZEBHVaKXLC9O;BGYM9U]PSEVQHYZO]Z;Mc2TC=4U[F<YXCH_1c[W6X9M?[I<GSG9BKN7LIWV?NFHULD42[TC_a\\S6dN25W@C1[GQY;b_ZG:P7@NJM:B5TLWOd62MX1XE]7CSN6]G@CbaZNLdS>O`TD\\K[FHBL`?6OS[c<LYJD[:H9TK>8_b4\\:NW<bZ3Q`PFGUI9]Z6JEICD=@LS3CYd?>V?XUa\\RQXb3aWA7@N6XWc1CdQR3LdY>Ja>W6:H`37M\\:]IE[[=<DU?O]JWQU;4X2Y9H;a?>XQ_`abcd1M?JU4NY8;M6KGEZ4\\HQGWD\\@LbNWX]L\\W?YKNP6LRVXN9a7[PJY9M;\\LEWRPE5UM5DZEBHVaUXLCQO;BMYMQU]PSDRLGcA\\UZ;Mc>TC=EU[F<YXCB_1c[W6XHM?[I<GSVQBKN7LIaV?NFHULX4>[TC_ULS6dN>5WCC1[G9Y;9_ZG:P7@OJM:B5TL;Od6>MX1BE]7CSN6YG@CbaZNMdS2O`TD9K[FHBL`U6OS[c<L]JD[:HQTP28_b4\\:SW<bZ39`RFGUIQ]ZLJEICD=@GS3CYd?2c?XUa\\R9Ab3aWA7@\\6XWc1CdUR3LdY2J;2W6:H`3MM\\:]IE[c=<DU?O]2W9U;4X>TQH;a?2XC_`abcd111KV5@Z9KHa5J7LYVXKJP4bd5ZaGdc2R@2JXOSIaZ?@OT<E\\93BUV1]THJ9V;NK>aQS;512K5DI5HPd4JcCbTB:Z7?X[:EJNLS9:JU@YYHWJKTG@X1c[W6XGK=KWQ5L\\JRcQ?;@GPJZ6E^V?4aME8S=5bKGb9];8d?c9VT6`ZZG:P7@Va;?P2Fb3GV\\ABcKbdD4P\\JXKc?1B<\\:`298[WLG<R=1WASVG2N2\\FbDVJ`XdW2^JXb4\\:Qc;ODM:O6LYSR?O8^FGI]dX2?K4aETLb`WX?:YbH5MW@d`>]IFUO[\\AS8GITX]`\\PBG<RU\\OS9FE>CDHN@O\\JBHMaQI3A:V<9TMBRE<bU3YU`abcd1>V1KV5@ZQ1Ha5J7LY]XKJP4bdTZaGdc>RJ>JXOSIa9?@OT<E\\V3BUV1]T;JQV;NK2N9S;51>KKDI5HPd4>1RVNWcCQ?X[:EMNSSQ:JU@Y;HWJKTG@51c[W6XG1=KW95L\\2Rc9?;@GKJ36E^V?DUME8S=5MKGbQ];85c?QVT6`HZG:P7@VP;?P>Fb3dV\\ABcKb4D4P\\JXK1?1\\<B:`RQ8[WLG<V=1WASVGNN>\\FbDVW`XdW>^Jcb4\\:9c;CDM:O6LY?R?O8^FGX]dX>?K4[ETLb`WX::YbH5MWEd`2]IFUM[\\AS8GINX]`\\PBGSRU\\OSQF92CDHN@O:JBHMa9IJA:V<QTMURE<bU3Y@`abcd1222=W6ALb=^M6KGEZWC:<B_XK6=9B;UJ>AQA;H_2JLILHF4dDb_3BUV1]^^WRPE5UM9P=<@?Y6FV=JKcMK=1RVN_cG8^VQHYZE31Q^;McZ=aNESB^C<5EOA8H:JcT9X;O<1^9BKN7BacP4@MB_;^42[TCXBZ\\:1JTKID4Z=WJ=^_ZG:P799ORVYcGB8_V\\ABc;U2Z[TIBU7WdV2S=JTDZPQ1;>I5P6NY?Q3^6OS[cAXdW2^JD;EKYT7VWHP?TFH5V_d7>XL[<2RZ\\AOcLJWX7Z4:cI3<Z6A9[L>]IFUM6H=:F5bQLF\\PBG9K543EGT<C?d7bT1d_>D_JBHMaQ_FbH=@Y?3WJ=4DTdBabcd1>3U>=W6ALbV^M6KGEZ1C:<B_XK]=QB;UJ2^9A;H_>JWILHF4dDR_3BUV1]P^WRPE5UEAQP=<M?5FV=JKcMU_1RVNWcA8JV9HYZ9319^;McP=aNESB^=<5EOA8H<JcTQX;OM1^QBKN7?acP4@MBF;^4>[TCVBZ\\:1JT=ID4Z=WJJ^_ZG:P7KQORVYcGc8_V\\ABcIU>Z[TIB_7WdV>S=1TDZP9K;RI5P6NY?V3^6OS[cNXdW>^JDWEKYT7VWcP?TFH5V8d72XL[<JRZ\\AOcLVWX7Z4:cQ3<Z6AQ[H2]IFUM6Y=:F5b9LZ\\PBGQK533EGT<C?17bT1d_2Q_JBHMa9^FbH=@Y?;WJ=4DTdMabcd123BBMX7Q\\;M5J7LYF[XNRLI3OA7Gdc2RPMQE:FBb1c\\7[B8=J1;db>GHO^56X]CIAHJcGbXMA`7N^XLC9OL><58?KLY4`8^VQHF]7_S9:J[NESB^U[NbVB\\dZ>RZP_=KWQL8V=4TF[IcP4@MBd3ME8S=5PO>4cLCHVARKL:SEXGU`^_ZG:d4Q_;?P2c9C;=Z>P25H=8@dMRZN_?1B<PRc67EJ?MCQ74^K[E814P:AK:Z\\61YcAFDP19=FXBN\\9R;KAb4WYE3_R1^JEICD=cPABQG;I7\\RQ_:Yb[WA7@TK_B;R@>OBU8_X]`\\PB=5M@X4cPJRZXS`7b1QI61FASdDZ1]C_Ab?>XOB5_>bcd1>34GBMX79\\;H5J7LYF[ONRLI3OA^Gdc>RPM6E:FBb1cX7[B8=J1]db2GHO^C6X]CIAHIcGbX@`AAN^XLCQOH2<58?KLc4`8JV9HG]7_SQ:JbNESB^U[XbVB\\dZ2@ZP_=KW9`8V=4TF[AcP4@MBdNWVAd\\2N^24cLCHVXRKL:SEXLU`^_ZG:C49_;?P>9QC;=Z2PO5H=8@dM>ZN_?1\\<<Rc67EJ?5C974^K[8814P:AK?Z\\61YcAKDP1Q=FXLN\\QR;KA44WYE3_R`^JEICD=8PAB9G;IJ\\R9_:YbVWA7@TK_Q;R@2OBUH_X]`\\PB]5M@X4cP7RZXS`7b_9I61FASSDZ1]C_A9?2XOB5_:bcd1234EEP[:T_1P@R:O8=_[dT>cF6S:NWX]L\\FT1cTWM7\\_USWY]961>GHO^JY@D7O=BQFRXMA`9P=:UEA:S<ROTB:Zda>8a4`8^VQ=OB8DK[R_14DM5:ddVB\\dZ>UT>D1Y]FB>3JYPAEWc<7S`acPFDQ`;^4269];8a>4SHF8OMd5NaU`^_ZGW31N@E=^X]Q@DSJR]O_D4P\\JLaZN_?1B\\I4_98[WFUZ93;J\\1DV?EC`3cS=EL]I8T4\\:Qc;LWZ3Q`P?TMV\\@MKJ`7;3M>6:<\\`WX7Z4:UH5MWD14S3aWA7@TWQLN_[\\AYIa_X]`\\]^>W6:H`9T1d_>CD6:5W@9Z;>H=@Y?[RGU3YLC6\\Hcd1>345OEP[:T_1^@R:O8=_JdT2cF6SYNWX]L\\FD1cTWM7\\7USWY]Q6O2GHO^JY=D7O=B9FBX@`AQP=QUEA:S<RFTB:Zda2Xa4`8JV9@OB8DK[R`14DM5:dAVB\\dZ2U92D1Y]FBP3JYPAEW=<7S`acPUD9`;^4>EQ];8a24AHF8OMd5:aU`^_ZGS31N@E=^<]9@DSJRRO_D4P\\JTaZN_?1\\BI4_Q8[W:UZQ3;J\\ZDV?EC`3dS=EL]I8a4\\:9c;L>Z39`P?TaV\\@MKJ`4;3M26:<``WX7Z4:8H5MWD14J3aWA7@TV9LN_[\\AQIa_X]`\\O^2W6:H`BT1d_2CD8:5W@QZ;DH=@Y?[RKU3YLC6\\[cd12345HHS^?JU4SC31SBWU^F6S=?Q5?2RPMO`=JTWM7\\94U^VXNQa74FENZ6[IC1\\Z<dG23GbXMA`91M\\@T_DISCbTB:ZdBA\\Ud<2FW2TC=?4\\UL`=aNESF[W6XG3a6T9X;Ob>SQ?;@G2b=P4@MBd:?GFXUO]RQLCHVE7O59VT6`ID2M]TbaU`RG<H]8CUPKb]Q@DSMF<QL;`UOTA8EYXL`67EJ?K@=bUZ93;JT<L9Xa81WAUVB_`XM;LB25Z[7XS^W<bZ\\P:BSTCb9LGSNWV149JH]DUN^KG]^?XUVO2S5ZPXX1Cd]2YTNZ:SVQ<;QP7V=8DIaFL=JY5U73dC2Lb:FEaDZ1]CEVIZM@7]Nd1>3456ZHS^?JU46C31SBWU[F6S=?95I>RPMO`=1TWM7\\Q4\\^VXN9a7ZFENZ6[I<1\\Z<dG>dGbX@`AQGM\\@T_DI2CbTB:ZdGA\\Ud<>Fb>TC=?4\\XL`=aNES@[W6XG3a`TQX;Ob2A9?;@G>b9P4@MBd:IGFXO]<R\\LCHVE7O@?QVT6`ITM]TbaU`_G<H]8CUDKb]9@DSMF<9L;`UCTA8EYXLb67EJ?1@TbUZQ3;JB<LQXa81:AUVB_`XZ;LB>5Z[dXS^W<bZAP:BSTCb\\LGSNWV1UQJH]DUNdKG]^?XU<O>S5ZPX21Cd]>YTFZ:SV9<;2P7V=8DITFL=JY5UC3dC>Lb:=EaDZ1]C?VIZM@7]4d12345633>IaBMX>I2T<AV?IT>cF6S=ac2RPMO`BR>DZV@]MD2bUSWYXb>GHO^JIG2[:@8_2[>4\\W7CT42aN^XL<a><58?KA<2FB7=1VF>PAX`3?P2Z6?]ITZ>UM=YT>U2HV`JccH>:S]_RF:2\\OYCD6\\>N@JLbSN25W_KG=5>B^C1[cB2A8L342A>67KIaR62MX1T<PM>V?3cFMV2S=IRPOS>O`TDZ`O2@]cbUR@>WYRGH>W2^JD[:D^>8_b4\\Z827CGaNV7>XL[<5@X2?K4FB]?>=1aPAD=2`3<Z62`>]IFUMb]2YTPHVUY>JcZ:SSJ2_RU\\OW_>CDHN@YC2Lb:5WbL>KG\\B^>K21[NA8G1>34567H32IaBMXOI>T<AV?^T2cF6S=Jc>RPMO`GR2DZV@]2D>bUSWY[b2GHO^J:G>[:@8_@[24\\W7C84>aN^XL_a2<58?K[<>FB7=1>F2PAX`34P>Z6?]I\\Z2UM=YTWU>HV`Jc7H2:S]_RC:>\\OYCD4\\2N@JLb2N>5W_KGa52B^C1[NB>A8L34^A267KIaX6>MX1T<LM2V?3cFaV>S=IRP>S2O`TDZ<O>@]cbU5@2WYRGH8W>^JD[:?^28_b4\\K8>7CGaN<72XL[<52X>?K4FBF?2=1aPAB=>`3<Z67`2]IFUM=]>YTPHV1Y2JcZ:SFJ>_RU\\O>_2CDHN@PC>Lb:5WAL2KG\\B^XK>1[NA8`1234567";
+var GRID=[[23,34,52],[3,14,25,49,18,29,40],[7,33,44,11,22,48,2],[13,39,6,17,28,50,21],[32,43,10,36,47,1,27],[38,5,16,42,9,20,31],[51,24,35,46,15,26,37],[4,30,41,8,19,45,12]];
+var TITLES=["The Fool's Card","The Search for Love Card","The Love Affair Card","The Indecision in Love Card","The Family Card","The Emotionally Restless Card","The Peace Maker's Card","The Spiritual Love Card","The Emotional Power Card","The Giver of Love Card","The Social Success Card","The Card of Sacrifice through Love","The Mother Card","The Father Card","The Desire for Knowledge Card","The Card of Conversation","The Writer's Card","The Card of Mental Satisfaction","The Mentally and Emotionally Restless Card","The Card of Higher Purpose","The Card of Spiritual Knowledge","The Card of Mental Power","The Card of Universal Knowledge & The Giver of Knowledge","The Teacher Card","The Mentally Creative Card","The Mother of Intuition Card","The King of Knowledge and Master of Distinctions","The Card of Desire for Money and Love","The Wheeler Dealer Card","The Undecided Values Card","The Card of Solid Values","The Salesperson Card","The Card of Financial Responsibility","The Millionnaire's Card","The Sun Card","The Card of Universal Values and The Giver's Card","The Blessed Card","The Financially Creative Card","The Philanthropist Card","The Business Owner","The Card of Ambition and the Magi Card","The Friendship Card","The Artist Card","The Card of Security and Satisfaction","The Card of the Wanderer","The Card of Fate","The Card of Faith","The Power Through Work Card","The Universal Giver Card","The Workaholic Card","The Spiritual Initiate or the Thief Card","The Card of Self-Mastery","The Master Card"];
+var KARMA=[[[],[]],[[27],[3]],[[14],[33,9,52,11,21]],[[1],[25]],[[43],[49]],[[30],[18]],[[17],[29]],[[8],[40]],[[46],[7]],[[33],[14,2,52,11,21]],[[24],[44]],[[52,21],[14,2,9,33]],[[49],[22]],[[15],[48]],[[2],[33,9,11,21,52]],[[40],[13]],[[31],[39]],[[18],[6]],[[5],[17]],[[47],[28]],[[34],[50]],[[11,52],[33,9,14,2]],[[12],[32]],[[50],[43]],[[37],[10]],[[3],[36]],[[41],[47]],[[28],[1]],[[19],[27]],[[6],[38]],[[44],[5]],[[35],[16]],[[22],[42]],[[9],[14,2,52,11,21]],[[51],[20]],[[38],[31]],[[25],[51]],[[42],[24]],[[29],[35]],[[16],[46]],[[7],[15]],[[45],[26]],[[32],[37]],[[23],[4]],[[10],[30]],[[48],[41]],[[39],[8]],[[26],[19]],[[13],[45]],[[4],[12]],[[20],[23]],[[36],[34]],[[11,21],[33,9,14,2]]];
+
+var DESC={};
+DESC[0]="The Joker stands outside the wheel of fifty-two cards. It marks a life that will not be filed in one slot — part trickster, part blank page, part wild card. People with this Birth Card surprise others and themselves, and they do best when they treat freedom as a responsibility rather than an excuse. The Joker has no place in the yearly cycle, so no yearly, 52-day or daily cards are assigned to this birthday.";
+DESC[1]="The Ace of Hearts opens the suit of love with an ideal rather than a promise. This card describes someone who keeps searching for a love that feels complete, and who can hold a remarkably pure picture of what closeness should be.\n\nThat vision is a gift, though it can make ordinary relationships feel like compromises. The growth is to bring the ideal down to earth without losing it — to love real people rather than the picture.";
+DESC[2]="The Two of Hearts is the card of attraction and choice. It describes a life in which romantic options, partnerships and emotional offers keep appearing, sometimes more than one at a time.\n\nThe lesson is not to collect attention but to choose honestly, and to let a relationship be a decision rather than a mood.";
+DESC[3]="The Three of Hearts carries an uncertain heart. It is the card of someone who can see the merits of several paths at once and then struggle to commit to any of them.\n\nIndecision here is usually a sign of care, not weakness — this person wants to choose well. Clarity comes from naming what matters most before weighing the alternatives.";
+DESC[4]="The Four of Hearts is the family card. It centres life on home, roots, loyalty and the small daily rituals that hold people together. This card builds places where others feel safe.\n\nIts shadow is attachment: the wish to keep a family or a home unchanged can turn care into control, so leave room for the people you love to grow.";
+DESC[5]="The Five of Hearts is emotionally restless. Feelings move quickly here, and the heart wants variety, movement and honest expression rather than routine. This card can make someone magnetic in company and impatient in stillness.\n\nThe work is to let restlessness become renewal — to change what needs changing instead of simply leaving.";
+DESC[6]="The Six of Hearts is the peace maker. This card describes a natural diplomat who feels other people's tensions almost physically and works to smooth them out. Harmony follows this person, but so does the temptation to keep the peace at their own expense.\n\nThe lesson is to stay kind while still saying what is true.";
+DESC[7]="The Seven of Hearts is the card of spiritual love. It describes someone who wants love to mean something — a soul connection, a shared purpose, a bond that outlasts moods. Ordinary romance can feel thin against that standard.\n\nThe gift is depth and devotion; the lesson is to see the sacred in an everyday partner rather than only beyond them.";
+DESC[8]="The Eight of Hearts carries emotional power. Feelings here are strong, persuasive and visible, and they tend to move other people. This card can make a gifted counsellor, performer or leader, because it understands what an audience feels.\n\nThe responsibility is to use that influence honestly and not to manage people through their emotions.";
+DESC[9]="The Nine of Hearts is the giver of love. It is the card of someone whose affection is wide rather than narrow, offered to friends, strangers and causes alike. People remember this generosity.\n\nThe risk is giving until nothing is left; the lesson is that a generous heart still needs boundaries, and receiving is part of love too.";
+DESC[10]="The Ten of Hearts is social success. This card describes warmth that draws people together — gatherings, friendships, celebrations and a gift for making others feel included. Life here tends to be populated and lively.\n\nThe quieter lesson is to know your own worth without an audience, and to choose company rather than merely fill a room.";
+DESC[11]="The Jack of Hearts is sacrifice through love. This is the card of a generous, youthful heart that will give up a great deal for someone it cares about. That willingness can be beautiful, and it can also become martyrdom.\n\nThe growth is to give freely without turning the gift into a debt, and to let yourself be loved in return.";
+DESC[12]="The Queen of Hearts is the mother card — not only of children, but of any circle that needs holding. Intuition, warmth and practical care are strong here, and people naturally bring this person their troubles.\n\nThe shadow is over-mothering. The lesson is to nurture without taking over, and to let others grow by carrying their own weight.";
+DESC[13]="The King of Hearts is the father card: love expressed as protection, guidance and steady authority. This card often belongs to people others turn to for counsel in matters of the heart.\n\nIt can be calm and reassuring, or it can become controlling when care is expressed as command. The lesson is to lead with warmth and to let trust replace supervision.";
+DESC[14]="The Ace of Clubs is the desire for knowledge. This card describes a mind that wants to learn everything and a life organised around ideas. It brings versatility, fresh starts in study and the courage to ask questions.\n\nIts shadow is scattered curiosity; the growth is to go deep in one place, not only wide.";
+DESC[15]="The Two of Clubs is the card of conversation. Words, wit and exchange are the tools of this life, and talking with people is how this card thinks. It can produce a fine negotiator, teacher or host.\n\nThe shadow is talk without substance, or gossip; the lesson is to use speech to build rather than to fill silence.";
+DESC[16]="The Three of Clubs is the writer's card. It describes a need to shape ideas into form — in writing, art, design or any medium that makes thought visible. This card is imaginative and expressive, but also self-critical.\n\nThe lesson is to finish things and let them be seen; expression is not complete until it meets someone else.";
+DESC[17]="The Four of Clubs is mental satisfaction. This card describes someone who finds pleasure in understanding how things work, in practical study, and in a settled, well-organised mind. It is steady and reliable.\n\nThe risk is settling too soon, so that satisfaction becomes complacency; keep learning after the subject feels solved.";
+DESC[18]="The Five of Clubs is mental and emotional restlessness. Thoughts and feelings keep moving, and this card wants variety — new ideas, new places, new conversations. It can be quick and inventive.\n\nWhen the restlessness has no outlet it turns into worry. Give it work to do: write, travel, ask questions, learn something difficult.";
+DESC[19]="The Six of Clubs is the card of higher purpose. This card thinks in ideals — philosophy, ethics, service and the big picture — and wants its ideas to matter. It can be inspiring and principled.\n\nThe shadow is intellectual pride, a certainty that one's own framework is the true one. The lesson is to keep the ideal and stay teachable.";
+DESC[20]="The Seven of Clubs is spiritual knowledge. This describes a mind drawn to hidden laws, symbolism and the study of how life actually works. It is the card of the researcher and the seeker.\n\nUnderstanding arrives, but it must be lived to be real; the lesson is to let knowledge change behaviour, not just vocabulary.";
+DESC[21]="The Eight of Clubs is mental power. This card gives the ability to concentrate, persuade and lead through knowledge. It is often found in people who master a subject and then organise others around it.\n\nThe risk is rigidity — using strength of mind to win instead of to understand. The lesson is to hold convictions firmly and loosely at once.";
+DESC[22]="The Nine of Clubs is universal knowledge and the giver of knowledge. This card sees patterns across many fields and wants to hand what it learns to others. It can be a natural teacher, writer or adviser.\n\nIts shadow is believing that knowing is the same as doing; the lesson is to embody the wisdom you share.";
+DESC[23]="The Ten of Clubs is the teacher card. Ideas here reach other people: through lessons, conversation, writing and example. This card tends to be remembered by those it taught.\n\nThe risk is living in the role of the one who knows. The best teaching comes from continuing to be a student.";
+DESC[24]="The Jack of Clubs is mental creativity. This card is inventive, curious and quick, with a taste for experiments and clever solutions. It learns by doing and often starts more than it finishes.\n\nThe lesson is to give at least one bright idea the patience to become real; creativity needs follow-through to count.";
+DESC[25]="The Queen of Clubs is the mother of intuition. This card holds a quick, quiet intelligence that arrives before reasoning does, and it tends to be right. It also cares for others through understanding.\n\nThe shadow is moodiness or second-guessing. The lesson is to trust the inner voice and give it rest.";
+DESC[26]="The King of Clubs is knowledge mastered and distinctions well drawn. This card describes expertise, good judgement and the confidence to say what is true and what is not. It can be an excellent adviser.\n\nThe risk is dogmatism. The lesson is to use discernment as a service, not as a weapon.";
+DESC[27]="The Ace of Diamonds is the desire for money and love. This card combines strong wants with strong charm, and its life often involves both romance and material ambition. Desire is its engine.\n\nThe lesson is to be honest about what you want, to ask for it directly, and to keep love and money from paying each other's debts.";
+DESC[28]="The Two of Diamonds is the wheeler-dealer. This card is a natural negotiator, comfortable with trades, favours and deals, and usually able to find value where others see none. Life here stays interesting.\n\nThe lesson is ethics: a good deal is one that still looks good when everyone knows the terms.";
+DESC[29]="The Three of Diamonds is undecided values. This card can find several things worth wanting and has trouble ranking them, so its choices waver. It is learning what money, time and loyalty are really for.\n\nThe lesson is to decide what matters before the moment of choice arrives, and then to stand by it.";
+DESC[30]="The Four of Diamonds is solid values. This card builds steadily: savings, routines, dependable commitments and a life that holds together. It is the card of the reliable steward.\n\nThe shadow is rigidity and possessiveness. The lesson is to enjoy what has been built and to let some of it circulate.";
+DESC[31]="The Five of Diamonds is the salesperson. This card persuades, markets and sells — ideas, products, itself — with energy and confidence. It is restless and quick to try new offers.\n\nThe shadow is overpromising. The lesson is to value what you sell, including your own word, and to deliver more than the pitch.";
+DESC[32]="The Six of Diamonds is financial responsibility. This card manages, budgets and takes care of shared resources, often for other people. It is fair-minded and conscientious.\n\nThe risk is carrying obligations that are not yours. The lesson is stewardship without guilt, and knowing which burdens to hand back.";
+DESC[33]="The Seven of Diamonds is the millionaire's card — not a promise of wealth, but the instinct for it. This card understands value, timing and leverage, and it tends to think in big numbers. Success is possible and often repeated.\n\nThe lesson is to want the money for a life, not instead of one.";
+DESC[34]="The Eight of Diamonds is the sun card. This card brings visibility, confidence and the ability to shine in public, often with material success. It warms a room and tends to be noticed.\n\nThe shadow is pride and the need for applause. The lesson is to let the light fall on others too, and to enjoy your own company.";
+DESC[35]="The Nine of Diamonds is universal values and the giver's card. This card is generous with money and resources, often seeing how wealth can serve something larger than its owner. It can be a philanthropic force.\n\nThe lesson is discernment: give where it helps, not only where it feels good.";
+DESC[36]="The Ten of Diamonds is the blessed card. It describes a life in which success, comfort and good fortune arrive, sometimes easily enough that they are taken for granted. Gratitude is the natural response.\n\nThe lesson is to keep earning what you have been given, and to use abundance to enlarge others.";
+DESC[37]="The Jack of Diamonds is financially creative. Money here comes through ideas, projects and clever thinking rather than only salary. This card is energetic and clever with numbers and opportunities.\n\nThe shadow is schemes that never quite finish. The lesson is to put the best plan into practice before starting the next one.";
+DESC[38]="The Queen of Diamonds is the philanthropist. This card uses money, status and influence to help people and to shape a community. Its generosity is visible and practical.\n\nThe shadow is attachment to position. The lesson is to give without needing to be seen as the person who gave.";
+DESC[39]="The King of Diamonds is the business owner. This card runs things: businesses, budgets, households, ventures. It has authority with money and the patience to build an institution.\n\nThe shadow is control and work that never stops. The lesson is to own what you build without being owned by it.";
+DESC[40]="The Ace of Spades is ambition and the magi card. This card carries the force of will — a desire to reach high, to understand deeply and to transform its circumstances. It is powerful and often mystical.\n\nThe lesson is to aim ambition at something worthy, and to use power without becoming its servant.";
+DESC[41]="The Two of Spades is friendship. This card builds life through allies, partners and loyal companions, and it values fairness within those bonds. It tends to avoid open conflict.\n\nThe lesson is that real friendship survives honesty, so say the difficult thing while you still can.";
+DESC[42]="The Three of Spades is the artist. This card sees beauty, form and colour, and needs to make things that others can feel. Its work is often visibly personal.\n\nThe shadow is self-doubt. The lesson is to keep showing up to the work, because the art is real even when the artist cannot see it.";
+DESC[43]="The Four of Spades is security and satisfaction. This card works steadily, values what can be counted and tends to reach a solid position through patience. It is dependable and grounded.\n\nThe risk is settling for comfort. The lesson is to measure satisfaction honestly and not to confuse safety with a life.";
+DESC[44]="The Five of Spades is the wanderer. This card wants movement — travel, new places, new work, new experiences — and it learns through change. It is brave and self-reliant.\n\nThe shadow is restlessness that never lets a place become home. The lesson is to explore without running, and to choose where to put down roots.";
+DESC[45]="The Six of Spades is the card of fate. It describes a life shaped by responsibilities that seem given rather than chosen, and a strong sense of duty toward others. It is dependable, sometimes to a fault.\n\nThe lesson is to serve what is truly yours to serve, and to stop treating every demand as destiny.";
+DESC[46]="The Seven of Spades is faith. This card trusts what cannot be proven, keeps a quiet confidence through difficulty and often gives others courage. It is resilient.\n\nThe shadow is doubt that speaks too loudly. The lesson is to act on faith without needing guarantees, and to protect the hope you carry for others.";
+DESC[47]="The Eight of Spades is power through work. This card reaches authority the slow, real way: by doing the work and understanding it from the ground up. It is strong, capable and difficult to replace.\n\nThe risk is burnout. The lesson is to build something that can stand without your constant effort.";
+DESC[48]="The Nine of Spades is the universal giver. This card gives in a wide, impersonal way — to causes, jobs, and people who will never repay it. It is the card of service.\n\nThe shadow is exhaustion and resentment. The lesson is to give freely but not endlessly, and to let others carry their share.";
+DESC[49]="The Ten of Spades is the workaholic. This card is ambitious, capable and driven to master its work, often with impressive results. It is always busy.\n\nThe shadow is a life that disappears into usefulness. The lesson is to work with total commitment and still know how to stop.";
+DESC[50]="The Jack of Spades is the spiritual initiate or the thief. This card learns through risk and tests, and it can handle situations that intimidate others. It is clever and adaptable.\n\nThe shadow is cutting corners or taking what is not offered. The lesson is to accept initiation without taking shortcuts, and to use cleverness with honour.";
+DESC[51]="The Queen of Spades is self-mastery. This card is independent, wise and inwardly strong, and it does not need an audience to know its own value. It tends to be private.\n\nThe shadow is isolation. The lesson is to master the self and still let others close, because the strong heart is not a closed one.";
+DESC[52]="The King of Spades is the master card. It carries the weight of all four suits: power, wisdom, feeling and value brought into balance. This card often appears in people others look to in a crisis. Responsibility is its theme.\n\nThe lesson is to master circumstances without hardening, and to remain fair when you hold all the cards.";
+
+var PLANETS=['','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune'];
+var PLANET_GLYPH=['','☿','♀','♂','♃','♄','♅','♆'];
+var PLANET_TEXT={};
+PLANET_TEXT[1]="A day for messages, errands, paperwork and quick thinking. Move fast, but check the details twice.";
+PLANET_TEXT[2]="A day for people, beauty, money and harmony. What you make pleasant tends to come back to you.";
+PLANET_TEXT[3]="A day for action, exercise and bold decisions. Energy is high — keep your temper as clean as your aim.";
+PLANET_TEXT[4]="A day to grow something: to ask, invest, learn or help. Doors open more easily than usual.";
+PLANET_TEXT[5]="A day for structure, discipline and the boring-but-important tasks. Their weight now saves you later.";
+PLANET_TEXT[6]="Unexpected events may disturb your plans, but the change can bring good things you did not think to ask for.";
+PLANET_TEXT[7]="A day for intuition, imagination and rest. Trust your feelings, but check the facts before you sign.";
+
+var LR_NOTE="This is your Long Range Card, considered one of the most important influences of your year. It sets the overall theme — where much of your attention, effort and growth will go.";
+var KARMA_NOTE="Karma cards are Birth Cards that mirror yours. The first group points to people you owe something to; the second, to people who owe you. Both bring lessons that feel strangely familiar.";
+var DAILY_FOOT="Daily cards in this offline edition are drawn from a fixed per-day seed — the original app drew them from its server.";
+
+var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var RANKS=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+var RANK_WORDS=['','Ace','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Jack','Queen','King'];
+var SUITS=['hearts','clubs','diamonds','spades'];
+var SUIT_SYM={hearts:'♥',clubs:'♣',diamonds:'♦',spades:'♠'};
+var SUIT_NAME={hearts:'Hearts',clubs:'Clubs',diamonds:'Diamonds',spades:'Spades'};
+var DAY=86400000;
+
+/* ================= helpers ================= */
+function $(s,r){return (r||document).querySelector(s);}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function ci(id){
+  if(id===0) return {id:0,rank:'',suit:'',sym:'',name:'Joker',red:true,title:TITLES[0]||"The Fool's Card"};
+  var s=Math.floor((id-1)/13), r=((id-1)%13)+1;
+  return {id:id,rank:RANKS[r],suit:SUITS[s],sym:SUIT_SYM[SUITS[s]],name:RANK_WORDS[r]+' of '+SUIT_NAME[SUITS[s]],red:(s===0||s===2),title:TITLES[id]||''};
+}
+function parts(iso){var a=iso.split('-');return {y:+a[0],m:+a[1],d:+a[2]};}
+function isoUTC(ms){var d=new Date(ms);return d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0')+'-'+String(d.getUTCDate()).padStart(2,'0');}
+function fmtDate(ms){var d=new Date(ms);return MONTHS[d.getUTCMonth()]+' '+d.getUTCDate()+', '+d.getUTCFullYear();}
+function todayUTC(){var n=new Date();return Date.UTC(n.getFullYear(),n.getMonth(),n.getDate());}
+function isLeap(y){return (y%4===0&&y%100!==0)||y%400===0;}
+function validISO(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;var p=parts(s);var d=new Date(Date.UTC(p.y,p.m-1,p.d));return d.getUTCFullYear()===p.y&&d.getUTCMonth()===p.m-1&&d.getUTCDate()===p.d;}
+
+/* ================= cardology ================= */
+function idFromMD(m,d){return 55-2*m-d;}
+function birthId(iso){var p=parts(iso);return idFromMD(p.m,p.d);}
+function anniversary(iso,year){var p=parts(iso);if(p.m===2&&p.d===29&&!isLeap(year))return Date.UTC(year,2,1);return Date.UTC(year,p.m-1,p.d);}
+function ageOn(iso,date){
+  var by=parts(iso).y, y=new Date(date).getUTCFullYear();
+  var age=y-by;
+  if(date<anniversary(iso,y))age--;
+  return age;
+}
+function add52(s){
+  var e=s+52*DAY;
+  var y1=new Date(s).getUTCFullYear(), y2=new Date(e).getUTCFullYear();
+  var years=[y1]; if(y2!==y1)years.push(y2);
+  for(var i=0;i<years.length;i++){
+    var y=years[i];
+    if(!isLeap(y)){
+      var f=Date.UTC(y,1,28);
+      if(f>=s&&f<e){e+=DAY;break;}
+    }
+  }
+  return e;
+}
+function firstGap(iso,year){
+  var p=parts(iso);
+  return (p.m===2&&p.d===29&&!isLeap(year))?53:52;
+}
+function periodInfo(iso,date){
+  var age=ageOn(iso,date);
+  var by=parts(iso).y;
+  var start=anniversary(iso,by+age);
+  var idx=1;
+  while(idx<7){
+    var nxt=(idx===1?start+firstGap(iso,by+age)*DAY:add52(start));
+    if(nxt<=date){start=nxt;idx++;}
+    else break;
+  }
+  var nextAnn=anniversary(iso,by+age+1);
+  var end=(idx<7?add52(start):nextAnn);
+  return {age:age,index:idx,start:start,end:end};
+}
+function periodBounds(iso,age,index){
+  var by=parts(iso).y;
+  var s=anniversary(iso,by+age);
+  if(index>1)s+=firstGap(iso,by+age)*DAY;
+  for(var i=2;i<index;i++)s=add52(s);
+  var nextAnn=anniversary(iso,by+age+1);
+  var e=(index<7?add52(s):nextAnn);
+  return {start:s,end:e};
+}
+function mod90(age){var a=age%90;return a<0?a+90:a;}
+function lookupCard(cardId,age,idx){
+  var o=(cardId-1)*720+mod90(age)*8+idx;
+  return T.charCodeAt(o)-48;
+}
+function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+function dailyCard(birth,dateMs){return (fnv(birth+'|'+isoUTC(dateMs))%52)+1;}
+function dailyPlanet(birth,dateMs){
+  var b=parts(birth);
+  var bw=new Date(Date.UTC(b.y,b.m-1,b.d)).getUTCDay();
+  var tw=new Date(dateMs).getUTCDay();
+  return ((tw-bw+7)%7)+1;
+}
+
+/* ================= storage ================= */
+var KEY='mdc.db.v1';
+function loadDB(){
+  try{
+    var d=JSON.parse(localStorage.getItem(KEY));
+    if(d&&typeof d==='object'){
+      return {profile:d.profile||null,friends:Array.isArray(d.friends)?d.friends:[],life:{revealed:Array.isArray(d.life&&d.life.revealed)?d.life.revealed:[]}};
+    }
+  }catch(e){}
+  return {profile:null,friends:[],life:{revealed:[]}};
+}
+var DB=loadDB();
+function saveDB(){try{localStorage.setItem(KEY,JSON.stringify(DB));}catch(e){}}
+function ensureReveals(){
+  var set=new Set(DB.life.revealed.filter(function(x){return typeof x==='number'&&x>0;}));
+  if(DB.profile){var b=birthId(DB.profile.birth);if(b>0)set.add(b);}
+  DB.friends.forEach(function(f){var b=birthId(f.birth);if(b>0)set.add(b);});
+  var arr=Array.from(set).sort(function(a,b){return a-b;});
+  if(arr.join(',')!==DB.life.revealed.slice().sort(function(a,b){return a-b;}).join(',')){DB.life.revealed=arr;saveDB();}
+  else DB.life.revealed=arr;
+}
+function revealCard(id){
+  if(id<=0)return;
+  if(DB.life.revealed.indexOf(id)===-1){DB.life.revealed.push(id);saveDB();}
+}
+
+/* ================= card art ================= */
+var PIPS={
+  1:[[50,70,34]],
+  2:[[50,42,15],[50,98,15]],
+  3:[[50,40,15],[50,70,15],[50,100,15]],
+  4:[[36,44,15],[64,44,15],[36,96,15],[64,96,15]],
+  5:[[36,42,15],[64,42,15],[50,70,15],[36,98,15],[64,98,15]],
+  6:[[36,40,15],[64,40,15],[36,70,15],[64,70,15],[36,100,15],[64,100,15]],
+  7:[[36,40,15],[64,40,15],[50,55,15],[36,70,15],[64,70,15],[36,100,15],[64,100,15]],
+  8:[[36,38,15],[64,38,15],[50,52,15],[36,70,15],[64,70,15],[50,88,15],[36,102,15],[64,102,15]],
+  9:[[34,38,14],[66,38,14],[34,60,14],[66,60,14],[50,70,14],[34,80,14],[66,80,14],[34,102,14],[66,102,14]],
+  10:[[34,36,13.5],[66,36,13.5],[50,47,13.5],[34,58,13.5],[66,58,13.5],[34,82,13.5],[66,82,13.5],[50,93,13.5],[34,104,13.5],[66,104,13.5]]
+};
+function crownArt(rank,col){
+  if(rank==='K')return '<path d="M40 49 L40 38 L45.5 43.5 L50 35 L54.5 43.5 L60 38 L60 49 Z" fill="'+col+'" opacity=".85"/>';
+  if(rank==='Q')return '<path d="M40 48 Q50 34 60 48" fill="none" stroke="'+col+'" stroke-width="2"/><circle cx="40" cy="48" r="1.7" fill="'+col+'"/><circle cx="50" cy="43.5" r="1.7" fill="'+col+'"/><circle cx="60" cy="48" r="1.7" fill="'+col+'"/>';
+  return '<path d="M50 49 C43.5 44 43.5 37 50 33 C56.5 37 56.5 44 50 49 Z" fill="'+col+'" opacity=".8"/>';
+}
+function faceSVG(id){
+  if(id===0){
+    return '<svg viewBox="0 0 100 140" aria-label="Joker">'+
+      '<rect width="100" height="140" fill="#fff"/>'+
+      '<g fill="#6b4fa0" font-family="Georgia,serif">'+
+      '<text x="6" y="20" font-size="13" font-weight="700">J</text>'+
+      '<text x="7" y="32" font-size="11">✦</text>'+
+      '<g transform="translate(100,140) rotate(180)"><text x="6" y="20" font-size="13" font-weight="700">J</text><text x="7" y="32" font-size="11">✦</text></g>'+
+      '</g>'+
+      '<rect x="23" y="32" width="54" height="76" rx="7" fill="#f5f0fa" stroke="#6b4fa0" stroke-width="1.4"/>'+
+      '<path d="M36 46 L64 46 M36 94 L64 94" stroke="#b39ddb" stroke-width="1"/>'+
+      '<text x="50" y="66" text-anchor="middle" font-family="Georgia,serif" font-size="12" letter-spacing="1.6" fill="#5b3f8f">JOKER</text>'+
+      '<text x="50" y="86" text-anchor="middle" font-size="20" fill="#6b4fa0">✦</text>'+
+      '<text x="50" y="104" text-anchor="middle" font-size="9" fill="#9d8bc4">♠ ♥ ♣ ♦</text>'+
+      '</svg>';
+  }
+  var c=ci(id), col=c.red?'#c8102e':'#1d1d1f';
+  var out='<svg viewBox="0 0 100 140" aria-label="'+c.name+'">'+
+    '<rect width="100" height="140" fill="#fff"/>'+
+    '<g font-family="Georgia,serif" font-weight="700" fill="'+col+'">'+
+    '<text x="5" y="19" font-size="16">'+c.rank+'</text>'+
+    '<text x="6" y="32" font-size="13">'+c.sym+'</text>'+
+    '<g transform="translate(100,140) rotate(180)">'+
+    '<text x="5" y="19" font-size="16">'+c.rank+'</text>'+
+    '<text x="6" y="32" font-size="13">'+c.sym+'</text>'+
+    '</g></g>';
+  if(c.rank==='J'||c.rank==='Q'||c.rank==='K'){
+    var tint=c.red?'#fdf0f1':'#f2f3f4';
+    out+='<rect x="21" y="31" width="58" height="78" rx="6" fill="'+tint+'" stroke="'+col+'" stroke-width="1.1"/>'+
+      '<rect x="24.5" y="34.5" width="51" height="71" rx="4" fill="none" stroke="'+col+'" stroke-width=".5" opacity=".55"/>'+
+      crownArt(c.rank,col)+
+      '<text x="50" y="82" text-anchor="middle" font-family="Georgia,serif" font-size="30" font-weight="700" fill="'+col+'">'+c.rank+'</text>'+
+      '<text x="50" y="99" text-anchor="middle" font-size="14" fill="'+col+'">'+c.sym+'</text>'+
+      '<text x="28" y="44" text-anchor="middle" font-size="8" fill="'+col+'" opacity=".7">'+c.sym+'</text>'+
+      '<text x="72" y="103" text-anchor="middle" font-size="8" fill="'+col+'" opacity=".7" transform="rotate(180 72 103)">'+c.sym+'</text>';
+  } else {
+    var pips=PIPS[parseInt(c.rank,10)]||PIPS[1];
+    for(var i=0;i<pips.length;i++){
+      var x=pips[i][0], y=pips[i][1], fs=pips[i][2];
+      if(pips.length===1){
+        out+='<circle cx="50" cy="70" r="17" fill="none" stroke="'+col+'" stroke-width=".7" opacity=".35"/>';
+      }
+      var rot=(y>70 && pips.length>1)?' transform="rotate(180 '+x+' '+y+')"':'';
+      out+='<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-size="'+fs+'" fill="'+col+'"'+rot+'>'+c.sym+'</text>';
+    }
+  }
+  out+='</svg>';
+  return out;
+}
+function cardBox(id,extra){return '<div class="card '+(extra||'')+'">'+faceSVG(id)+'</div>';}
+function backBox(extra){return '<div class="card back '+(extra||'')+'"></div>';}
+
+/* ================= app state ================= */
+var tab='cards';
+var viewFriendId=null;
+var searchQuery='';
+var reading=null;
+var modalOpen=false;
+var drawerOpen=false;
+
+function currentPerson(){
+  if(viewFriendId){
+    for(var i=0;i<DB.friends.length;i++)if(DB.friends[i].id===viewFriendId)return DB.friends[i];
+    viewFriendId=null;
+  }
+  return DB.profile;
+}
+function setTab(t){
+  tab=t;
+  $$('.tab').forEach(function(b){b.classList.toggle('active',b.dataset.tab===t);});
+  $$('.view').forEach(function(v){v.classList.remove('active');});
+  var el=$('#view-'+t); if(el)el.classList.add('active');
+  if(t==='cards')renderCards();
+  if(t==='friends')renderFriends();
+  if(t==='life')renderLife();
+}
+
+/* ================= cards view ================= */
+function renderCards(){
+  var el=$('#view-cards');
+  if(!DB.profile){el.innerHTML=setupHTML();return;}
+  var person=currentPerson();
+  if(!person){viewFriendId=null;person=DB.profile;}
+  var isSelf=!viewFriendId;
+  var name=person.name||'Me';
+  var bid=birthId(person.birth);
+  var today=todayUTC();
+  var pi=periodInfo(person.birth,today);
+  var age=ageOn(person.birth,today);
+  var yearId=lookupCard(bid,age,0);
+  var p52Id=lookupCard(bid,pi.age,pi.index);
+  var dayId=dailyCard(person.birth,today);
+
+  var h='<div class="person-row"><div class="person-name">'+esc(name)+'</div><div class="row-actions">';
+  if(isSelf){
+    h+='<button class="ghost" data-act="edit-self">Edit</button>';
+  } else {
+    h+='<button class="pill" data-act="my-cards">My Cards</button>';
+  }
+  h+='</div></div>';
+
+  if(bid===0){
+    h+='<div class="cards-panel"><div class="card-grid" style="grid-template-columns:1fr">'+
+      '<div class="cell"><div class="cell-label">Birth Card</div>'+
+      '<div class="cell-card" data-act="reading" data-kind="birth">'+cardBox(0)+'</div>'+
+      '<div class="cell-name">Joker</div></div></div>'+
+      '<div class="joker-note">The Joker has no place in the 52-card wheel, so this birthday has no yearly, 52-day or daily cards.</div></div>';
+  } else {
+    h+='<div class="cards-panel"><div class="card-grid">'+
+      cellHTML('Birth Card',bid,'birth')+
+      cellHTML('Yearly Card',yearId,'yearly')+
+      cellHTML('52-Day Card',p52Id,'p52')+
+      cellHTML('Daily Card',dayId,'daily')+
+      '</div></div>';
+  }
+  el.innerHTML=h;
+}
+function cellHTML(label,id,kind){
+  return '<div class="cell"><div class="cell-label">'+label+'</div>'+
+    '<div class="cell-card" data-act="reading" data-kind="'+kind+'">'+cardBox(id)+'</div>'+
+    '<div class="cell-name">'+ci(id).name+'</div></div>';
+}
+function setupHTML(){
+  return '<div class="setup">'+
+    '<h2>Welcome</h2>'+
+    '<p class="sub">Enter your birth date to reveal your Birth Card, yearly card, current 52-day period and today’s card.</p>'+
+    '<form data-form="profile">'+
+    '<label class="field">Your name<input name="name" maxlength="60" placeholder="Your name" required></label>'+
+    '<label class="field">Birth date<input name="birth" type="date" required></label>'+
+    '<div class="form-error" data-error></div>'+
+    '<button class="btn" type="submit">See My Cards</button>'+
+    '</form>'+
+    '<div class="small">Your details are saved only in this browser, on this device.</div>'+
+    '</div>';
+}
+
+/* ================= friends view ================= */
+function friendBirthCard(f){return birthId(f.birth);}
+function sortedFriends(){
+  return DB.friends.slice().sort(function(a,b){return (a.name||'').localeCompare(b.name||'',undefined,{sensitivity:'base'});});
+}
+function matches(f){
+  if(!searchQuery)return true;
+  var q=searchQuery.toLowerCase();
+  var id=friendBirthCard(f);
+  var name=(f.name||'').toLowerCase();
+  var cn=ci(id).name.toLowerCase();
+  var ti=(ci(id).title||'').toLowerCase();
+  return name.indexOf(q)>-1||cn.indexOf(q)>-1||ti.indexOf(q)>-1;
+}
+function renderFriends(){
+  var el=$('#view-friends');
+  el.innerHTML='<div class="section-head"><div class="section-title">Friend List</div>'+
+    '<button class="pill" data-act="add-friend">Add New Friend</button></div>'+
+    '<div class="list-panel">'+
+    '<div class="search-row"><label for="friendSearch">Search:</label>'+
+    '<input id="friendSearch" type="search" autocomplete="off" value="'+esc(searchQuery)+'">'+
+    '<button class="clear-btn" data-act="search-clear" aria-label="Clear search">✕</button></div>'+
+    '<div class="friend-table"><div class="f-head"><div class="c-card">Card</div><div class="c-name">Name</div></div>'+
+    '<div id="friendRows"></div></div></div>';
+  renderFriendRows();
+  var inp=$('#friendSearch');
+  if(inp&&searchQuery)inp.focus();
+}
+function renderFriendRows(){
+  var box=$('#friendRows'); if(!box)return;
+  var list=sortedFriends().filter(matches);
+  if(!list.length){
+    box.innerHTML='<div class="empty">'+(DB.friends.length?'No friends match your search.':'No friends yet. Add one to discover their Birth Card.')+'</div>';
+    return;
+  }
+  box.innerHTML=list.map(function(f){
+    var id=friendBirthCard(f);
+    return '<div class="f-row" data-act="open-friend" data-id="'+esc(f.id)+'">'+
+      '<div class="f-cell c-card"><div class="thumb">'+cardBox(id)+'</div></div>'+
+      '<div class="f-cell c-name"><div class="f-name">'+esc(f.name)+'</div>'+
+      '<div class="f-title">'+esc(ci(id).title)+'</div></div>'+
+      '<button class="f-menu" data-act="friend-menu" data-id="'+esc(f.id)+'" aria-label="Friend options">⋮</button>'+
+      '</div>';
+  }).join('');
+}
+
+/* ================= life spread ================= */
+function renderLife(){
+  var el=$('#view-life');
+  var revealed=new Set(DB.life.revealed);
+  var all=[]; GRID.forEach(function(row){row.forEach(function(id){if(id>0)all.push(id);});});
+  var count=all.filter(function(id){return revealed.has(id);}).length;
+  var crown=GRID[0], rows=GRID.slice(1);
+  var h='<div class="section-head"><div class="section-title">Life Spread</div>'+
+    '<button class="pill" data-act="life-info">Info</button></div>'+
+    '<div class="life-wrap"><div class="life-top">'+count+' / 52 collected</div>'+
+    '<div class="crown">'+crown.map(function(id){return miniHTML(id,revealed.has(id));}).join('')+'</div>'+
+    '<div class="grid7">';
+  rows.forEach(function(row){
+    row.forEach(function(id){h+=miniHTML(id,revealed.has(id));});
+  });
+  h+='</div></div>';
+  el.innerHTML=h;
+}
+function miniHTML(id,on){
+  return '<div class="mini'+(on?' revealed':'')+'" data-act="'+(on?'life-open':'life-reveal')+'" data-id="'+id+'">'+
+    (on?cardBox(id):backBox())+'</div>';
+}
+
+/* ================= modal ================= */
+function lock(open){
+  document.body.style.overflow=open?'hidden':'';
+}
+function showModal(html){
+  var root=$('#modalRoot');
+  root.innerHTML=html;
+  modalOpen=true; lock(true);
+}
+function closeModal(){
+  $('#modalRoot').innerHTML='';
+  modalOpen=false;
+  if(!drawerOpen)lock(false);
+}
+function openDrawer(){
+  drawerOpen=true;document.body.classList.add('drawer-open');lock(true);
+}
+function closeDrawer(){
+  drawerOpen=false;document.body.classList.remove('drawer-open');
+  if(!modalOpen)lock(false);
+}
+function sheetHTML(title,sub,body,leftActions){
+  return '<div class="overlay" data-act="overlay"><div class="sheet" role="dialog" aria-modal="true">'+
+    '<button class="x" data-act="close-modal" aria-label="Close">✕</button>'+
+    '<h2 class="m-title">'+esc(title)+'</h2>'+
+    '<div class="m-sub">'+esc(sub)+'</div>'+
+    '<div class="m-body">'+body+'</div>'+
+    '<div class="m-actions"><div class="left">'+(leftActions||'')+'</div>'+
+    '<button class="btn" data-act="close-modal">Close</button></div>'+
+    '</div></div>';
+}
+function descHTML(id){
+  return DESC[id].split('\n\n').map(function(p){return '<p>'+p+'</p>';}).join('');
+}
+function karmaHTML(id){
+  if(id===0)return '';
+  var k=KARMA[id]||[[],[]];
+  var a=(k[0]||[]).filter(function(x){return x>0;});
+  var b=(k[1]||[]).filter(function(x){return x>0;});
+  if(!a.length&&!b.length)return '';
+  function group(ids,label){
+    return '<div class="karma-group"><div class="karma-label">'+label+'</div><div class="karma-row">'+
+      ids.map(function(cid){
+        var c=ci(cid);
+        return '<div class="karma-item"><div class="kface" data-act="karma-card" data-card="'+cid+'">'+cardBox(cid)+'</div>'+
+          '<b>'+c.name+'</b><span>'+esc(c.title)+'</span></div>';
+      }).join('')+'</div></div>';
+  }
+  return '<div class="karma"><h4>Karma Cards</h4><p class="kint">'+KARMA_NOTE+'</p>'+
+    (a.length?group(a,'You tend to mirror these people — you owe them something.'):'')+
+    (b.length?group(b,'These people tend to mirror you — they owe you something.'):'')+'</div>';
+}
+function openReading(kind){
+  var p=currentPerson(); if(!p)return;
+  var today=todayUTC();
+  var pi=periodInfo(p.birth,today);
+  reading={kind:kind,birthISO:p.birth,name:p.name||'Me',date:today,age:ageOn(p.birth,today),index:pi.index};
+  renderReading();
+}
+function readingCardId(){
+  var r=reading, id=birthId(r.birthISO);
+  if(r.kind==='birth')return id;
+  if(r.kind==='yearly')return lookupCard(id,r.age,0);
+  if(r.kind==='p52')return lookupCard(id,r.age,r.index);
+  return dailyCard(r.birthISO,r.date);
+}
+function renderReading(){
+  if(!reading)return;
+  var r=reading, id=readingCardId(), c=ci(id);
+  var body='<div class="m-card">'+cardBox(id)+'</div>';
+  var actions='';
+  if(r.kind==='birth'){
+    body+=descHTML(id)+karmaHTML(id);
+  } else if(r.kind==='yearly'){
+    body+=descHTML(id)+'<p class="hint">'+LR_NOTE+'</p>';
+    actions='<button class="btn" data-act="modal-nav" data-dir="-1"'+(r.age<=0?' disabled':'')+'>Last Year</button>'+
+      '<button class="btn" data-act="modal-nav" data-dir="1">Next Year</button>';
+  } else if(r.kind==='p52'){
+    var b=periodBounds(r.birthISO,r.age,r.index);
+    body+=descHTML(id)+'<div class="planet"><span class="ico">'+PLANET_GLYPH[r.index]+'</span><div>'+
+      'You are currently in your <b>'+PLANETS[r.index]+'</b> 52-day period of your year. This period began on <b>'+fmtDate(b.start)+'</b> and will end on <b>'+fmtDate(b.end)+'</b>.</div></div>';
+    actions='<button class="btn" data-act="modal-nav" data-dir="-1">Last 52 Days</button>'+
+      '<button class="btn" data-act="modal-nav" data-dir="1">Next 52 Days</button>';
+  } else if(r.kind==='daily'){
+    var pd=dailyPlanet(r.birthISO,r.date);
+    body+=descHTML(id)+'<div class="planet"><span class="ico">'+PLANET_GLYPH[pd]+'</span><div>'+
+      'This is your <b>'+PLANETS[pd]+' Day</b>. '+PLANET_TEXT[pd]+'</div></div>'+
+      '<p class="foot">'+DAILY_FOOT+'</p>';
+    actions='<button class="btn" data-act="modal-nav" data-dir="-1">Yesterday</button>'+
+      '<button class="btn" data-act="modal-nav" data-dir="1">Tomorrow</button>';
+  }
+  showModal(sheetHTML(c.name,c.title,body,actions));
+}
+function navReading(dir){
+  if(!reading)return;
+  if(reading.kind==='daily'){
+    reading.date+=dir*DAY;
+  } else if(reading.kind==='yearly'){
+    if(reading.age+dir<0)return;
+    reading.age+=dir;
+  } else if(reading.kind==='p52'){
+    var age=reading.age, idx=reading.index+dir;
+    if(idx<1){age--;idx=7;}
+    if(idx>7){age++;idx=1;}
+    if(age<0)return;
+    reading.age=age;reading.index=idx;
+  } else return;
+  renderReading();
+}
+function openCardInfo(id){
+  var c=ci(id);
+  var body='<div class="m-card">'+cardBox(id)+'</div>'+descHTML(id);
+  showModal(sheetHTML(c.name,c.title,body,''));
+}
+function openAbout(){
+  var html='<div class="info-ico">♠</div>'+
+    '<h2 class="m-title">About Hand of Destiny</h2>'+
+    '<div class="m-body">'+
+    '<p>Hand of Destiny reads the ordinary 52-card deck as a calendar. Every day of the year belongs to one card, and the deck turns endlessly around the cards of your birthday.</p>'+
+    '<p>A <b>Birth Card</b> is the card of your birthday. The <b>yearly card</b> sets the theme of the year, the <b>52-day card</b> marks the current planetary period, and the <b>daily card</b> colours the day itself. <b>Karma cards</b> are the Birth Cards that mirror yours, and the <b>Life Spread</b> is the full board of 52 cards.</p>'+
+    '<p>Everything is calculated in your browser and saved only on this device. No account, no upload, no network.</p>'+
+    '<p class="hint">'+DAILY_FOOT+'</p>'+
+    '</div>'+
+    '<div class="m-actions center"><button class="btn" data-act="close-modal">Close</button></div>';
+  showModal('<div class="overlay" data-act="overlay"><div class="sheet info-sheet"><button class="x" data-act="close-modal" aria-label="Close">✕</button>'+html+'</div></div>');
+}
+function openLifeInfo(){
+  var html='<div class="info-ico">i</div>'+
+    '<h2 class="m-title">The Life Spread</h2>'+
+    '<div class="m-body">'+
+    '<p>These cards are laid out in a special pattern called the Life Spread. It shows the lifetime influences attached to each of the 52 Birth Cards.</p>'+
+    '<p>Every Birth Card you meet — your own and those of your friends — lights up in its place. Tap any card to turn it over. Try to complete the entire deck.</p>'+
+    '</div>'+
+    '<div class="m-actions center"><button class="btn" data-act="close-modal">OK</button></div>';
+  showModal('<div class="overlay" data-act="overlay"><div class="sheet info-sheet"><button class="x" data-act="close-modal" aria-label="Close">✕</button>'+html+'</div></div>');
+}
+function formModal(title,opts){
+  var h='<div class="overlay" data-act="overlay"><div class="sheet form-sheet">'+
+    '<button class="x" data-act="close-modal" aria-label="Close">✕</button>'+
+    '<h2 class="m-title">'+esc(title)+'</h2>'+
+    '<form data-form="'+opts.form+'">'+
+    '<label class="field">Name<input name="name" maxlength="60" value="'+esc(opts.name||'')+'" required></label>'+
+    '<label class="field">Birth date<input name="birth" type="date" value="'+esc(opts.birth||'')+'" required></label>'+
+    '<div class="form-error" data-error></div>'+
+    '<div class="actions-row"><button class="ghost" type="button" data-act="close-modal">Cancel</button>'+
+    '<button class="btn" type="submit">Save</button></div>'+
+    '</form></div></div>';
+  showModal(h);
+}
+function friendMenu(f){
+  var id=friendBirthCard(f);
+  var h='<div class="overlay" data-act="overlay"><div class="sheet form-sheet">'+
+    '<button class="x" data-act="close-modal" aria-label="Close">✕</button>'+
+    '<h2 class="m-title" style="font-size:20px;margin-bottom:2px">'+esc(f.name)+'</h2>'+
+    '<div class="m-sub">'+esc(ci(id).name+' · '+ci(id).title)+'</div>'+
+    '<div class="m-actions center" style="flex-direction:column;align-items:stretch">'+
+    '<button class="btn" data-act="edit-friend" data-id="'+esc(f.id)+'">Edit Friend</button>'+
+    '<button class="btn danger" data-act="delete-friend" data-id="'+esc(f.id)+'">Delete Friend</button>'+
+    '<button class="btn ghost" data-act="close-modal">Cancel</button>'+
+    '</div></div></div>';
+  showModal(h);
+}
+
+/* ================= actions ================= */
+function findFriend(id){for(var i=0;i<DB.friends.length;i++)if(DB.friends[i].id===id)return DB.friends[i];return null;}
+function validateForm(form){
+  var name=form.querySelector('[name=name]').value.trim();
+  var birth=form.querySelector('[name=birth]').value;
+  var err=form.querySelector('[data-error]');
+  if(!name){err.textContent='Please enter a name.';return null;}
+  if(!validISO(birth)){err.textContent='Please choose a valid birth date.';return null;}
+  if(parts(birth).y<1900){err.textContent='Please enter a year of 1900 or later.';return null;}
+  var b=new Date(Date.UTC(parts(birth).y,parts(birth).m-1,parts(birth).d));
+  if(b>todayUTC()){err.textContent='The birth date cannot be in the future.';return null;}
+  err.textContent='';
+  return {name:name,birth:birth};
+}
+
+document.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]');
+  if(!t)return;
+  var act=t.getAttribute('data-act');
+  switch(act){
+    case 'menu': openDrawer(); break;
+    case 'overlay':
+      if(e.target===t)closeModal();
+      break;
+    case 'tab': closeDrawer(); setTab(t.getAttribute('data-tab')); break;
+    case 'about': closeDrawer(); openAbout(); break;
+    case 'my-cards': viewFriendId=null; renderCards(); break;
+    case 'edit-self':
+      formModal('Edit My Details',{form:'profile',name:DB.profile.name||'',birth:DB.profile.birth});
+      break;
+    case 'add-friend':
+      formModal('Add New Friend',{form:'friend-add',name:'',birth:''});
+      break;
+    case 'open-friend':
+      viewFriendId=t.getAttribute('data-id');
+      setTab('cards');
+      break;
+    case 'friend-menu':
+      e.stopPropagation();
+      var f=findFriend(t.getAttribute('data-id'));
+      if(f)friendMenu(f);
+      break;
+    case 'edit-friend':
+      var fe=findFriend(t.getAttribute('data-id'));
+      if(fe)formModal('Edit Friend',{form:'friend-edit:'+fe.id,name:fe.name,birth:fe.birth});
+      break;
+    case 'delete-friend':
+      var fd=findFriend(t.getAttribute('data-id'));
+      if(!fd)break;
+      showModal('<div class="overlay" data-act="overlay"><div class="sheet form-sheet">'+
+        '<h2 class="m-title" style="font-size:20px">Delete Friend?</h2>'+
+        '<div class="m-sub">Remove '+esc(fd.name)+' from your friend list?</div>'+
+        '<div class="actions-row"><button class="ghost" data-act="close-modal">Cancel</button>'+
+        '<button class="btn danger" data-act="confirm-delete" data-id="'+esc(fd.id)+'">Delete</button></div>'+
+        '</div></div>');
+      break;
+    case 'confirm-delete':
+      var delId=t.getAttribute('data-id');
+      DB.friends=DB.friends.filter(function(x){return x.id!==delId;});
+      if(viewFriendId===delId)viewFriendId=null;
+      saveDB();closeModal();
+      if(tab==='cards')renderCards(); else renderFriends();
+      break;
+    case 'search-clear':
+      searchQuery='';
+      var inp=$('#friendSearch');if(inp)inp.value='';
+      renderFriendRows();if(inp)inp.focus();
+      break;
+    case 'reading':
+      openReading(t.getAttribute('data-kind'));
+      break;
+    case 'karma-card':
+      openCardInfo(parseInt(t.getAttribute('data-card'),10));
+      break;
+    case 'modal-nav':
+      navReading(parseInt(t.getAttribute('data-dir'),10));
+      break;
+    case 'close-modal': closeModal(); break;
+    case 'life-info': openLifeInfo(); break;
+    case 'life-reveal':
+      var rid=parseInt(t.getAttribute('data-id'),10);
+      revealCard(rid);renderLife();
+      break;
+    case 'life-open':
+      openCardInfo(parseInt(t.getAttribute('data-id'),10));
+      break;
+  }
+});
+
+document.addEventListener('submit',function(e){
+  var form=e.target.closest('form[data-form]');
+  if(!form)return;
+  e.preventDefault();
+  var key=form.getAttribute('data-form');
+  var v=validateForm(form);
+  if(!v)return;
+  if(key==='profile'){
+    DB.profile={name:v.name,birth:v.birth};
+    saveDB();ensureReveals();closeModal();renderCards();
+  } else if(key==='friend-add'){
+    DB.friends.push({id:'f'+Date.now()+Math.random().toString(36).slice(2,6),name:v.name,birth:v.birth});
+    saveDB();ensureReveals();closeModal();renderFriends();
+  } else if(key.indexOf('friend-edit:')===0){
+    var id=key.slice('friend-edit:'.length);
+    var f=findFriend(id);
+    if(f){f.name=v.name;f.birth=v.birth;saveDB();ensureReveals();closeModal();renderFriends();}
+  }
+});
+
+document.addEventListener('input',function(e){
+  if(e.target.id==='friendSearch'){
+    searchQuery=e.target.value;
+    renderFriendRows();
+  }
+});
+
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'){
+    if(modalOpen)closeModal();
+    else if(drawerOpen)closeDrawer();
+  }
+});
+$('#drawerMask').addEventListener('click',closeDrawer);
+$('#modalRoot').addEventListener('click',function(e){
+  if(e.target.classList.contains('overlay'))closeModal();
+});
+
+/* ================= theme ================= */
+var themeToggle=$('#themeToggle');
+function syncTheme(){
+  var dark=document.documentElement.getAttribute('data-theme')!=='light';
+  themeToggle.classList.toggle('active',dark);
+  themeToggle.setAttribute('aria-checked',dark?'true':'false');
+  themeToggle.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+  themeToggle.title=dark?'Switch to light mode':'Switch to dark mode';
+  var m=$('#themeColor');if(m)m.setAttribute('content',dark?'#07271d':'#f3efe6');
+}
+function setTheme(name){
+  document.documentElement.setAttribute('data-theme',name);
+  try{localStorage.setItem('hod.theme',name);}catch(e){}
+  syncTheme();
+}
+themeToggle.addEventListener('click',function(){
+  setTheme(document.documentElement.getAttribute('data-theme')!=='light'?'light':'dark');
+});
+themeToggle.addEventListener('keydown',function(e){
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();themeToggle.click();}
+});
+syncTheme();
+
+/* ================= init ================= */
+function init(){
+  ensureReveals();
+  setTab('cards');
+}
+init();
+
+})();
+</script>
+</body>
+</html>

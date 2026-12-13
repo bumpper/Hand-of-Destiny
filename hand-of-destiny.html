@@ -117,6 +117,26 @@ html[data-theme="light"] .brand{text-shadow:none}
 .toggle-switch .sun{right:5px;color:#ffd75e}
 .toggle-switch .moon{left:5px;color:#f3e7c9}
 
+.round-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line-strong);flex:0 0 auto;padding:0;
+  background:linear-gradient(180deg,rgba(217,180,74,.16),rgba(217,180,74,.05));color:var(--gold-soft);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+  transition:border-color .15s,background .15s,color .15s,transform .1s}
+.round-btn:hover{border-color:var(--gold);background:rgba(217,180,74,.24);color:var(--gold)}
+.round-btn:active{transform:scale(.94)}
+.round-btn svg{width:17px;height:17px;display:block}
+.round-btn .mute-slash{display:none}
+.round-btn.muted{color:var(--faint)}
+.round-btn.muted .wave{display:none}
+.round-btn.muted .mute-slash{display:block}
+.help-btn{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:17px;line-height:1}
+@media (max-width:480px){
+  .topbar{gap:8px;padding:0 10px}
+  .round-btn{width:34px;height:34px}
+  .round-btn svg{width:16px;height:16px}
+  .help-btn{font-size:16px}
+}
+
 .tabs{display:flex;max-width:760px;margin:0 auto;background:var(--tabbar);border-bottom:1px solid var(--line)}
 .tab{flex:1;border:0;background:transparent;padding:14px 4px;font-size:14px;font-weight:700;letter-spacing:.04em;
   color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;transition:background .15s,color .15s}
@@ -244,7 +264,11 @@ html[data-theme="light"] .brand{text-shadow:none}
 .karma-item b{display:block;font-size:11.5px;color:var(--ink);font-weight:600}
 .karma-item span{display:block;font-size:10.5px;color:var(--faint);line-height:1.3}
 .m-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;clear:both}
-.m-actions .left{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start}
+.m-actions .left{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-start;align-items:center}
+.date-pick{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.date-pick input{height:36px;border:1px solid var(--field-line);border-radius:9px;padding:0 8px;background:var(--field);
+  color:var(--ink);font-family:inherit;font-size:13px;font-weight:600;text-transform:none;letter-spacing:normal;outline:none}
+.date-pick input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,74,.18)}
 .m-actions.center{justify-content:center}
 .btn{background:linear-gradient(180deg,#efd27e,#c9a227);color:#142a1c;border:1px solid rgba(120,92,20,.55);border-radius:9px;
   padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5)}
@@ -278,6 +302,15 @@ body.drawer-open .drawer-mask{opacity:1;pointer-events:auto}
 .dw-item:hover,.dw-item:focus{background:rgba(217,180,74,.12);color:#f1e6c4;outline:none}
 .dw-item svg{width:16px;height:16px;flex-shrink:0;opacity:.8;color:#c9a73f}
 .dw-foot{margin-top:auto;padding:20px 24px 0;font-size:11.5px;color:#7d846e;line-height:1.6;font-style:italic}
+html[data-theme="light"] .drawer{color:var(--ink-soft);
+  background:linear-gradient(180deg,#fffdf6,#f3ecda);border-right:1px solid var(--line);
+  box-shadow:18px 0 50px rgba(73,55,12,.18)}
+html[data-theme="light"] .drawer-mask{background:rgba(48,38,12,.4)}
+html[data-theme="light"] .dw-head{color:var(--gold-soft)}
+html[data-theme="light"] .dw-item{color:var(--ink-soft)}
+html[data-theme="light"] .dw-item:hover,html[data-theme="light"] .dw-item:focus{background:rgba(154,122,30,.1);color:var(--ink)}
+html[data-theme="light"] .dw-item svg{color:var(--gold-soft)}
+html[data-theme="light"] .dw-foot{color:var(--faint)}
 
 /* ---------- misc ---------- */
 @media (max-width:480px){
@@ -303,6 +336,18 @@ body.drawer-open .drawer-mask{opacity:1;pointer-events:auto}
 <div class="drawer-mask" id="drawerMask"></div>
 <aside class="drawer" id="drawer" aria-label="Menu">
   <div class="dw-head">Hand of Destiny</div>
+  <button class="dw-item" data-act="tab" data-tab="cards">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="3" width="12" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9"/></svg>
+    Your Hand
+  </button>
+  <button class="dw-item" data-act="tab" data-tab="friends">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.2"/><path d="M3.4 20a5.6 5.6 0 0 1 11.2 0"/><path d="M16 11a3 3 0 1 0 0-6"/><path d="M17.5 14.5a5.4 5.4 0 0 1 3.2 5"/></svg>
+    Friends
+  </button>
+  <button class="dw-item" data-act="tab" data-tab="life">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="7" rx="1"/><rect x="10" y="3" width="5" height="7" rx="1"/><rect x="17" y="3" width="4" height="7" rx="1"/><rect x="3" y="13" width="5" height="7" rx="1"/><rect x="10" y="13" width="5" height="7" rx="1"/><rect x="17" y="13" width="4" height="7" rx="1"/></svg>
+    Life Spread
+  </button>
   <button class="dw-item" data-act="about">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
     About Hand of Destiny
@@ -313,14 +358,25 @@ body.drawer-open .drawer-mask{opacity:1;pointer-events:auto}
 <header class="topbar">
   <button class="hamburger" data-act="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
   <h1 class="brand">Hand of Destiny</h1>
+  <button id="audioToggle" class="round-btn" type="button" data-act="audio" aria-pressed="true" aria-label="Sound on" title="Sound on">
+    <svg viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M3.5 7.6h2.4L9.8 4.8v10.4L5.9 12.4H3.5z" fill="currentColor"/>
+      <g class="wave" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none">
+        <path d="M12.6 7.4a3.6 3.6 0 0 1 0 5.2"/>
+        <path d="M14.9 5.3a6.8 6.8 0 0 1 0 9.4"/>
+      </g>
+      <path class="mute-slash" d="M12.2 7.2l5.4 5.4M17.6 7.2l-5.4 5.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/>
+    </svg>
+  </button>
   <div id="themeToggle" class="toggle-switch" role="switch" aria-checked="true" aria-label="Dark mode" title="Dark / light theme" tabindex="0">
     <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.1 3.1l1 1M11.9 11.9l1 1M12.9 3.1l-1 1M4.1 11.9l-1 1"/></g></svg>
     <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.4 9.7A5.7 5.7 0 0 1 6.3 2.6a5.8 5.8 0 1 0 7.1 7.1z" fill="currentColor"/></svg>
   </div>
+  <button class="round-btn help-btn" type="button" data-act="help" aria-label="Help" title="Help">?</button>
 </header>
 
 <nav class="tabs" role="tablist">
-  <button class="tab active" data-act="tab" data-tab="cards" role="tab">Cards</button>
+  <button class="tab active" data-act="tab" data-tab="cards" role="tab">Your Hand</button>
   <button class="tab" data-act="tab" data-tab="friends" role="tab">Friends</button>
   <button class="tab" data-act="tab" data-tab="life" role="tab">Life Spread</button>
 </nav>
@@ -604,6 +660,7 @@ var searchQuery='';
 var reading=null;
 var modalOpen=false;
 var drawerOpen=false;
+var lastCardsKey='';
 
 function currentPerson(){
   if(viewFriendId){
@@ -661,6 +718,8 @@ function renderCards(){
       '</div></div>';
   }
   el.innerHTML=h;
+  var cardKey=(viewFriendId||'self')+'|'+person.birth;
+  if(cardKey!==lastCardsKey){lastCardsKey=cardKey;playFlip();}
 }
 function cellHTML(label,id,kind){
   return '<div class="cell"><div class="cell-label">'+label+'</div>'+
@@ -825,23 +884,27 @@ function renderReading(){
     body+=descHTML(id)+karmaHTML(id);
   } else if(r.kind==='yearly'){
     body+=descHTML(id)+'<p class="hint">'+LR_NOTE+'</p>';
-    actions='<button class="btn" data-act="modal-nav" data-dir="-1"'+(r.age<=0?' disabled':'')+'>Last Year</button>'+
-      '<button class="btn" data-act="modal-nav" data-dir="1">Next Year</button>';
+    actions='<button class="btn" data-act="modal-nav" data-dir="-1"'+(r.age<=0?' disabled':'')+'>Prev. Year</button>'+
+      '<button class="btn" data-act="modal-nav" data-dir="1">Next Year</button>'+datePick(r);
   } else if(r.kind==='p52'){
     var b=periodBounds(r.birthISO,r.age,r.index);
     body+=descHTML(id)+'<div class="planet"><span class="ico">'+PLANET_GLYPH[r.index]+'</span><div>'+
       'You are currently in your <b>'+PLANETS[r.index]+'</b> 52-day period of your year. This period began on <b>'+fmtDate(b.start)+'</b> and will end on <b>'+fmtDate(b.end)+'</b>.</div></div>';
-    actions='<button class="btn" data-act="modal-nav" data-dir="-1">Last 52 Days</button>'+
-      '<button class="btn" data-act="modal-nav" data-dir="1">Next 52 Days</button>';
+    actions='<button class="btn" data-act="modal-nav" data-dir="-1">Prev. 52 Days</button>'+
+      '<button class="btn" data-act="modal-nav" data-dir="1">Next 52 Days</button>'+datePick(r);
   } else if(r.kind==='daily'){
     var pd=dailyPlanet(r.birthISO,r.date);
     body+=descHTML(id)+'<div class="planet"><span class="ico">'+PLANET_GLYPH[pd]+'</span><div>'+
       'This is your <b>'+PLANETS[pd]+' Day</b>. '+PLANET_TEXT[pd]+'</div></div>'+
       '<p class="foot">'+DAILY_FOOT+'</p>';
-    actions='<button class="btn" data-act="modal-nav" data-dir="-1">Yesterday</button>'+
-      '<button class="btn" data-act="modal-nav" data-dir="1">Tomorrow</button>';
+    actions='<button class="btn" data-act="modal-nav" data-dir="-1">Prev. Day</button>'+
+      '<button class="btn" data-act="modal-nav" data-dir="1">Next Day</button>'+datePick(r);
   }
   showModal(sheetHTML(c.name,c.title,body,actions));
+}
+function datePick(r){
+  return '<label class="date-pick"><span>Date</span>'+
+    '<input type="date" data-date="'+r.kind+'" value="'+isoUTC(r.date)+'" min="'+esc(r.birthISO)+'" aria-label="Pick a date to read"></label>';
 }
 function navReading(dir){
   if(!reading)return;
@@ -850,12 +913,14 @@ function navReading(dir){
   } else if(reading.kind==='yearly'){
     if(reading.age+dir<0)return;
     reading.age+=dir;
+    reading.date=anniversary(reading.birthISO,parts(reading.birthISO).y+reading.age);
   } else if(reading.kind==='p52'){
     var age=reading.age, idx=reading.index+dir;
     if(idx<1){age--;idx=7;}
     if(idx>7){age++;idx=1;}
     if(age<0)return;
     reading.age=age;reading.index=idx;
+    reading.date=periodBounds(reading.birthISO,age,idx).start;
   } else return;
   renderReading();
 }
@@ -939,6 +1004,8 @@ document.addEventListener('click',function(e){
       break;
     case 'tab': closeDrawer(); setTab(t.getAttribute('data-tab')); break;
     case 'about': closeDrawer(); openAbout(); break;
+    case 'help': openAbout(); break;
+    case 'audio': toggleAudio(); break;
     case 'my-cards': viewFriendId=null; renderCards(); break;
     case 'edit-self':
       formModal('Edit My Details',{form:'profile',name:DB.profile.name||'',birth:DB.profile.birth});
@@ -994,6 +1061,7 @@ document.addEventListener('click',function(e){
     case 'life-info': openLifeInfo(); break;
     case 'life-reveal':
       var rid=parseInt(t.getAttribute('data-id'),10);
+      playFlip();
       revealCard(rid);renderLife();
       break;
     case 'life-open':
@@ -1029,6 +1097,26 @@ document.addEventListener('input',function(e){
   }
 });
 
+document.addEventListener('change',function(e){
+  var inp=e.target;
+  if(!inp||!inp.getAttribute||inp.getAttribute('data-date')===null||!reading)return;
+  var v=inp.value;
+  if(!validISO(v))return;
+  var p=parts(v), ms=Date.UTC(p.y,p.m-1,p.d);
+  var b=parts(reading.birthISO);
+  if(ms<Date.UTC(b.y,b.m-1,b.d))return;
+  if(reading.kind==='daily'){
+    reading.date=ms;
+  } else if(reading.kind==='yearly'){
+    reading.age=ageOn(reading.birthISO,ms);
+    reading.date=ms;
+  } else if(reading.kind==='p52'){
+    var pi=periodInfo(reading.birthISO,ms);
+    reading.age=pi.age;reading.index=pi.index;reading.date=ms;
+  }
+  renderReading();
+});
+
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape'){
     if(modalOpen)closeModal();
@@ -1039,6 +1127,32 @@ $('#drawerMask').addEventListener('click',closeDrawer);
 $('#modalRoot').addEventListener('click',function(e){
   if(e.target.classList.contains('overlay'))closeModal();
 });
+
+/* ================= sound ================= */
+var audioOn=true;
+try{audioOn=localStorage.getItem('hod.audio')!=='off';}catch(e){}
+function playFlip(){
+  if(!audioOn)return;
+  try{
+    var a=new Audio('flip.mp3');
+    a.volume=0.55;
+    var p=a.play();
+    if(p&&p.catch)p.catch(function(){});
+  }catch(e){}
+}
+var audioToggle=$('#audioToggle');
+function syncAudio(){
+  audioToggle.classList.toggle('muted',!audioOn);
+  audioToggle.setAttribute('aria-pressed',audioOn?'true':'false');
+  audioToggle.setAttribute('aria-label',audioOn?'Sound on':'Sound off');
+  audioToggle.title=audioOn?'Sound on':'Sound off';
+}
+function toggleAudio(){
+  audioOn=!audioOn;
+  try{localStorage.setItem('hod.audio',audioOn?'on':'off');}catch(e){}
+  syncAudio();
+  if(audioOn)playFlip();
+}
 
 /* ================= theme ================= */
 var themeToggle=$('#themeToggle');
@@ -1062,6 +1176,7 @@ themeToggle.addEventListener('keydown',function(e){
   if(e.key==='Enter'||e.key===' '){e.preventDefault();themeToggle.click();}
 });
 syncTheme();
+syncAudio();
 
 /* ================= init ================= */
 function init(){

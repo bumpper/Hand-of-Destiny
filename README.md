@@ -1,8 +1,8 @@
 # Hand of Destiny
 
-A single-file, offline web app that reads the 52-card deck as a calendar. Enter a birth date and it reveals the **Birth Card**, the **yearly (Long Range) card**, the current **52-day period**, **today's card**, the **karma cards**, and a **Life Spread** board that fills in as you add yourself and your friends.
+An offline web app that reads the 52-card deck as a calendar. Enter a birth date and it reveals the **Birth Card**, the **yearly (Long Range) card**, the current **52-day period**, **today's card**, the **karma cards**, and a **Life Spread** board that fills in as you add yourself and your friends.
 
-No account, no server, no build step — `hand-of-destiny.html` runs in any modern browser, straight from disk or from the web.
+No account, no server, no build step — `hand-of-destiny.html` (plus its `flip.mp3` sound file) runs in any modern browser, straight from disk or from the web.
 
 ---
 
@@ -10,8 +10,8 @@ No account, no server, no build step — `hand-of-destiny.html` runs in any mode
 
 1. Open `hand-of-destiny.html` in a browser — double-click the file, or visit `https://radius.center/hand-of-destiny/hand-of-destiny.html`.
 2. Enter your name and birth date, then press **See My Cards**.
-3. Tap any card to read it. Use the tabs to move between **Cards**, **Friends** and **Life Spread**.
-4. The toggle in the top bar switches between the dark casino theme and the light ivory theme; the choice is remembered.
+3. Tap any card to read it. Use the tabs to move between **Your Hand**, **Friends** and **Life Spread**.
+4. The toggle in the top bar switches between the dark casino theme and the light ivory theme; the choice is remembered. The speaker button turns the card-flip sound on or off (and remembers it), and the **?** button opens the same **About Hand of Destiny** page as the menu.
 
 Everything works offline. Nothing is uploaded.
 
@@ -19,14 +19,14 @@ Everything works offline. Nothing is uploaded.
 
 ## Using the app
 
-### Cards
+### Your Hand
 
-The **Cards** tab shows four cards for the selected person:
+The **Your Hand** tab shows four cards for the selected person:
 
 - **Birth Card** — the card of the birthday itself, with its description and karma cards.
-- **Yearly Card** — the Long Range card for the person's current year of life. The reading modal has **Last Year** / **Next Year** buttons.
-- **52-Day Card** — the card of the current planetary period, with its start and end dates. **Last 52 Days** / **Next 52 Days** move through the seven periods of the year.
-- **Daily Card** — the card for the current date, plus the planetary day it falls on. **Yesterday** / **Tomorrow** step a day at a time.
+- **Yearly Card** — the Long Range card for the person's current year of life. The reading modal has **Prev. Year** / **Next Year** buttons and a **Date** field.
+- **52-Day Card** — the card of the current planetary period, with its start and end dates. **Prev. 52 Days** / **Next 52 Days** move through the seven periods of the year; the **Date** field jumps to the period containing any chosen date.
+- **Daily Card** — the card for the current date, plus the planetary day it falls on. **Prev. Day** / **Next Day** step a day at a time, and the **Date** field shows the card for any chosen date.
 
 ### Friends
 
@@ -36,11 +36,11 @@ The **Friends** tab keeps a searchable list of people and their Birth Cards. Add
 
 The **Life Spread** tab is a collection board of the 52 Birth Cards: a crown row of three cards above seven rows of seven. Your own card and your friends' cards light up automatically; tap a face-down card to turn it over and reveal it. The counter shows how much of the deck you have collected.
 
-### Menu and theme
+### Menu, help and theme
 
-The hamburger opens the menu with **About Hand of Destiny**. The switch in the top bar toggles the dark and light themes.
+The hamburger opens the menu with links to **Your Hand**, **Friends** and **Life Spread**, plus **About Hand of Destiny**. The **?** button in the top bar opens the same page directly. The switch in the top bar toggles the dark and light themes, and the speaker button turns the card-flip sound on or off — a short card-flip sample plays when the cards first appear on the Your Hand tab and when a face-down Life Spread card is turned over.
 
-Your details and collection are stored in the browser's local storage under `mdc.db.v1`; the theme preference is stored under `hod.theme`. Clearing site data resets the app.
+Your details and collection are stored in the browser's local storage under `mdc.db.v1`; the theme and sound preferences are stored under `hod.theme` and `hod.audio`. Clearing site data resets the app.
 
 ---
 
@@ -111,16 +111,17 @@ The board contains all 52 Birth Cards exactly once: three in the crown row and 7
 
 ## Privacy
 
-- No analytics, no cookies, no network requests after the page loads.
+- No analytics, no cookies, no network requests except the optional card sound, which is served from this same folder.
 - Your name, birth date, friends and revealed cards live only in this browser's local storage.
-- The app is one HTML file; it can be copied to a USB stick and used offline.
+- The app is one HTML file plus the small `flip.mp3` sound; copy both to a USB stick and it works offline.
 
 ---
 
 ## Technical notes
 
-- Single self-contained file: inline CSS, vanilla JavaScript, inline SVG card faces. No dependencies, no fonts or images fetched from the network.
-- Storage keys: `mdc.db.v1` (profile, friends, Life Spread) and `hod.theme` (`dark` / `light`).
+- Self-contained: inline CSS, vanilla JavaScript, inline SVG card faces. The only external asset is `flip.mp3`, loaded from the same folder. No fonts or images are fetched from the network.
+- Storage keys: `mdc.db.v1` (profile, friends, Life Spread), `hod.theme` (`dark` / `light`) and `hod.audio` (`on` / `off`).
+- The card-flip sound is `flip.mp3`, loaded from the same folder as the page.
 - Date math uses `Date.UTC` and integer day arithmetic to avoid timezone and DST drift.
 - The page includes SEO metadata (title, description, canonical URL, Open Graph, Twitter card) and JSON-LD structured data for the app and its FAQ.
 

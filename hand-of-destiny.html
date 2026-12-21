@@ -467,7 +467,7 @@ PLANET_TEXT[7]="A day for intuition, imagination and rest. Trust your feelings, 
 
 var LR_NOTE="This is your Long Range Card, considered one of the most important influences of your year. It sets the overall theme — where much of your attention, effort and growth will go.";
 var KARMA_NOTE="Karma cards are Birth Cards that mirror yours. The first group points to people you owe something to; the second, to people who owe you. Both bring lessons that feel strangely familiar.";
-var DAILY_FOOT="Daily cards in this offline edition are drawn from a fixed per-day seed — the original app drew them from its server.";
+var DAILY_FOOT="Daily cards follow the same yearly table: every week of your life steps down one row (repeating every 90 weeks), and each weekday reads its own planetary column.";
 
 var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 var RANKS=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
@@ -548,8 +548,13 @@ function lookupCard(cardId,age,idx){
   var o=(cardId-1)*720+mod90(age)*8+idx;
   return T.charCodeAt(o)-48;
 }
-function fnv(str){var h=0x811c9dc5;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
-function dailyCard(birth,dateMs){return (fnv(birth+'|'+isoUTC(dateMs))%52)+1;}
+function dailyCard(birth,dateMs){
+  var id=birthId(birth);
+  var b=parts(birth);
+  var n=Math.round((dateMs-Date.UTC(b.y,b.m-1,b.d))/DAY);
+  if(!id||n<0)return 0;
+  return lookupCard(id,Math.floor(n/7),((n%7)+7)%7+1);
+}
 function dailyPlanet(birth,dateMs){
   var b=parts(birth);
   var bw=new Date(Date.UTC(b.y,b.m-1,b.d)).getUTCDay();
@@ -897,7 +902,8 @@ function renderReading(){
     body+=descHTML(id)+'<div class="planet"><span class="ico">'+PLANET_GLYPH[pd]+'</span><div>'+
       'This is your <b>'+PLANETS[pd]+' Day</b>. '+PLANET_TEXT[pd]+'</div></div>'+
       '<p class="foot">'+DAILY_FOOT+'</p>';
-    actions='<button class="btn" data-act="modal-nav" data-dir="-1">Prev. Day</button>'+
+    var bm=parts(r.birthISO), atBirth=r.date<=Date.UTC(bm.y,bm.m-1,bm.d);
+    actions='<button class="btn" data-act="modal-nav" data-dir="-1"'+(atBirth?' disabled':'')+'>Prev. Day</button>'+
       '<button class="btn" data-act="modal-nav" data-dir="1">Next Day</button>'+datePick(r);
   }
   showModal(sheetHTML(c.name,c.title,body,actions));
@@ -909,7 +915,9 @@ function datePick(r){
 function navReading(dir){
   if(!reading)return;
   if(reading.kind==='daily'){
-    reading.date+=dir*DAY;
+    var bd=parts(reading.birthISO), nd=reading.date+dir*DAY;
+    if(nd<Date.UTC(bd.y,bd.m-1,bd.d))return;
+    reading.date=nd;
   } else if(reading.kind==='yearly'){
     if(reading.age+dir<0)return;
     reading.age+=dir;

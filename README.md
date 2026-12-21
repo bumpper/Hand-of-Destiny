@@ -97,7 +97,7 @@ Period dates are shown with an exclusive end date: the last period ends on the n
 
 The weekday of birth is assigned to **Mercury**; each following weekday advances Venus, Mars, Jupiter, Saturn, Uranus, Neptune, then back to Mercury. That gives the **planetary day** for any date.
 
-The daily **card** in this offline edition is deterministic: a small hash (FNV-1a) of the birth date and the calendar date selects one of the 52 cards. The same person sees the same card on the same day, on every device, with no network. The original mobile app drew this card from its server; the offline seed is the disclosed replacement.
+The daily **card** uses the same 90-row yearly table. Count the whole days since the birth date; each week of life steps down one row of that table (wrapping after 90 weeks), and the weekday picks the row's planetary column, counted from the weekday of birth in the same order as the planetary day. Yesterday's and tomorrow's cards are the same lookup moved one day. Everything is computed locally, so the card for any date is identical on every device with no network.
 
 ### Karma cards
 
@@ -127,8 +127,7 @@ The board contains all 52 Birth Cards exactly once: three in the crown row and 7
 
 ## Accuracy and limits
 
-- The yearly and 52-day tables were validated against the public destiny-card widget API for multiple dates, including leap-year and February 29 cases; the engine reproduces its Birth Card, yearly card, 52-day card and period boundaries.
-- The daily card is the one intentional difference: the original service randomised it server-side, while this offline edition uses a stable per-person, per-day seed so it works without a connection.
+- The yearly, 52-day and daily tables were validated against the public destiny-card widget API for multiple dates, including leap-year and February 29 cases; the engine reproduces its Birth Card, yearly card, 52-day card, period boundaries and daily card (today, yesterday and tomorrow).
 - Readings are for reflection and entertainment. They are not medical, legal or financial advice.
 
 ## License

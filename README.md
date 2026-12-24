@@ -4,6 +4,10 @@ An offline web app that reads the 52-card deck as a calendar. Enter a birth date
 
 No account, no server, no build step — `hand-of-destiny.html` (plus its `flip.mp3` sound file) runs in any modern browser, straight from disk or from the web.
 
+**[Open Hand of Destiny →](https://radius.center/hand-of-destiny/hand-of-destiny.html)** · [Help page](https://radius.center/hand-of-destiny/help.html)
+
+Current version: **1.2.0** — see [Version history](#version-history) and the [version badge on the help page](https://radius.center/hand-of-destiny/help.html).
+
 ---
 
 ## Quick start
@@ -13,7 +17,31 @@ No account, no server, no build step — `hand-of-destiny.html` (plus its `flip.
 3. Tap any card to read it. Use the tabs to move between **Your Hand**, **Friends** and **Life Spread**.
 4. The toggle in the top bar switches between the dark casino theme and the light ivory theme; the choice is remembered. The speaker button turns the card-flip sound on or off (and remembers it), and the **?** button opens the same **About Hand of Destiny** page as the menu.
 
-Everything works offline. Nothing is uploaded.
+Everything works offline. Nothing is uploaded. The app's **About** page (the **?** button) shows the version; the full [help page](https://radius.center/hand-of-destiny/help.html) carries the same version at the top and is also included in this folder as `help.html`.
+
+---
+
+## Install it on your own web server
+
+Hand of Destiny is static HTML and JavaScript: it needs **no Node.js, PHP, or database** — only **Git** (to fetch the app from GitHub) and a **web server** (Apache, Nginx, or IIS on Windows).
+
+Two installers are included because Windows and Unix systems do not share a built-in scripting runtime — there is no single script that runs out of the box on all three:
+
+| OS | Script | Run it with |
+| --- | --- | --- |
+| Windows | `INSTALL.ps1` | PowerShell (as Administrator, so IIS and `C:\inetpub` can be written): `powershell -ExecutionPolicy Bypass -File .\INSTALL.ps1` |
+| macOS | `INSTALL.sh` | Terminal: `./INSTALL.sh` (or `bash INSTALL.sh`) |
+| Linux | `INSTALL.sh` | Terminal: `./INSTALL.sh` (or `sudo bash INSTALL.sh`) |
+
+Each script:
+
+1. Detects the operating system and package manager (apt, dnf, yum, pacman, zypper, Homebrew, winget/Chocolatey, IIS on Windows).
+2. Checks the pre-requirements — Git and a web server (Apache or Nginx on macOS/Linux, IIS on Windows).
+3. If something is missing, explains that it is needed and asks before installing the latest stable version. If it is already installed, checks whether a newer stable version is available and asks whether you would like to upgrade — the upgrade is optional.
+4. Clones the latest version of the app from `https://github.com/bumpper/Hand-of-Destiny.git` and copies it into the web server's document root in a folder named `hand-of-destiny`, e.g. `/var/www/html/hand-of-destiny`, `/Library/WebServer/Documents/hand-of-destiny`, or `C:\inetpub\wwwroot\hand-of-destiny`.
+5. Prints the installed version, folder, URL (`http://localhost/hand-of-destiny/`), help page and Android APK link when finished.
+
+Options: `--yes` / `-Yes` accept the prompts non-interactively, `--dry-run` / `-DryRun` show what would happen without changing anything, and `--webroot DIR` / `-WebRoot DIR` override the detected document root. `INSTALL.sh` also accepts `--server apache|nginx`.
 
 ---
 
@@ -111,7 +139,7 @@ The board contains all 52 Birth Cards exactly once: three in the crown row and 7
 
 ## Privacy
 
-- No analytics, no cookies, no network requests except the optional card sound, which is served from this same folder.
+- No analytics, no cookies, no network requests except the optional card sound (`flip.mp3`) and the web app manifest and icons (`manifest.json`, `icons/`), all served from this same folder.
 - Your name, birth date, friends and revealed cards live only in this browser's local storage.
 - The app is one HTML file plus the small `flip.mp3` sound; copy both to a USB stick and it works offline.
 
@@ -119,16 +147,67 @@ The board contains all 52 Birth Cards exactly once: three in the crown row and 7
 
 ## Technical notes
 
-- Self-contained: inline CSS, vanilla JavaScript, inline SVG card faces. The only external asset is `flip.mp3`, loaded from the same folder. No fonts or images are fetched from the network.
+- Self-contained: inline CSS, vanilla JavaScript, inline SVG card faces. The only external assets are `flip.mp3`, `manifest.json` and the icons in `icons/`, loaded from the same folder. No fonts or images are fetched from the network.
 - Storage keys: `mdc.db.v1` (profile, friends, Life Spread), `hod.theme` (`dark` / `light`) and `hod.audio` (`on` / `off`).
+- Version: `VERSION` is the source of truth. The build script reads it and injects the same number into the `app-version` meta tag, the **About** page, and `help.html`.
 - The card-flip sound is `flip.mp3`, loaded from the same folder as the page.
 - Date math uses `Date.UTC` and integer day arithmetic to avoid timezone and DST drift.
-- The page includes SEO metadata (title, description, canonical URL, Open Graph, Twitter card) and JSON-LD structured data for the app and its FAQ.
+- The page includes SEO metadata (title, description, canonical URL, Open Graph, Twitter card, `app-version` meta) and JSON-LD structured data for the app and its FAQ.
 
 ## Accuracy and limits
 
 - The yearly, 52-day and daily tables were validated against the public destiny-card widget API for multiple dates, including leap-year and February 29 cases; the engine reproduces its Birth Card, yearly card, 52-day card, period boundaries and daily card (today, yesterday and tomorrow).
 - Readings are for reflection and entertainment. They are not medical, legal or financial advice.
+
+---
+
+## Android app
+
+`hand-of-destiny.apk` is the Hand of Destiny web app wrapped as an Android Trusted Web Activity, pointing at `https://radius.center/hand-of-destiny/`. It opens full-screen without browser controls and always shows the live site, so web updates appear in the installed app automatically. The APK's `versionName` mirrors the web app's version (`VERSION`) and its `versionCode` is `major*10000 + minor*100 + patch` (1.2.0 → 10200).
+
+- Download or sideload: `https://radius.center/hand-of-destiny/hand-of-destiny.apk` — copy it to the phone and tap it, or `adb install hand-of-destiny.apk`.
+- Package: `center.radius.handofdestiny`; launcher label **Destiny**; signing certificate SHA-256 is verified through `https://radius.center/.well-known/assetlinks.json`.
+- Rebuilt on every release: bump `VERSION`, update `help.html`, the `app-version` meta tags and this README, rebuild the web page, then run the Android build (`hand-of-destiny-android/build-apk.sh` on the maintainer's PC), which regenerates the APK as `hand-of-destiny.apk` and copies it into this folder.
+
+## iOS app
+
+`hand-of-destiny.ipa` is not built yet. Producing one requires macOS with Xcode (a WKWebView wrapper project, archived and signed, then zipped as `Payload/*.app` into an `.ipa`), so the build is postponed until the release is made from a Mac. In the meantime, iPhone and iPad users can open https://radius.center/hand-of-destiny/hand-of-destiny.html in Safari and choose **Share → Add to Home Screen** for a full-screen, offline-capable icon.
+
+## Version history
+
+Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor version, fixes and housekeeping bump the patch version. `VERSION` is the source of truth. On every update, the same number must be updated in all of these places:
+
+1. `VERSION`
+2. The **Current version** line at the top of this README (`Current version: **X.Y.Z**`) and a new row in the [Version history](#version-history) table
+3. The version badge at the top of `help.html` and the `app-version` meta tags in `hand-of-destiny.html` and `help.html`, plus the **About** page built from `VERSION`
+4. The Android `versionName` (via `hand-of-destiny-android/build-apk.sh`, which reads `VERSION`)
+
+| Version | Date | Changes |
+| --- | --- | --- |
+| 1.0.0 | 2026-12-13 | First release: Birth Card, yearly card, 52-day periods, daily card, karma cards, Life Spread, Friends, dark/light themes, offline storage |
+| 1.1.0 | 2026-12-13 | Card-flip sound with speaker toggle; **?** help button; **Prev./Next** and **Date** pickers for yearly, 52-day and daily cards; drawer links to every tab; **Cards** tab renamed **Your Hand** |
+| 1.1.1 | 2026-12-21 | Corrected the Daily Card lookup to the traditional weekly table; no daily card for dates before birth |
+| 1.2.0 | 2026-12-23 | `VERSION` file and version shown in About, `help.html` and README; standalone help page; web app manifest and icons; Android APK (`hand-of-destiny.apk`); `INSTALL.sh` and `INSTALL.ps1` self-host installers |
+
+Earlier versions are reconstructed from the repository history before versioning was introduced; 1.2.0 is the first release with an explicit `VERSION` file.
+
+## Project files
+
+| File | Purpose |
+| --- | --- |
+| `hand-of-destiny.html` | The app — inline CSS, JavaScript and SVG card faces (rebuilt from `app.tpl.html` by `build.cjs`) |
+| `index.html` | Redirect to `hand-of-destiny.html` (served as the folder's index page) |
+| `help.html` | Standalone help page with the version badge at the top |
+| `VERSION` | Current app version (semantic `MAJOR.MINOR.PATCH`), source of truth |
+| `manifest.json`, `icons/` | Web app manifest and Android/PWA icons (192, 512, maskable 512, plus `icon.svg`) |
+| `flip.mp3` | Card-flip sound |
+| `hand-of-destiny.apk` | Android Trusted Web Activity package of the live app |
+| `INSTALL.sh` | Installer for macOS and Linux |
+| `INSTALL.ps1` | Installer for Windows |
+| `favicon.ico`, `DEMO.html` | Site icon and demo page |
+| `LICENSE` | License |
+
+---
 
 ## License
 

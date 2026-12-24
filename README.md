@@ -6,7 +6,7 @@ No account, no server, no build step — `hand-of-destiny.html` (plus its `flip.
 
 **[Open Hand of Destiny →](https://radius.center/hand-of-destiny/hand-of-destiny.html)** · [Help page](https://radius.center/hand-of-destiny/help.html)
 
-Current version: **1.2.0** — see [Version history](#version-history) and the [version badge on the help page](https://radius.center/hand-of-destiny/help.html).
+Current version: **1.2.1** — see [Version history](#version-history) and the [version badge on the help page](https://radius.center/hand-of-destiny/help.html).
 
 ---
 
@@ -163,15 +163,15 @@ The board contains all 52 Birth Cards exactly once: three in the crown row and 7
 
 ## Android app
 
-`hand-of-destiny.apk` is the Hand of Destiny web app wrapped as an Android Trusted Web Activity, pointing at `https://radius.center/hand-of-destiny/`. It opens full-screen without browser controls and always shows the live site, so web updates appear in the installed app automatically. The APK's `versionName` mirrors the web app's version (`VERSION`) and its `versionCode` is `major*10000 + minor*100 + patch` (1.2.0 → 10200).
+`hand-of-destiny.apk` is the Hand of Destiny web app wrapped as an Android Trusted Web Activity, pointing at `https://radius.center/hand-of-destiny/`. It opens full-screen without browser controls and always shows the live site, so web updates appear in the installed app automatically. The APK's `versionName` mirrors the web app's version (`VERSION`) and its `versionCode` is `major*10000 + minor*100 + patch` (1.2.1 → 10201).
 
 - Download or sideload: `https://radius.center/hand-of-destiny/hand-of-destiny.apk` — copy it to the phone and tap it, or `adb install hand-of-destiny.apk`.
 - Package: `center.radius.handofdestiny`; launcher label **Destiny**; signing certificate SHA-256 is verified through `https://radius.center/.well-known/assetlinks.json`.
-- Rebuilt on every release: bump `VERSION`, update `help.html`, the `app-version` meta tags and this README, rebuild the web page, then run the Android build (`hand-of-destiny-android/build-apk.sh` on the maintainer's PC), which regenerates the APK as `hand-of-destiny.apk` and copies it into this folder.
+- Rebuilt on every release: bump `VERSION`, update `help.html`, the `app-version` meta tags and this README, rebuild the web page, then run the Android build (`hand-of-destiny-android/build-apk.sh` on the maintainer's PC), which regenerates the APK as `hand-of-destiny.apk` and copies it into this folder. The `hand-of-destiny-android/` build folder lives inside this web folder but is listed in `.gitignore` (signing key and credentials stay local and are never committed or deployed).
 
 ## iOS app
 
-`hand-of-destiny.ipa` is not built yet. Producing one requires macOS with Xcode (a WKWebView wrapper project, archived and signed, then zipped as `Payload/*.app` into an `.ipa`), so the build is postponed until the release is made from a Mac. In the meantime, iPhone and iPad users can open https://radius.center/hand-of-destiny/hand-of-destiny.html in Safari and choose **Share → Add to Home Screen** for a full-screen, offline-capable icon.
+`hand-of-destiny.ipa` is not built yet. The ready-to-run Xcode project lives in `hand-of-destiny-ios/` inside this folder (also listed in `.gitignore`): a full-screen `WKWebView` wrapper — the iOS equivalent of the Android TWA — with the game's dark-green background and app icon. On a Mac with Xcode and XcodeGen, run `hand-of-destiny-ios/build-ipa.sh`; it reads `VERSION` and writes `hand-of-destiny.ipa` into this folder. `.ipa` files cannot be built on Windows or Linux. In the meantime, iPhone and iPad users can open https://radius.center/hand-of-destiny/hand-of-destiny.html in Safari and choose **Share → Add to Home Screen** for a full-screen, offline-capable icon.
 
 ## Version history
 
@@ -180,7 +180,7 @@ Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor versio
 1. `VERSION`
 2. The **Current version** line at the top of this README (`Current version: **X.Y.Z**`) and a new row in the [Version history](#version-history) table
 3. The version badge at the top of `help.html` and the `app-version` meta tags in `hand-of-destiny.html` and `help.html`, plus the **About** page built from `VERSION`
-4. The Android `versionName` (via `hand-of-destiny-android/build-apk.sh`, which reads `VERSION`)
+4. The Android `versionName` (via `hand-of-destiny-android/build-apk.sh`, which reads `VERSION`) and the iOS build number (via `hand-of-destiny-ios/build-ipa.sh` on a Mac)
 
 | Version | Date | Changes |
 | --- | --- | --- |
@@ -188,6 +188,7 @@ Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor versio
 | 1.1.0 | 2026-12-13 | Card-flip sound with speaker toggle; **?** help button; **Prev./Next** and **Date** pickers for yearly, 52-day and daily cards; drawer links to every tab; **Cards** tab renamed **Your Hand** |
 | 1.1.1 | 2026-12-21 | Corrected the Daily Card lookup to the traditional weekly table; no daily card for dates before birth |
 | 1.2.0 | 2026-12-23 | `VERSION` file and version shown in About, `help.html` and README; standalone help page; web app manifest and icons; Android APK (`hand-of-destiny.apk`); `INSTALL.sh` and `INSTALL.ps1` self-host installers |
+| 1.2.1 | 2026-12-23 | Native projects moved inside the app folder: `hand-of-destiny-android/` moved into `hand-of-destiny/`, `hand-of-destiny-ios/` created (WKWebView Xcode project, unbuilt); both added to `.gitignore`; build paths and docs updated |
 
 Earlier versions are reconstructed from the repository history before versioning was introduced; 1.2.0 is the first release with an explicit `VERSION` file.
 
@@ -204,6 +205,9 @@ Earlier versions are reconstructed from the repository history before versioning
 | `hand-of-destiny.apk` | Android Trusted Web Activity package of the live app |
 | `INSTALL.sh` | Installer for macOS and Linux |
 | `INSTALL.ps1` | Installer for Windows |
+| `.gitignore` | Keeps the local native build folders out of the public repo |
+| `hand-of-destiny-android/` | Android TWA build project, signing key and credentials (local only, gitignored) |
+| `hand-of-destiny-ios/` | iOS WKWebView Xcode project and `build-ipa.sh` for `hand-of-destiny.ipa` (local only, gitignored; built on macOS) |
 | `favicon.ico`, `DEMO.html` | Site icon and demo page |
 | `LICENSE` | License |
 

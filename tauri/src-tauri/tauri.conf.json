@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schema.tauri.app/config/2.0",
+  "productName": "Hand of Destiny",
+  "version": "1.3.0",
+  "identifier": "center.radius.handofdestiny",
+  "build": {
+    "beforeDevCommand": "",
+    "beforeBuildCommand": "",
+    "frontendDist": "../src"
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "certificateThumbprint": null,
+      "digestAlgorithm": "sha256",
+      "timestampUrl": "",
+      "wix": {
+        "language": "en-US"
+      },
+      "nsis": {
+        "installerIcon": "icons/icon.ico",
+        "installMode": "currentUser",
+        "languages": [
+          "en-US"
+        ],
+        "displayLanguageSelector": false
+      }
+    },
+    "macOS": {
+      "frameworks": [],
+      "minimumSystemVersion": "10.13",
+      "exceptionDomain": "",
+      "signingIdentity": null,
+      "providerShortName": null,
+      "entitlements": null
+    },
+    "linux": {
+      "deb": {
+        "depends": []
+      },
+      "rpm": {
+        "depends": []
+      }
+    },
+    "resources": [],
+    "externalBin": [],
+    "copyright": "Copyright © 2025 Radius.Center",
+    "category": "Game",
+    "shortDescription": "A free offline 52-card calendar: Birth Card, yearly card, daily card and Life Spread.",
+    "longDescription": "Hand of Destiny is a free offline 52-card calendar: enter a birth date to reveal the Birth Card, the yearly card, the current 52-day period, today's card, the karma cards and a Life Spread board that fills in as you add friends."
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "Hand of Destiny",
+        "width": 960,
+        "height": 860,
+        "resizable": true,
+        "fullscreen": false,
+        "center": true,
+        "minWidth": 400,
+        "minHeight": 600
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  }
+}

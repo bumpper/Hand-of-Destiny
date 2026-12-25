@@ -1,0 +1,27 @@
+[package]
+name = "hand-of-destiny"
+version = "1.3.0"
+description = "Hand of Destiny — 52-card calendar reader"
+authors = ["Radius.Center"]
+license = "MIT"
+repository = "https://github.com/bumpper/Hand-of-Destiny"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2.8.1", features = [] }
+
+[dependencies]
+tauri = { version = "2.13.1", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[features]
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+panic = "abort"
+codegen-units = 16
+lto = "thin"
+opt-level = "s"
+strip = true

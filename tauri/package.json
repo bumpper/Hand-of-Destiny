@@ -1,0 +1,29 @@
+{
+  "name": "hand-of-destiny",
+  "version": "1.3.0",
+  "description": "Hand of Destiny — 52-card calendar reader",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:windows": "tauri build --no-bundle",
+    "build:windows:arm64": "tauri build --no-bundle --target aarch64-pc-windows-msvc",
+    "build:linux": "tauri build --bundles deb,rpm",
+    "build:linux:arm64": "tauri build --target aarch64-unknown-linux-gnu --bundles deb,rpm",
+    "build:macos": "tauri build --bundles app,dmg",
+    "build:macos:x64": "tauri build --target x86_64-apple-darwin --bundles app,dmg",
+    "build:macos:arm64": "tauri build --target aarch64-apple-darwin --bundles app,dmg",
+    "build:macos:universal": "tauri build --target universal-apple-darwin --bundles app,dmg"
+  },
+  "keywords": [
+    "hand-of-destiny",
+    "cardology",
+    "destiny-cards",
+    "offline"
+  ],
+  "author": "Radius.Center",
+  "license": "MIT",
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1"
+  }
+}

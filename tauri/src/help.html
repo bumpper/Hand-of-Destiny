@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hand of Destiny Help — How to Use, the Tradition &amp; the Method</title>
+<meta name="description" content="How to use Hand of Destiny — the Birth Card, yearly card, 52-day period, daily card, karma cards and Life Spread — plus the tradition behind the 52-card calendar and the method used in the app.">
+<meta name="keywords" content="hand of destiny help, cardology, birth card, yearly card, 52-day card, daily card, karma cards, life spread, 52-card calendar">
+<meta name="author" content="Radius.Center">
+<meta name="robots" content="index,follow">
+<meta name="app-version" content="1.3.0">
+<meta name="theme-color" content="#07271d">
+<link rel="canonical" href="https://radius.center/hand-of-destiny/help.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Radius.Center">
+<meta property="og:title" content="Hand of Destiny Help — How to Use, the Tradition &amp; the Method">
+<meta property="og:description" content="How to use Hand of Destiny, the tradition behind the 52-card calendar, and the method used in the app.">
+<meta property="og:url" content="https://radius.center/hand-of-destiny/help.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hand of Destiny Help">
+<meta name="twitter:description" content="How to use the 52-card calendar, the tradition behind the deck, and the method used in the app.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b3b2c'/%3E%3Crect x='15' y='8' width='34' height='48' rx='5' fill='%23fff8e7' stroke='%23d4af37' stroke-width='2.5'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23b02a37'%3E%E2%99%A5%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<script>
+(function(){
+  var t='dark';
+  try{var s=localStorage.getItem('hod.theme');if(s==='light'||s==='dark')t=s;}catch(e){}
+  document.documentElement.setAttribute('data-theme',t);
+})();
+</script>
+<style>
+:root{
+  color-scheme:dark;
+  --gold:#d9b44a; --gold-soft:#efd27e;
+  --felt:#0b3b2c; --felt-deep:#07271d;
+  --ink:#f3e9d2; --ink-soft:#dfd3b4; --muted:#a9b8a9; --faint:#859782;
+  --line:rgba(217,180,74,.26); --line-strong:rgba(217,180,74,.5);
+  --panel:linear-gradient(165deg,#0f4a36,#0a3527);
+  --panel-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 12px 28px rgba(0,0,0,.38);
+  --row-line:rgba(217,180,74,.16);
+  --code-bg:rgba(0,0,0,.25);
+  --pill-bg:rgba(217,180,74,.12);
+  --pill-ink:#efd27e; --pill-line:rgba(217,180,74,.45);
+  --btn-bg:linear-gradient(180deg,#efd27e,#c9a227); --btn-ink:#142a1c; --btn-line:rgba(120,92,20,.55);
+}
+html[data-theme="light"]{
+  color-scheme:light;
+  --gold:#9a7a1e; --gold-soft:#7c6013;
+  --felt:#efe6d2; --felt-deep:#e5d9bf;
+  --ink:#263b30; --ink-soft:#3a5144; --muted:#5f7365; --faint:#7f9184;
+  --line:rgba(154,122,30,.3); --line-strong:rgba(154,122,30,.55);
+  --panel:linear-gradient(165deg,#fffdf6,#f6efdd);
+  --panel-shadow:0 12px 28px rgba(73,55,12,.14);
+  --row-line:rgba(154,122,30,.18);
+  --code-bg:rgba(154,122,30,.09);
+  --pill-bg:rgba(154,122,30,.1);
+  --pill-ink:#7c6013; --pill-line:rgba(154,122,30,.5);
+  --btn-bg:linear-gradient(180deg,#efd27e,#c9a227); --btn-ink:#142a1c; --btn-line:rgba(120,92,20,.55);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;min-height:100vh;color:var(--ink);
+  font:16px/1.65 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1100px 540px at 50% -140px,var(--felt) 0%,var(--felt-deep) 72%) fixed var(--felt-deep);
+  -webkit-text-size-adjust:100%;
+}
+main{max-width:860px;margin:0 auto;padding:40px 20px 64px}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:0 0 8px}
+.version{display:inline-block;margin:0 0 10px;padding:3px 12px;border-radius:999px;font-size:13px;font-weight:700;
+  letter-spacing:.03em;color:var(--pill-ink);background:var(--pill-bg);border:1px solid var(--pill-line)}
+h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(32px,6vw,46px);line-height:1.08;color:var(--ink);letter-spacing:.01em}
+.tagline{margin:10px 0 0;color:var(--muted);font-size:clamp(14px,2.2vw,16.5px);max-width:56ch}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;
+  border-radius:9px;background:var(--btn-bg);color:var(--btn-ink);border:1px solid var(--btn-line);cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.45);white-space:nowrap}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--line-strong);box-shadow:none}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold-soft);filter:none}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-top:20px;box-shadow:var(--panel-shadow)}
+h2{margin:0 0 12px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(22px,3.4vw,27px);color:var(--gold-soft);letter-spacing:.01em}
+h3{margin:22px 0 6px;font-family:Georgia,"Times New Roman",serif;font-size:18px;color:var(--ink)}
+p{margin:0 0 12px;color:var(--ink-soft)}
+ul{margin:0 0 12px;padding-left:22px;color:var(--ink-soft)}
+li{margin:5px 0}
+li::marker{color:var(--gold)}
+code{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:.92em;background:var(--code-bg);border:1px solid var(--row-line);
+  border-radius:5px;padding:1px 5px;color:var(--ink)}
+pre{margin:0 0 12px;padding:12px 14px;border-radius:9px;background:var(--code-bg);border:1px solid var(--row-line);overflow:auto}
+pre code{background:none;border:0;padding:0}
+table{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:14.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--row-line);vertical-align:top;color:var(--ink-soft)}
+th{color:var(--gold-soft);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+a{color:var(--gold-soft)}
+.fact{display:flex;gap:10px;align-items:flex-start}
+.ico{flex-shrink:0;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-strong);display:flex;align-items:center;
+  justify-content:center;color:var(--gold-soft);font-family:Georgia,serif;font-size:15px;background:var(--pill-bg);margin-top:2px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 4px}
+.facts div{border:1px solid var(--row-line);border-radius:10px;padding:10px 12px;text-align:center;background:var(--code-bg)}
+.facts b{display:block;font-family:Georgia,serif;font-size:21px;color:var(--gold-soft)}
+.facts small{display:block;font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+.note{border-left:3px solid var(--gold);padding:8px 12px;background:var(--code-bg);border-radius:0 8px 8px 0;margin:10px 0 12px;font-size:14px;color:var(--ink-soft)}
+footer{margin-top:26px;padding-top:16px;border-top:1px solid var(--row-line);display:flex;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;color:var(--faint);font-size:13.5px}
+footer a{color:var(--muted)}
+@media (max-width:600px){
+  main{padding:24px 14px 48px}
+  section{padding:18px 16px;border-radius:14px}
+  .facts{grid-template-columns:1fr 1fr}
+  .hero{align-items:flex-start}
+  .hero-actions{width:100%}
+  .hero-actions .btn{flex:1;justify-content:center}
+  table{font-size:13.5px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <p class="version">Version 1.3.0</p>
+      <h1>Hand of Destiny Help</h1>
+      <p class="tagline">How to use the 52-card calendar, the tradition behind the deck, and the method used in this web app.</p>
+    </div>
+    <div class="hero-actions">
+      <a class="btn" href="hand-of-destiny.html">&#8592; Open the app</a>
+      <a class="btn ghost" href="hand-of-destiny.apk">Android app (.apk)</a>
+      <button class="btn ghost" id="themeBtn" type="button">&#9728; Light theme</button>
+    </div>
+  </header>
+
+  <section id="using">
+    <h2>Using the app</h2>
+    <p>Hand of Destiny reads the ordinary 52-card deck as a calendar. Enter your name and birth date, press <strong>See My Cards</strong>, and it reveals the <strong>Birth Card</strong>, the <strong>yearly (Long Range) card</strong>, the current <strong>52-day period</strong>, <strong>today's card</strong>, the <strong>karma cards</strong>, and a <strong>Life Spread</strong> board that fills in as you add yourself and your friends.</p>
+
+    <h3>Your Hand</h3>
+    <p>The <strong>Your Hand</strong> tab shows four cards for the selected person:</p>
+    <ul>
+      <li><strong>Birth Card</strong> — the card of the birthday itself, with its description and karma cards.</li>
+      <li><strong>Yearly Card</strong> — the Long Range card for the person's current year of life. The reading modal has <strong>Prev. Year</strong> / <strong>Next Year</strong> buttons and a <strong>Date</strong> field.</li>
+      <li><strong>52-Day Card</strong> — the card of the current planetary period, with its start and end dates. <strong>Prev. 52 Days</strong> / <strong>Next 52 Days</strong> move through the seven periods of the year; the <strong>Date</strong> field jumps to the period containing any chosen date.</li>
+      <li><strong>Daily Card</strong> — the card for the current date, plus the planetary day it falls on. <strong>Prev. Day</strong> / <strong>Next Day</strong> step a day at a time, and the <strong>Date</strong> field shows the card for any chosen date.</li>
+    </ul>
+
+    <h3>Friends</h3>
+    <p>The <strong>Friends</strong> tab keeps a searchable list of people and their Birth Cards. Add a friend with a name and birth date; use the row menu to edit or delete. Select a friend to view their four cards; <strong>My Cards</strong> returns to your own.</p>
+
+    <h3>Life Spread</h3>
+    <p>The <strong>Life Spread</strong> tab is a collection board of the 52 Birth Cards: a crown row of three cards above seven rows of seven. Your own card and your friends' cards light up automatically; tap a face-down card to turn it over and reveal it. The counter shows how much of the deck you have collected.</p>
+
+    <h3>Menu, help and theme</h3>
+    <p>The hamburger opens the menu with links to <strong>Your Hand</strong>, <strong>Friends</strong> and <strong>Life Spread</strong>, plus <strong>About Hand of Destiny</strong>. The <strong>?</strong> button in the top bar opens the same page directly — its title shows the app version. The switch in the top bar toggles the dark casino theme and the light ivory theme, and the speaker button turns the card-flip sound on or off. A short card-flip sample plays when the cards first appear on the Your Hand tab and when a face-down Life Spread card is turned over.</p>
+    <div class="note">Your details and collection are stored in the browser's local storage under <code>mdc.db.v1</code>; the theme and sound preferences are stored under <code>hod.theme</code> and <code>hod.audio</code>. Clearing site data resets the app. Nothing is uploaded.</div>
+  </section>
+
+  <section id="tradition">
+    <h2>The tradition behind the deck</h2>
+    <p>The idea that the 52-card deck is also a calendar is old. Fifty-two cards match the fifty-two weeks of the year; four suits match the seasons; thirteen ranks match the thirteen weeks in a season. From that correspondence, generations of readers built a system in which every day of the year has a card.</p>
+    <p>The system is often called <strong>cardology</strong> or the <strong>Book of Destiny</strong>. It reached a wide American audience in Chicago in the 1890s and was carried forward by later teachers and authors, who added readings and refined the planetary vocabulary. Its language is astrological: the seven traditional planets — Mercury, Venus, Mars, Jupiter, Saturn, Uranus and Neptune — each rule a segment of the personal year, and the cards describe situations, people and values.</p>
+    <div class="facts">
+      <div><b>52</b><small>cards — the weeks of the year</small></div>
+      <div><b>4</b><small>suits — the seasons</small></div>
+      <div><b>13</b><small>ranks — weeks in a season</small></div>
+      <div><b>7</b><small>planetary periods in a year</small></div>
+    </div>
+    <p>Three ideas organise a reading:</p>
+    <ul>
+      <li><strong>The Birth Card</strong> — the card of your birthday. It is treated as the core of temperament and life theme.</li>
+      <li><strong>The yearly cycle</strong> — each year of life has a governing card, the <em>Long Range card</em>, and is divided into seven periods of roughly 52 days, each ruled by one planet.</li>
+      <li><strong>Relationships between cards</strong> — certain Birth Cards are said to "mirror" yours. These are the <strong>karma cards</strong>: people you tend to owe something to, and people who tend to owe something to you.</li>
+    </ul>
+    <p>The <strong>Life Spread</strong> arranges all 52 Birth Cards into a fixed board — a crown row of three above seven rows of seven — representing the full field of possible birth influences.</p>
+    <p>There is no single canonical edition of the interpretations. This app uses original prose written for it, and the traditional card and karma tables are treated as facts of the system. Readings are for reflection and entertainment — not medical, legal or financial advice.</p>
+  </section>
+
+  <section id="method">
+    <h2>The method used in this web app</h2>
+    <p>All calculations run locally in JavaScript. Dates are handled in UTC so daylight-saving changes cannot shift a reading.</p>
+
+    <h3>Card numbering</h3>
+    <p>Cards are numbered in natural order: <strong>Ace of Hearts = 1</strong> through <strong>King of Hearts = 13</strong>, then Clubs 14–26, Diamonds 27–39, Spades 40–52. The <strong>Joker is 0</strong>.</p>
+
+    <h3>Birth Card</h3>
+    <pre><code>card = 55 − (2 × month + day)</code></pre>
+    <p>Examples: January 1 → 52 (King of Spades); December 30 → 1 (Ace of Hearts); December 31 → 0 (the Joker). February 29 maps to 22 (Nine of Clubs).</p>
+    <p>The Joker stands outside the 52-card wheel, so a December 31 birthday has a Birth Card but no yearly, 52-day or daily card.</p>
+
+    <h3>Yearly (Long Range) card</h3>
+    <p>The Long Range card is looked up in a traditional table keyed to the Birth Card and the person's age. The sequence repeats every <strong>90 years</strong>, so the card at age 29 is the same as at age 119. The table is stored as one compact string inside the HTML file.</p>
+
+    <h3>52-day periods</h3>
+    <p>The personal year runs from birthday to birthday and is split into seven periods, one per planet. Each period is nominally 52 days, with two calendar corrections:</p>
+    <ul>
+      <li>when a 52-day step crosses <strong>February 28 of a common year</strong>, one day is added so the periods stay aligned with the calendar;</li>
+      <li>a <strong>February 29</strong> birthday is treated as March 1 in common years, which makes the first period 53 days.</li>
+    </ul>
+    <p>Period dates are shown with an exclusive end date: the last period ends on the next birthday.</p>
+
+    <h3>Daily card and planetary day</h3>
+    <p>The weekday of birth is assigned to <strong>Mercury</strong>; each following weekday advances Venus, Mars, Jupiter, Saturn, Uranus, Neptune, then back to Mercury. That gives the <strong>planetary day</strong> for any date.</p>
+    <p>The daily <strong>card</strong> uses the same 90-row yearly table. Count the whole days since the birth date; each week of life steps down one row of that table (wrapping after 90 weeks), and the weekday picks the row's planetary column, counted from the weekday of birth in the same order as the planetary day. Yesterday's and tomorrow's cards are the same lookup moved one day. Everything is computed locally, so the card for any date is identical on every device with no network.</p>
+
+    <h3>Karma cards</h3>
+    <p>Each Birth Card has two traditional sets of mirror cards — one describing people the person tends to mirror (and owes), the other people who tend to mirror the person (and owe them). Both sets are shown in the Birth Card modal and can be tapped for their own readings.</p>
+
+    <h3>Life Spread</h3>
+    <p>The board contains all 52 Birth Cards exactly once: three in the crown row and 7 × 7 below. A card is revealed when it belongs to you or to a friend, or when you tap it. Revealed cards persist, and cards collected from deleted friends stay collected.</p>
+  </section>
+
+  <section id="privacy">
+    <h2>Privacy</h2>
+    <ul>
+      <li>No analytics, no cookies, no accounts. Nothing is uploaded.</li>
+      <li>The only files fetched from the site folder are the optional card sound (<code>flip.mp3</code>) and the web app manifest and icons used when installing the app to a phone.</li>
+      <li>Your name, birth date, friends and revealed cards live only in this browser's local storage.</li>
+      <li>The app is one HTML file plus the small <code>flip.mp3</code> sound; copy both to a USB stick and it works offline.</li>
+    </ul>
+  </section>
+
+  <section id="android">
+    <h2>Android app</h2>
+    <p><a href="hand-of-destiny.apk">hand-of-destiny.apk</a> packages the live web app as an Android Trusted Web Activity pointing at <code>https://radius.center/hand-of-destiny/</code>. It opens full-screen without browser controls and always shows the live site, so web updates appear in the installed app automatically. The APK's <code>versionName</code> mirrors the web app's version (<code>VERSION</code>: 1.3.0) and its <code>versionCode</code> is <code>major×10000 + minor×100 + patch</code> (10300).</p>
+    <ul>
+      <li><strong>Download or sideload:</strong> copy <code>hand-of-destiny.apk</code> to the phone and tap it, or <code>adb install -r hand-of-destiny.apk</code>.</li>
+      <li><strong>Package:</strong> <code>center.radius.handofdestiny</code>; the signing certificate SHA-256 is verified through <code>https://radius.center/.well-known/assetlinks.json</code>.</li>
+      <li><strong>iPhone / iPad:</strong> open the site in Safari and choose <strong>Share → Add to Home Screen</strong>. A native <code>.ipa</code> has to be built and signed on a Mac with Xcode from the <code>hand-of-destiny-ios/</code> project (see the README).</li>
+    </ul>
+  </section>
+
+  <section id="desktop">
+    <h2>Desktop app</h2>
+    <p>The whole app is also wrapped as an offline desktop app with Tauri 2: it carries its own copy of the web files and runs in the operating system's web view (WebView2 on Windows, WebKitGTK on Linux, WKWebView on macOS), with no network access. Its version always matches <code>VERSION</code> (1.3.0).</p>
+    <table>
+      <tr><th>File</th><th>Platform</th><th>Use</th></tr>
+      <tr><td><code>hand-of-destiny.exe</code></td><td>Windows x86-64</td><td>Standalone executable — double-click to run; no installer or extra DLLs needed</td></tr>
+      <tr><td><code>hand-of-destiny-arm64.exe</code></td><td>Windows ARM64</td><td>Standalone executable for Windows on Arm</td></tr>
+      <tr><td><code>hand-of-destiny.deb</code></td><td>Debian / Ubuntu x86-64</td><td><code>sudo apt install ./hand-of-destiny.deb</code></td></tr>
+      <tr><td><code>hand-of-destiny.rpm</code></td><td>Fedora / RHEL x86-64</td><td><code>sudo dnf install ./hand-of-destiny.rpm</code></td></tr>
+      <tr><td><code>hand-of-destiny</code></td><td>Linux x86-64</td><td><code>chmod +x hand-of-destiny &amp;&amp; ./hand-of-destiny</code> (expects <code>libwebkit2gtk-4.1</code>)</td></tr>
+      <tr><td><code>hand-of-destiny-arm64.deb</code></td><td>Debian / Ubuntu ARM64</td><td><code>sudo apt install ./hand-of-destiny-arm64.deb</code></td></tr>
+      <tr><td><code>hand-of-destiny-arm64.rpm</code></td><td>Fedora / RHEL ARM64</td><td><code>sudo dnf install ./hand-of-destiny-arm64.rpm</code></td></tr>
+      <tr><td><code>hand-of-destiny-arm64</code></td><td>Linux ARM64 (aarch64)</td><td><code>chmod +x hand-of-destiny-arm64 &amp;&amp; ./hand-of-destiny-arm64</code> (expects <code>libwebkit2gtk-4.1</code>)</td></tr>
+    </table>
+    <p>macOS builds (<code>hand-of-destiny.dmg</code> for Intel, <code>hand-of-destiny-arm64.dmg</code> for Apple Silicon) are made on a Mac and added once built. The Tauri project lives in the <code>tauri/</code> folder next to this page; its README documents the x86-64 and ARM64 build steps for every system, and the desktop builds are rebuilt with every release so they stay in sync with the web app.</p>
+  </section>
+
+  <section id="install">
+    <h2>Install it on your own web server</h2>
+    <p>Hand of Destiny is static HTML and JavaScript: it needs <strong>no Node.js, PHP or database</strong> — only <strong>Git</strong> (to fetch the app from GitHub) and a <strong>web server</strong> (Apache, Nginx, or IIS on Windows). Two installers are included because Windows and Unix systems do not share a built-in scripting runtime:</p>
+    <table>
+      <tr><th>OS</th><th>Script</th><th>Run it with</th></tr>
+      <tr><td>Windows</td><td><code>INSTALL.ps1</code></td><td>PowerShell as Administrator: <code>powershell -ExecutionPolicy Bypass -File .\INSTALL.ps1</code></td></tr>
+      <tr><td>macOS</td><td><code>INSTALL.sh</code></td><td>Terminal: <code>./INSTALL.sh</code> (or <code>bash INSTALL.sh</code>)</td></tr>
+      <tr><td>Linux</td><td><code>INSTALL.sh</code></td><td>Terminal: <code>./INSTALL.sh</code> (or <code>sudo bash INSTALL.sh</code>)</td></tr>
+    </table>
+    <p>Each script detects the operating system and package manager, checks the pre-requirements (Git and a web server), explains and asks before installing anything missing, offers an optional upgrade when a newer stable version is available, then clones the latest app from <code>https://github.com/bumpper/Hand-of-Destiny.git</code> into the web root in a folder named <code>hand-of-destiny</code> and reports the installed version when finished.</p>
+    <p>Options: <code>--yes</code> / <code>-Yes</code> accept the prompts, <code>--dry-run</code> / <code>-DryRun</code> show what would happen without changing anything, and <code>--webroot DIR</code> / <code>-WebRoot DIR</code> override the detected document root. <code>INSTALL.sh</code> also accepts <code>--server apache|nginx</code>.</p>
+  </section>
+
+  <section id="history">
+    <h2>Version history</h2>
+    <p>Versioning is semantic (<code>MAJOR.MINOR.PATCH</code>): new features bump the minor version, fixes and housekeeping bump the patch version. The <code>VERSION</code> file is the source of truth.</p>
+    <table>
+      <tr><th>Version</th><th>Date</th><th>Changes</th></tr>
+      <tr><td>1.0.0</td><td>2026-12-13</td><td>First release: Birth Card, yearly card, 52-day periods, daily card, karma cards, Life Spread, Your Hand and Friends tabs, dark and light themes, About page, SEO metadata</td></tr>
+      <tr><td>1.1.0</td><td>2026-12-13</td><td>Card-flip sound (<code>flip.mp3</code>) with speaker toggle, <strong>?</strong> help button, Prev./Next and date pickers on readings, menu links to every tab</td></tr>
+      <tr><td>1.1.1</td><td>2026-12-21</td><td>Daily Card corrected to the traditional weekly lookup of the yearly table; daily readings cannot go before the birth date</td></tr>
+      <tr><td>1.2.0</td><td>2026-12-23</td><td>Version tracking (<code>VERSION</code>, version shown in the About page and on this help page), standalone <code>help.html</code>, web app manifest and icons, Android APK (<code>hand-of-destiny.apk</code>), installers (<code>INSTALL.sh</code>, <code>INSTALL.ps1</code>)</td></tr>
+      <tr><td>1.2.1</td><td>2026-12-23</td><td>Android and iOS build projects moved inside the app folder and excluded from the public repo via <code>.gitignore</code>; iOS Xcode project (<code>hand-of-destiny-ios/</code>) added for future <code>.ipa</code> builds on macOS</td></tr>
+      <tr><td>1.3.0</td><td>2026-12-25</td><td>Desktop app: Tauri 2 wrapper embedding the web files offline, versioned from <code>VERSION</code>; standalone Windows executables x86-64 and ARM64, Linux binaries and <code>.deb</code>/<code>.rpm</code> packages x86-64 and ARM64; macOS builds documented for a Mac; desktop builds rebuilt on every release</td></tr>
+    </table>
+  </section>
+
+  <footer>
+    <span>Hand of Destiny &middot; Version 1.3.0 &middot; The 52-card calendar of your year.</span>
+    <span><a href="hand-of-destiny.html">Open the app</a> &middot; <a href="https://github.com/bumpper/Hand-of-Destiny#readme">README</a></span>
+  </footer>
+</main>
+<script>
+(function(){
+  var b=document.getElementById('themeBtn');
+  function label(){
+    var light=document.documentElement.getAttribute('data-theme')==='light';
+    b.innerHTML=light?'&#9790; Dark theme':'&#9728; Light theme';
+  }
+  b.addEventListener('click',function(){
+    var next=document.documentElement.getAttribute('data-theme')==='light'?'dark':'light';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('hod.theme',next);}catch(e){}
+    label();
+  });
+  label();
+})();
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@
 <meta name="keywords" content="hand of destiny help, cardology, birth card, yearly card, 52-day card, daily card, karma cards, life spread, 52-card calendar">
 <meta name="author" content="Radius.Center">
 <meta name="robots" content="index,follow">
-<meta name="app-version" content="1.2.1">
+<meta name="app-version" content="1.3.0">
 <meta name="theme-color" content="#07271d">
 <link rel="canonical" href="https://radius.center/hand-of-destiny/help.html">
 <meta property="og:type" content="website">
@@ -123,7 +123,7 @@ footer a{color:var(--muted)}
 <main>
   <header class="hero">
     <div>
-      <p class="version">Version 1.2.1</p>
+      <p class="version">Version 1.3.0</p>
       <h1>Hand of Destiny Help</h1>
       <p class="tagline">How to use the 52-card calendar, the tradition behind the deck, and the method used in this web app.</p>
     </div>
@@ -224,12 +224,29 @@ footer a{color:var(--muted)}
 
   <section id="android">
     <h2>Android app</h2>
-    <p><a href="hand-of-destiny.apk">hand-of-destiny.apk</a> packages the live web app as an Android Trusted Web Activity pointing at <code>https://radius.center/hand-of-destiny/</code>. It opens full-screen without browser controls and always shows the live site, so web updates appear in the installed app automatically. The APK's <code>versionName</code> mirrors the web app's version (<code>VERSION</code>: 1.2.1) and its <code>versionCode</code> is <code>major×10000 + minor×100 + patch</code> (10201).</p>
+    <p><a href="hand-of-destiny.apk">hand-of-destiny.apk</a> packages the live web app as an Android Trusted Web Activity pointing at <code>https://radius.center/hand-of-destiny/</code>. It opens full-screen without browser controls and always shows the live site, so web updates appear in the installed app automatically. The APK's <code>versionName</code> mirrors the web app's version (<code>VERSION</code>: 1.3.0) and its <code>versionCode</code> is <code>major×10000 + minor×100 + patch</code> (10300).</p>
     <ul>
       <li><strong>Download or sideload:</strong> copy <code>hand-of-destiny.apk</code> to the phone and tap it, or <code>adb install -r hand-of-destiny.apk</code>.</li>
       <li><strong>Package:</strong> <code>center.radius.handofdestiny</code>; the signing certificate SHA-256 is verified through <code>https://radius.center/.well-known/assetlinks.json</code>.</li>
       <li><strong>iPhone / iPad:</strong> open the site in Safari and choose <strong>Share → Add to Home Screen</strong>. A native <code>.ipa</code> has to be built and signed on a Mac with Xcode from the <code>hand-of-destiny-ios/</code> project (see the README).</li>
     </ul>
+  </section>
+
+  <section id="desktop">
+    <h2>Desktop app</h2>
+    <p>The whole app is also wrapped as an offline desktop app with Tauri 2: it carries its own copy of the web files and runs in the operating system's web view (WebView2 on Windows, WebKitGTK on Linux, WKWebView on macOS), with no network access. Its version always matches <code>VERSION</code> (1.3.0).</p>
+    <table>
+      <tr><th>File</th><th>Platform</th><th>Use</th></tr>
+      <tr><td><code>hand-of-destiny.exe</code></td><td>Windows x86-64</td><td>Standalone executable — double-click to run; no installer or extra DLLs needed</td></tr>
+      <tr><td><code>hand-of-destiny-arm64.exe</code></td><td>Windows ARM64</td><td>Standalone executable for Windows on Arm</td></tr>
+      <tr><td><code>hand-of-destiny.deb</code></td><td>Debian / Ubuntu x86-64</td><td><code>sudo apt install ./hand-of-destiny.deb</code></td></tr>
+      <tr><td><code>hand-of-destiny.rpm</code></td><td>Fedora / RHEL x86-64</td><td><code>sudo dnf install ./hand-of-destiny.rpm</code></td></tr>
+      <tr><td><code>hand-of-destiny</code></td><td>Linux x86-64</td><td><code>chmod +x hand-of-destiny &amp;&amp; ./hand-of-destiny</code> (expects <code>libwebkit2gtk-4.1</code>)</td></tr>
+      <tr><td><code>hand-of-destiny-arm64.deb</code></td><td>Debian / Ubuntu ARM64</td><td><code>sudo apt install ./hand-of-destiny-arm64.deb</code></td></tr>
+      <tr><td><code>hand-of-destiny-arm64.rpm</code></td><td>Fedora / RHEL ARM64</td><td><code>sudo dnf install ./hand-of-destiny-arm64.rpm</code></td></tr>
+      <tr><td><code>hand-of-destiny-arm64</code></td><td>Linux ARM64 (aarch64)</td><td><code>chmod +x hand-of-destiny-arm64 &amp;&amp; ./hand-of-destiny-arm64</code> (expects <code>libwebkit2gtk-4.1</code>)</td></tr>
+    </table>
+    <p>macOS builds (<code>hand-of-destiny.dmg</code> for Intel, <code>hand-of-destiny-arm64.dmg</code> for Apple Silicon) are made on a Mac and added once built. The Tauri project lives in the <code>tauri/</code> folder next to this page; its README documents the x86-64 and ARM64 build steps for every system, and the desktop builds are rebuilt with every release so they stay in sync with the web app.</p>
   </section>
 
   <section id="install">
@@ -255,11 +272,12 @@ footer a{color:var(--muted)}
       <tr><td>1.1.1</td><td>2026-12-21</td><td>Daily Card corrected to the traditional weekly lookup of the yearly table; daily readings cannot go before the birth date</td></tr>
       <tr><td>1.2.0</td><td>2026-12-23</td><td>Version tracking (<code>VERSION</code>, version shown in the About page and on this help page), standalone <code>help.html</code>, web app manifest and icons, Android APK (<code>hand-of-destiny.apk</code>), installers (<code>INSTALL.sh</code>, <code>INSTALL.ps1</code>)</td></tr>
       <tr><td>1.2.1</td><td>2026-12-23</td><td>Android and iOS build projects moved inside the app folder and excluded from the public repo via <code>.gitignore</code>; iOS Xcode project (<code>hand-of-destiny-ios/</code>) added for future <code>.ipa</code> builds on macOS</td></tr>
+      <tr><td>1.3.0</td><td>2026-12-25</td><td>Desktop app: Tauri 2 wrapper embedding the web files offline, versioned from <code>VERSION</code>; standalone Windows executables x86-64 and ARM64, Linux binaries and <code>.deb</code>/<code>.rpm</code> packages x86-64 and ARM64; macOS builds documented for a Mac; desktop builds rebuilt on every release</td></tr>
     </table>
   </section>
 
   <footer>
-    <span>Hand of Destiny &middot; Version 1.2.1 &middot; The 52-card calendar of your year.</span>
+    <span>Hand of Destiny &middot; Version 1.3.0 &middot; The 52-card calendar of your year.</span>
     <span><a href="hand-of-destiny.html">Open the app</a> &middot; <a href="https://github.com/bumpper/Hand-of-Destiny#readme">README</a></span>
   </footer>
 </main>
